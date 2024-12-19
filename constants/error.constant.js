@@ -1,0 +1,457 @@
+const errors = {
+    auth: {
+        emptyData: {
+            status: 400,
+            message: 'Please provide your credentials to proceed.',
+            code: 'AU400',
+        },
+        invalidData: {
+            status: 400,
+            message: 'The provided credentials are invalid. Please double-check and try again.',
+            code: 'AU401',
+        },
+        notFound: {
+            status: 404,
+            message:
+                "Sorry, we couldn't find your account. Please make sure you've entered the correct information",
+            code: 'AU404',
+        },
+        wrongPassword: {
+            status: 401,
+            message: 'The password you have entered is incorrect.',
+            code: 'AU405',
+        },
+        password: {
+            status: 401,
+            message: 'Please provide your password to proceed.',
+            code: 'AU411',
+        },
+        alreadyExist: {
+            status: 401,
+            message: 'This account already exists',
+            code: 'AU413',
+        },
+        expiredToken: {
+            status: 401,
+            message: 'Your session has expired. Please log in again to continue.',
+            code: 'AU406',
+        },
+        invalidToken: {
+            status: 402,
+            message: 'You have an invalid session token.',
+            code: 'AU403',
+        },
+        accessRefuse: {
+            status: 403,
+            message: "Oops! It seems you don't have permission to access this resource.",
+            code: 'AU407',
+        },
+        accountLocked: {
+            status: 403,
+            message:
+                'Your account has been temporarily locked. Please contact support for assistance.',
+            code: 'AU408',
+        },
+        accountInactive: {
+            status: 403,
+            message:
+                'Your account is currently inactive. Please contact support to reactivate your account.',
+            code: 'AU409',
+        },
+        permissionLevel: {
+            status: 403,
+            message:
+                "You don't have sufficient permissions to perform this action. Please contact your administrator for assistance.",
+            code: 'AU410',
+        },
+        system: {
+            status: 500,
+            message:
+                'Oops! Something went wrong on our end. Please try again later or contact support for assistance.',
+            code: 'AU500',
+        },
+        terms: {
+            status: 403,
+            message: ' Please accept the terms and conditions in order to proceed.',
+            code: 'AU412',
+        },
+    },
+    common: {
+        validation: {
+            status: 400,
+            message: 'Validation failed. Please check your input and try again.',
+            code: 'VAL400',
+        },
+        fileUpload: {
+            status: 400,
+            message:
+                'File upload failed. Please ensure your file meets the requirements and try again.',
+            code: 'FILE400',
+        },
+        session: {
+            status: 401,
+            message: 'Session expired. Please log in again to continue.',
+            code: 'SES401',
+        },
+        rateLimiting: {
+            status: 429,
+            message:
+                'You have exceeded the rate limit for accessing this resource. Please try again later.',
+            code: 'RATE429',
+        },
+        thirdPartyIntegration: {
+            status: 503,
+            message: 'Unable to connect to the external service. Please try again later.',
+            code: 'INT503',
+        },
+        concurrency: {
+            status: 409,
+            message: 'Concurrency conflict. Please refresh the page and try again.',
+            code: 'CONFLICT409',
+        },
+        inputParsing: {
+            status: 400,
+            message: 'Error parsing input data. Please check your input format and try again.',
+            code: 'PARSE400',
+        },
+        permission: {
+            status: 403,
+            message:
+                'Permission denied. You do not have sufficient privileges to perform this action.',
+            code: 'PERM403',
+        },
+    },
+    request: {
+        badRequest: {
+            status: 400,
+            message:
+                'The request could not be understood by the server due to malformed syntax. Please check your request and try again.',
+            code: 'REQ400',
+        },
+        unauthorized: {
+            status: 401,
+            message:
+                'Authentication is required and has failed or has not yet been provided. Please log in to access this resource.',
+            code: 'REQ401',
+        },
+        forbidden: {
+            status: 403,
+            message:
+                'You do not have permission to access this resource. Please contact your administrator for assistance.',
+            code: 'REQ403',
+        },
+        notFound: {
+            status: 404,
+            message:
+                'The requested resource could not be found on the server. Please verify the URL and try again.',
+            code: 'REQ404',
+        },
+        noDataFound: {
+            status: 404,
+            message: 'The requested resource could not be found on the server.',
+            code: 'REQ404',
+        },
+        methodNotAllowed: {
+            status: 405,
+            message:
+                'The method specified in the request is not allowed for the resource identified by the request URI.',
+            code: 'REQ405',
+        },
+        conflict: {
+            status: 409,
+            message:
+                'The request could not be completed due to a conflict with the current state of the resource. Please resolve the conflict and try again.',
+            code: 'REQ409',
+        },
+        tooManyRequests: {
+            status: 429,
+            message:
+                'You have exceeded the rate limit for accessing this resource. Please try again later.',
+            code: 'REQ429',
+        },
+        internalServerError: {
+            status: 500,
+            message:
+                'An unexpected error occurred on the server. Please try again later, if it persist, contact support for assistance.',
+            code: 'REQ500',
+        },
+        noData: {
+            status: 400,
+            message: 'Data to insert was not provided.',
+            code: 'REQ410',
+        },
+        noProvider: {
+            status: 400,
+            message: 'No social provider was provided',
+            code: 'REQ411',
+        },
+    },
+    db: {
+        connection: {
+            status: 500,
+            message: 'Failed to establish a connection to the database. Please try again later.',
+            code: 'DB500',
+        },
+        queryExecution: {
+            status: 500,
+            message:
+                'An error occurred while executing the database query. Please try again later.',
+            code: 'DB501',
+        },
+        databaseTimeout: {
+            status: 500,
+            message: 'The database operation timed out. Please try again later.',
+            code: 'DB502',
+        },
+        constraintViolation: {
+            status: 400,
+            message:
+                'Database constraint violation. Please ensure your input adheres to the specified constraints.',
+            code: 'DB503',
+        },
+        dataIntegrityViolation: {
+            status: 400,
+            message:
+                'Data integrity violation. The requested operation conflicts with existing data in the database.',
+            code: 'DB504',
+        },
+        duplicateEntry: {
+            status: 400,
+            message: 'Duplicate entry found. The provided data already exists in the database.',
+            code: 'DB505',
+        },
+        databaseUnavailable: {
+            status: 503,
+            message: 'The database is currently unavailable. Please try again later.',
+            code: 'DB506',
+        },
+        databaseConfiguration: {
+            status: 500,
+            message:
+                'Database configuration error. Please check the database configuration settings.',
+            code: 'DB507',
+        },
+        databaseMigration: {
+            status: 500,
+            message:
+                'An error occurred during database migration. Please contact support for assistance.',
+            code: 'DB508',
+        },
+        databaseLockTimeout: {
+            status: 500,
+            message: 'The database lock operation timed out. Please try again later.',
+            code: 'DB509',
+        },
+        noCollection: {
+            status: 500,
+            message: 'Collection not provided.',
+            code: 'DB510',
+        },
+    },
+    file: {
+        fileNotFound: {
+            status: 404,
+            message: 'The requested file was not found.',
+            code: 'FNF404',
+        },
+        fileAccessDenied: {
+            status: 403,
+            message: 'Access to the file is denied.',
+            code: 'FAD403',
+        },
+        fileTooLarge: {
+            status: 413,
+            message: 'The file size exceeds the maximum allowed limit.',
+            code: 'FTL413',
+        },
+        FileTypeNotSupported: {
+            status: 415,
+            message: 'The file type is not supported.',
+            code: 'FTNS415',
+        },
+        fileUploadFailed: {
+            status: 500,
+            message:
+                'Failed to upload the file. Please try again later, if it persist contact our support team',
+            code: 'FUF500',
+        },
+        FileTypeUnknown: {
+            status: 400,
+            message: 'We cannot process a file of unknown type',
+            code: 'FTU400',
+        },
+        FileInvalid: {
+            status: 400,
+            message: 'The uploaded file is not valid.',
+            code: 'FI400',
+        },
+        FileTooMany: {
+            status: 400,
+            message: 'Too many files uploaded',
+            code: 'FTM400',
+        },
+    },
+    unknown: {
+        unknown: {
+            status: 500,
+            message:
+                'An unknown error occurred. Please try again later, if it persist contact our support team',
+            code: 'UNKNOWN500',
+        },
+    },
+    userDetails: {
+        agentInfo: {
+            status: 400,
+            message: "Please provide the agent's information",
+            code: 'UD409',
+        },
+        hotelInfo: {
+            status: 400,
+            message: "Please provide the hotel's information",
+            code: 'UD410',
+        },
+        email: {
+            status: 400,
+            message: 'Please provide your email address to proceed.',
+            code: 'UD400',
+        },
+        invalidEmail: {
+            status: 400,
+            message:
+                'The email address you provided is invalid. Please enter a valid email address.',
+            code: 'UD401',
+        },
+        phone: {
+            status: 400,
+            message: 'Please provide your phone number to proceed.',
+            code: 'UD402',
+        },
+        invalidPhone: {
+            status: 400,
+            message: 'The phone number you provided is invalid. Please enter a valid phone number.',
+            code: 'UD403',
+        },
+        nickname: {
+            status: 400,
+            message: 'Please provide a nickname to proceed.',
+            code: 'UD404',
+        },
+        whatsapp: {
+            status: 400,
+            message: 'Please provide your WhatsApp number to proceed.',
+            code: 'UD405',
+        },
+        invalidWhatsapp: {
+            status: 400,
+            message:
+                'The WhatsApp number you provided is invalid. Please enter a valid WhatsApp number.',
+            code: 'UD406',
+        },
+        facebook: {
+            status: 400,
+            message: 'Please provide your Facebook account information to proceed.',
+            code: 'UD407',
+        },
+        invalidFacebook: {
+            status: 400,
+            message:
+                'The Facebook account information you provided is invalid. Please enter a valid Facebook account.',
+            code: 'UD408',
+        },
+        register: {
+            status: 400,
+            message: 'There was an error registering your account',
+            code: 'UD412',
+        },
+        invalidAddress: {
+            status: 400,
+            message:
+                'The Address information you provided is invalid. Please enter a valid address.',
+            code: 'UD413',
+        },
+        invalidLink: {
+            status: 400,
+            message: 'The Link you provided is invalid. Please enter a valid link.',
+            code: 'UD414',
+        },
+        invalidUsername: {
+            status: 400,
+            message: 'The username you provided is invalid. Please enter a valid username.',
+            code: 'UD415',
+        },
+        agentName: {
+            status: 400,
+            message: 'You have to provide a username and/or an agent name to proceed',
+            code: 'UD416',
+        },
+        hotelName: {
+            status: 400,
+            message: 'You have to provide a username and/or a hotel name to proceed',
+            code: 'UD417',
+        },
+    },
+    permission: {
+        addResidence: {
+            status: 403,
+            message:
+                'You do not have permission to add a residence, please sign in as an Agent or Hotel Manager',
+            code: 'PERM100',
+        },
+        hotel_plan_not_active: {
+            status: 403,
+            message: 'Please activate a plan to continue',
+            code: 'PERM102',
+        },
+        lackCredits: {
+            status: 403,
+            message: 'You do not have enough credits',
+            code: 'PERM101',
+        },
+        unknownUser: {
+            status: 403,
+            message: 'User is not authenticated',
+            code: 'PERM103',
+        },
+        unknownAction: {
+            status: 403,
+            message: 'Back-Action was not defined',
+            code: 'PERM104',
+        },
+        badAction: {
+            status: 403,
+            message: 'Back-Action is not allowed for this request',
+            code: 'PERM105',
+        },
+        updateResidenceState: {
+            status: 403,
+            message: 'Your role does not allow you change residence state',
+            code: 'PERM106',
+        },
+        createResident: {
+            status: 403,
+            message:
+                'Your role does not allow you to add new residence state. Check your role settings',
+            code: 'PERM107',
+        },
+        deleteResident: {
+            status: 403,
+            message:
+                'Your role does not allow you to delete residence state. Check your role settings',
+            code: 'PERM108',
+        },
+        updateResident: {
+            status: 403,
+            message:
+                'Your role does not allow you to update residence state. Check your role settings',
+            code: 'PERM109',
+        },
+        updateResiStates: {
+            status: 403,
+            message:
+                'Your role does not allow you to update the status of a residence state. Check your role settings',
+            code: 'PERM109',
+        },
+    },
+};
+
+export default errors;

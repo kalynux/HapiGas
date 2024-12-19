@@ -1,0 +1,653 @@
+
+----------------------------------------------------------------------
+2024-11-11T14:35:33.730Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-11T14:36:16.163Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-11T14:36:21.955Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-11T14:37:20.020Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-11T14:41:57.491Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-11T14:35:33.730Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-11T14:36:16.163Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-11T14:36:21.955Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-11T14:37:20.020Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-11T14:41:57.491Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-11T14:43:42.596Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-11T14:49:25.432Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-11T14:52:24.288Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-16T11:31:25.342Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-16T23:11:29.595Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-16T23:11:29.595Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:43:06.651Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-16T23:11:29.595Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:43:06.651Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:45:55.923Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-16T23:11:29.595Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:43:06.651Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:45:55.923Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:47:19.507Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-16T23:11:29.595Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:43:06.651Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:45:55.923Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:47:19.507Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:47:45.172Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-16T23:11:29.595Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:43:06.651Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:45:55.923Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:47:19.507Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:47:45.172Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:48:18.536Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-16T23:48:19.054Z - 
+Message: MongoServerError: E11000 duplicate key error collection: clara_0_kaly_834.users index: phone_1 dup key: { phone: "+237672745839" }
+From: MongoServerError: E11000 duplicate key error collection: clara_0_kaly_834.users index: phone_1 dup key: { phone: "+237672745839" }
+    at InsertOneOperation.execute (C:\Users\Fante\Desktop\projects\Immobilier\backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\Immobilier\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:11:29.595Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:43:06.651Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:45:55.923Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:47:19.507Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:47:45.172Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:48:18.536Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:48:19.055Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-16T23:11:29.595Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:43:06.651Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:45:55.923Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:47:19.507Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:47:45.172Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:48:18.536Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:48:19.055Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:48:56.539Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-16T23:11:29.595Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:43:06.651Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:45:55.923Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:47:19.507Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:47:45.172Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:48:18.536Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:48:19.055Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:48:56.539Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:55:02.728Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-16T23:11:29.595Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:43:06.651Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:45:55.923Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:47:19.507Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:47:45.172Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:48:18.536Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:48:19.055Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:48:56.539Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:55:02.728Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-16T23:55:32.797Z - 
+Message: Back-Action was not defined 
+Code Status: 403 
+Back-Office Code: PERM104 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-17T00:10:06.888Z - 
+Message: Your role does not allow you to add new residence state. Check your role settings 
+Code Status: 403 
+Back-Office Code: PERM107 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-17T00:12:00.058Z - 
+Message: Your role does not allow you to add new residence state. Check your role settings 
+Code Status: 403 
+Back-Office Code: PERM107 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-17T00:12:00.058Z - 
+Message: Your role does not allow you to add new residence state. Check your role settings 
+Code Status: 403 
+Back-Office Code: PERM107 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-17T00:12:18.054Z - 
+Message: Your role does not allow you to add new residence state. Check your role settings 
+Code Status: 403 
+Back-Office Code: PERM107 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-17T00:29:53.025Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+2024-11-17T00:29:53.025Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2024-11-17T00:32:17.789Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 

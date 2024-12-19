@@ -1,0 +1,117 @@
+{
+    "USER": {
+        "order_status": [
+            "pending",
+            "completed",
+            "cancelled"
+        ],
+        "actions": [
+            "viewBottles",
+            "editMyBottles",
+            "deleteMyBottles",
+            "addMyBottles",
+            "createOrder",
+            "editOrder",
+            "viewOrders",
+            "viewOrderHistory",
+            "changeOrderStatus",
+            "deleteOrderHistory",
+            "viewMyProfile",
+            "editMyProfile",
+            "createMyProfile",
+            "processPayment",
+            "viewTickets",
+            "createTicket",
+            "editTicket"
+        ]
+    },
+    "STORE_OWNER": {
+        "order_status": [
+            "awaiting",
+            "in_transit",
+            "completed",
+            "cancelled"
+        ],
+        "actions": [
+            "viewBottles",
+            "viewStoreBottles",
+            "editStoreBottles",
+            "deleteStoreBottles",
+            "addStoreBottles",
+            "viewOrders",
+            "viewOrderHistory",
+            "changeOrderStatus",
+            "deleteOrderHistory",
+            "viewStoreProfile",
+            "editStoreProfile",
+            "createStore",
+            "requestPayment",
+            "viewTickets",
+            "createTicket",
+            "editTicket"
+        ]
+    },
+    "DELIVERY_AGENT": {
+        "order_status": [
+            "awaiting",
+            "in_transit",
+            "on_return",
+            "completed",
+            "cancelled"
+        ],
+        "actions": [
+            "viewOrders",
+            "viewOrderHistory",
+            "changeOrderStatus",
+            "viewAgentProfile",
+            "editAgentProfile",
+            "createAgentProfile",
+            "processPayment",
+            "requestPayment",
+            "viewTickets",
+            "createTicket",
+            "editTicket"
+        ]
+    },
+    "ADMIN": {
+        "order_status": [
+            "pending",
+            "processing",
+            "awaiting",
+            "in_transit",
+            "on_return",
+            "completed",
+            "rejected",
+            "cancelled"
+        ],
+        "actions": [
+            "viewBottles",
+            "editBottles",
+            "deleteBottles",
+            "addBottles",
+            "viewOrders",
+            "createOrder",
+            "editOrder",
+            "changeOrderStatus",
+            "archiveOrderHistory",
+            "viewOrderHistory",
+            "viewAllUsers",
+            "editMyProfile",
+            "createMyProfile",
+            "deleteMyProfile",
+            "viewAllStores",
+            "editStoreProfile",
+            "deleteStore",
+            "createStore",
+            "viewAllAgents",
+            "editAgentProfile",
+            "deleteAgentProfile",
+            "createAgentProfile",
+            "viewTickets",
+            "createTicket",
+            "editTicket",
+            "deleteTicket",
+            "processPaymentRequest"
+        ]
+    }
+}

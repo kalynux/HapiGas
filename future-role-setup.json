@@ -1,0 +1,245 @@
+{
+    "USER": {
+        "USER": {
+            "value": "USER",
+            "privileges": [
+                "viewResidents",
+                "viewAgents",
+                "viewPaymentTransactions",
+                "viewStatistics",
+                "viewComments",
+                "createComments",
+                "updateComments",
+                "viewContracts",
+                "viewPaymentTransactions"
+            ]
+        }
+    },
+    "AGENCE": {
+        "PRIVATE": {
+            "value": "PRIVATE",
+            "privileges": [
+                "createResident",
+                "deleteResident",
+                "updateResident",
+                "updateResiStates"
+            ]
+        },
+        "OWNER": {
+            "value": "OWNER",
+            "privileges": [
+                "createResident",
+                "deleteResident",
+                "updateResident",
+                "viewAgents",
+                "createAgents",
+                "deleteAgents",
+                "updateAgents",
+                "updateResiStates",
+                "viewPaymentTransactions",
+                "viewStatistics",
+                "viewComments",
+                "manageComments",
+                "createContracts",
+                "updateContracts",
+                "approveContracts",
+                "viewContracts",
+                "deleteContracts"
+            ]
+        },
+        "MANAGER": {
+            "value": "MANAGER",
+            "privileges": [
+                "createResident",
+                "updateResident",
+                "viewAgents",
+                "createAgents",
+                "updateAgents",
+                "updateResiStates",
+                "viewStatistics",
+                "viewComments",
+                "manageComments",
+                "createContracts",
+                "updateContracts",
+                "approveContracts",
+                "viewContracts"
+            ]
+        },
+        "AGENT": {
+            "value": "AGENT",
+            "privileges": [
+                "viewStatistics",
+                "viewContracts",
+                "viewComments",
+                "manageComments"
+            ]
+        },
+        "NONE": {
+            "value": "NONE",
+            "privileges": []
+        }
+    },
+    "HOTEL": {
+        "OWNER": {
+            "value": "OWNER",
+            "privileges": [
+                "createRoom",
+                "createEmployee",
+                "updateRoom",
+                "updateEmployee",
+                "viewRooms",
+                "viewEmployees",
+                "viewReservations",
+                "updateReservations",
+                "approveReservations",
+                "updateRoomState",
+                "updateReservationsState",
+                "viewStatistics",
+                "viewComments",
+                "manageComments",
+                "viewCxs",
+                "createCxs",
+                "updateCxs",
+                "approveCxKeys",
+                "viewFinancials",
+                "sendChatMessage",
+                "deleteChatMessage",
+                "deleteSubChatMessage"
+            ]
+        },
+        "MANAGER": {
+            "value": "MANAGER",
+            "privileges": [
+                "createRoom",
+                "createEmployee",
+                "updateRoom",
+                "updateEmployee",
+                "viewRooms",
+                "viewEmployees",
+                "viewReservations",
+                "updateReservations",
+                "approveReservations",
+                "updateRoomState",
+                "updateReservationsState",
+                "viewStatistics",
+                "viewComments",
+                "manageComments",
+                "viewCxs",
+                "createCxs",
+                "updateCxs",
+                "approveCxKeys",
+                "viewFinancials",
+                "sendChatMessage",
+                "deleteChatMessage",
+                "deleteSubChatMessage"
+            ]
+        },
+        "RECEPTIONIST": {
+            "value": "RECEPTIONIST",
+            "privileges": [
+                "viewRooms",
+                "viewEmployees",
+                "viewReservations",
+                "updateReservations",
+                "approveReservations",
+                "updateRoomState",
+                "updateReservationsState",
+                "viewStatistics",
+                "viewComments",
+                "manageComments",
+                "viewCxs",
+                "createCxs",
+                "updateCxs",
+                "approveCxKeys",
+                "sendChatMessage",
+                "deleteChatMessage"
+            ]
+        },
+        "CLEANER": {
+            "value": "CLEANER",
+            "privileges": [
+                "viewRooms",
+                "viewEmployees",
+                "viewReservations",
+                "updateRoomState",
+                "viewComments",
+                "viewCxs"
+            ]
+        },
+        "NONE": {
+            "value": "NONE",
+            "privileges": []
+        }
+    },
+    "EMPLOYER": {
+        "LEMPLOYER": {
+            "value": "LEMPLOYER",
+            "privileges": [
+                "viewEmployees",
+                "viewSalary",
+                "viewSalaryHistory",
+                "viewSalarySlip"
+            ]
+        }
+    },
+    "ADMINISTRATION": {
+        "DEV": {
+            "value": "DEV",
+            "privileges": [
+                "viewEmployees",
+                "viewSalary",
+                "viewSalaryHistory",
+                "viewSalarySlip",
+                "viewSalaryReport",
+                "viewPerformanceReport",
+                "viewPerformanceEvaluation",
+                "viewPerformanceEvaluationHistory",
+                "viewPerformanceEvaluationReport",
+                "viewSalaryStructure",
+                "viewSalaryStructureReport",
+                "viewSalaryStructureHistory",
+                "manageEmployees",
+                "manageSalary",
+                "managePerformanceReport",
+                "managePerformanceEvaluation",
+                "manageSalaryStructure"
+            ]
+        },
+        "SUPER_ADMIN": {
+            "value": "SUPER_ADMIN",
+            "privileges": [
+                "viewEmployees",
+                "viewSalary",
+                "viewSalaryHistory",
+                "viewSalarySlip"
+            ]
+        },
+        "ADMIN": {
+            "value": "ADMIN",
+            "privileges": [
+                "viewEmployees",
+                "viewSalary",
+                "viewSalaryHistory",
+                "viewSalarySlip",
+                "viewSalaryReport",
+                "viewPerformanceReport",
+                "viewPerformanceEvaluation",
+                "viewPerformanceEvaluationHistory",
+                "viewPerformanceEvaluationReport",
+                "viewSalaryStructure",
+                "viewSalaryStructureReport",
+                "viewSalaryStructureHistory",
+                "manageEmployees",
+                "manageSalary",
+                "managePerformanceReport",
+                "managePerformanceEvaluation",
+                "manageSalaryStructure",
+                "viewUsers",
+                "manageUsers",
+                "viewLogs",
+                "viewSystemSettings",
+                "manageSystemSettings"
+            ]
+        }
+    }
+}

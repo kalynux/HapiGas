@@ -1,0 +1,18 @@
+{
+    "createResident": {
+        "value": "Add Residence",
+        "description": "This allowes you to create or add new residence."
+    },
+    "deleteResident": {
+        "value": "Delete Residence",
+        "description": "This allowes you to delete a residence."
+    },
+    "updateResident": {
+        "value": "Update Residence",
+        "description": "This allowes you to update a residence."
+    },
+    "updateResiStates": {
+        "value": "Update Residence Status",
+        "description": "This allowes you to update a residence states such as publish, review, active."
+    }
+}

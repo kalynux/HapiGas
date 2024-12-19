@@ -1,0 +1,60 @@
+import mongoose from 'mongoose';
+import { COLLECTION, ROLE } from '../constants/db.constant.js';
+
+const userSchema = new mongoose.Schema(
+    {
+        username: {
+            type: String,
+            required: false,
+        },
+        firstName: {
+            type: String,
+            required: false,
+        },
+        lastName: {
+            type: String,
+            required: false,
+        },
+        email: {
+            type: String,
+            unique: false,
+        },
+        primaryPhone: {
+            type: String,
+            required: true,
+            unique: true,
+        },
+        otherPhones: {
+            type: [String],
+            required: false,
+        },
+        avatar: {
+            type: String,
+            required: false,
+        },
+        agreeToTerms: {
+            type: Boolean,
+            required: true,
+        },
+        role: {
+            type: String,
+            default: ROLE.USER,
+        },
+        whatsapp: {
+            type: String,
+            required: false,
+        },
+        address: {
+            type: String,
+            required: true,
+        },
+        addressDescription: {
+            type: String,
+            required: true,
+        },
+    },
+    { timestamps: true }
+);
+
+const Users = mongoose.model(COLLECTION.USERS, userSchema);
+export default Users;
