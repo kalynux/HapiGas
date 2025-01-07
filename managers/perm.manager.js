@@ -1,58 +1,22 @@
-import { ROLE } from '../constants/db.constant.js';
 import dotenv from 'dotenv';
 dotenv.config();
+import roleBaseFile from '../role-setup.json' assert { type: 'json' };
+import errorHandler from "./error.manager";
 
 class PermisionManager {
-    constructor(req, res, next) {
-        this.req = req;
-        this.res = res;
-        this.next = next;
-    }
-
-    canRoleAddResidence(role) {
-        return true; // *********************** remove this later
-        return this.isPublisher(role);
-    }
-
-    canRoleChangeResidenceState(role, action) {
-        return true; // *********************** remove this later
-        if (action === 'update_residence_active_state') {
-            return this.isSuperUser(role);
-        } else {
-            return this.isPublisher(role);
+    constructor() {}
+    
+    hasPermission(userRole, onAction) {
+        try {
+            const role = userRole.toUpperCase()
+            const rolePermissions = roleBaseFile[role].actions;
+            const hasPermission = rolePermissions.includes(onAction);
+            return hasPermission;
+        } catch (error) {
+            errorHandler.logErrorsToFile(error);
+            console.error(`Error while checking permission: ${error}`);
+            return false;
         }
-    }
-
-    isBackOfficeUser(role) {
-        const roles = [ROLE.ADMIN, ROLE.HOTEL, ROLE.AGENT, ROLE.SUPER_ADMIN];
-        return !!roles.includes(role);
-    }
-
-    isPublisher(role) {
-        const roles = [ROLE.ADMIN, ROLE.HOTEL, ROLE.AGENT, ROLE.PRIVATE, ROLE.SUPER_ADMIN];
-        return !!roles.includes(role);
-    }
-
-    isSuperUser(role) {
-        const roles = [ROLE.ADMIN, ROLE.EMPLOYER, ROLE.SUPER_ADMIN];
-        return !!roles.includes(role);
-    }
-
-    isSuperAdmin(role) {
-        const roles = [ROLE.ADMIN, ROLE.SUPER_ADMIN];
-        return !!roles.includes(role);
-    }
-
-    isSuperSuperAdmin(role) {
-        return role === ROLE.SUPER_ADMIN;
-    }
-
-    isEnoughCredits(credits) {
-        return !!(Number(credits) >= process.env.MIN_CREDITS);
-    }
-
-    isNormalCreditsState(credits) {
-        return !!(Number(credits) >= process.env.NORMAL_CREDITS);
     }
 }
 

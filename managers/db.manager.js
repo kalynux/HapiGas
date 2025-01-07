@@ -1,8 +1,7 @@
 import dbConnection from '../config/dbConfigs/connect.mongo.js';
-import Residences from '../models/residences.model.js';
+import Bottles from '../models/bottles.model.js';
 import Comments from '../models/comments.model.js';
 import CommissionFee from '../models/commissionFee.model.js';
-import HOTEL from '../models/hotel.model.js';
 import ContactFees from '../models/contactFee.model.js';
 import FlaggedResidences from '../models/flaggedResidences.model.js';
 import InterestedResidences from '../models/interestedResidences.model.js';
@@ -18,10 +17,9 @@ const utils = new Utility();
 
 export default class DBManager {
     constructor() {
-        this.Residences = Residences;
+        this.Bottles = Bottles;
         this.Comments = Comments;
         this.CommissionFee = CommissionFee;
-        this.HOTEL = HOTEL;
         this.ContactFees = ContactFees;
         this.FlaggedResidenceslaggedResidences = FlaggedResidences;
         this.InterestedResidences = InterestedResidences;
@@ -41,23 +39,6 @@ export default class DBManager {
     getModel(model) {
         return this[model.toLowerCase()];
     }
-
-    // getModels() {
-    //     return {
-    //         Residences: this.Residences,
-    //         comments: this.comments,
-    //         commissionFee: this.commissionFee,
-    //         hotel: this.hotel,
-    //         contactFees: this.contactFees,
-    //         flaggedResidences: this.flaggedResidences,
-    //         interestedResidences: this.interestedResidences,
-    //         likedResidences: this.likedResidences,
-    //         rating: this.rating,
-    //         savedResidences: this.savedResidences,
-    //         agent: this.agent,
-    //         users: this.users
-    //     }
-    // }
 
     // Function to create a record
     async save({ modelName, data }) {

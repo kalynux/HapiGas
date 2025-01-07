@@ -4,16 +4,17 @@ import { z } from 'zod';
 import { ROLE } from '../constants/db.constant.js';
 import {
     agentSchema,
-    newResiSchema,
-    privateSchema,
+    newBottleSchema,
+    adminSchema,
     userLoginSchema,
     userSchema,
     userSocialLoginSchema,
+    storeOwnerSchema,
 } from '../models/validation.model.js';
 // import Joi from 'joi';
 
 class Validation {
-    constructor() {}
+    constructor() { }
 
     isValidUsername = (data) => {
         const regex = /^(?![_\.])(?!.*[_.]{2})[a-zA-Z0-9_]{3,16}$/;
@@ -124,10 +125,12 @@ class Validation {
     }
 
     zIsValidRegistrationInput(input, role = '') {
-        if (role === ROLE.AGENT) {
+        if (role === ROLE.DELIVERY_AGENT) {
             return agentSchema.safeParse(input);
-        } else if (role === ROLE.PRIVATE) {
-            return privateSchema.safeParse(input);
+        } else if (role === ROLE.ADMIN || role === ROLE.ASSISTANT || role === ROLE.SUPER_ADMIN) {
+            return adminSchema.safeParse(input);
+        } else if (role === ROLE.STORE_OWNER) {
+            return storeOwnerSchema.safeParse(input);
         } else {
             return userSchema.safeParse(input);
         }
@@ -137,8 +140,8 @@ class Validation {
         return userSocialLoginSchema.safeParse(input);
     }
 
-    zIsValidNewResiInput(input) {
-        return newResiSchema.safeParse(input);
+    zIsValidNewBottleInput(input) {
+        return newBottleSchema.safeParse(input);
     }
 }
 export default Validation;

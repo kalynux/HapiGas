@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "nodemon postinstall server.js",
     "sec-dev": "set SSL_CRT_FILE=C:/Windows/System32/cert.crt && set SSL_KEY_FILE=C:/Windows/System32/cert.key && set HTTPS=true && npm run dev",
-    "start": "NODE_ENV='production' pm2 start server.js --name 'lunaCab-Server' --restart-delay 3000",
+    "start": "NODE_ENV='production' pm2 start server.js --name 'hapiGas-Server' --restart-delay 3000",
     "docker-set-server": "node docker-server.js",
     "docker-set-redis": "node docker-redis.js",
     "test": "echo \"Error: no test specified\" && exit 1"

@@ -8,7 +8,7 @@ dotenv.config()
 class Notification {
     httpSMSClient;
     messageHeader;
-    system_HttpSMSHeaderContent = `LunaCAB \n${('-').repeat(32)} \n\n`
+    system_HttpSMSHeaderContent = `HapiGas \n${('-').repeat(32)} \n\n`
     system_HttpSMSFooterContent = `\n\n${('-').repeat(32)} \nA.Z.I-D.E.V - Team. Thank you`
     role;
 
@@ -18,7 +18,7 @@ class Notification {
 
     sendHttpSMS({ phone, sender, message }) {
         this.httpSMSClient.messages.postSend({
-            content: message || 'Hi here is ulrich ohw are you ',
+            content: message || 'Hi here is ulrich how are you ',
             from: sender || '+237621236023',
             to: phone || '+237672745831',
         }).then((message) => {

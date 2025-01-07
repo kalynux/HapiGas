@@ -163,8 +163,8 @@ export default class FileManager {
         const videoStream = this.bufferToStream(file.buffer);
         const snippet = {
             title: info?.title || file.filename,
-            description: info?.description || 'New video from Lunacab',
-            tags: info?.tags || ['lunacab', 'hotel', 'room', 'rent', 'building', 'bed'],
+            description: info?.description || 'New video from HapiGas',
+            tags: info?.tags || ['hapigas', 'hotel', 'room', 'rent', 'building', 'bed'],
             categoryId: info?.categoryId || '22',
             privacyStatus: info?.privacyStatus || 'private',
         };

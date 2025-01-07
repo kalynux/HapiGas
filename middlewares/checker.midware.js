@@ -14,8 +14,6 @@ const common = new Common();
 export function checkUserLoginInfo(req, res, next) {
     const { success, data, error } = validation.zIsValidLoginInput(req.body.params);
 
-    console.log({ success, data, error });
-    // return res.send({ success, data, error });
     // there should be atleast one params
     const { phone, username, email } = req.body.params;
     if (!phone && !username && !email) {
@@ -24,7 +22,7 @@ export function checkUserLoginInfo(req, res, next) {
 
     if (success && !!data) {
         console.log('moving to next');
-        req['cleanData'] = data;
+        req['cleanLData'] = data;
         next();
     } else {
         res.send(
@@ -42,17 +40,17 @@ export function checkUserInfo(req, res, next) {
         req.body.params,
         req.body.params?.role
     );
+    const { success: l_success, data: l_data, error: l_error } = validation.zIsValidLoginInput(req.body.params);
 
-    // return res.send({ success, data, error });
-
-    if (success && !!data) {
+    if (success && l_success && !!data && !!l_data) {
         req['cleanData'] = data;
+        req['cleanLData'] = l_data;
         next();
     } else {
         res.send(
             resp.setCustomRes({
                 response: resp.getError('request', 'badRequest'),
-                message: error.issues,
+                message: error?.issues || l_error.issues,
                 field: 'errors',
             })
         );
@@ -81,14 +79,13 @@ export function checkSocialUserInfo(req, res, next) {
     }
 }
 
-export function checkResidenceInfo(req, res, next) {
+export function checkBottleInfo(req, res, next) {
     // req['cleanData'] = req.body;
     // next();
-    req.body.price = Number(req.body.price);
-    req.body.currency = JSON.parse(req.body.currency);
-    req.body.useAccountContact = utils.stringToBoolean(req.body.useAccountContact);
-    console.log('NEW BODY', req.body);
-    const { success, data, error } = validation.zIsValidNewResiInput(req.body);
+    // req.body.price = Number(req.body.price);
+    // req.body.currency = JSON.parse(req.body.currency);
+    // req.body.useAccountContact = utils.stringToBoolean(req.body.useAccountContact);
+    const { success, data, error } = validation.zIsValidNewBottleInput(req.body);
 
     if (success && !!data) {
         req['cleanData'] = data;

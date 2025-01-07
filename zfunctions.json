@@ -30,6 +30,7 @@
         "createAgentProfile",
         "editBottles",
         "deleteBottles",
+        "STOPPED on error constant update",
         "addBottles",
         "archiveOrderHistory",
         "viewAllUsers",

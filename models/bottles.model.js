@@ -1,9 +1,7 @@
 import mongoose from 'mongoose';
-import { commissionFeeSchema } from './commissionFee.model.js';
-import { contactFeeSchema } from './contactFee.model.js';
-import { COLLECTION, displayPriority, FEETYPE, REVIEWSTATE } from '../constants/db.constant.js';
+import { COLLECTION } from '../constants/db.constant.js';
 
-const residenciesSchema = new mongoose.Schema(
+const bottleSchema = new mongoose.Schema(
     {
         type: {
             type: String,
@@ -24,7 +22,7 @@ const residenciesSchema = new mongoose.Schema(
                 label: String,
             },
             required: true,
-            default: {symbol: 'Kg', label: 'Kilograms',}
+            default: { symbol: 'Kg', label: 'Kilograms', }
         },
         price: {
             type: Number,
@@ -37,8 +35,9 @@ const residenciesSchema = new mongoose.Schema(
                     required: true,
                 },
                 label: String,
-                symbol:String,
+                symbol: String,
             },
+            default: { code: 'XAF', symbol: 'FCFA', label: 'CFA Franc BEAC' },
             required: true,
         },
         images: {
@@ -49,5 +48,5 @@ const residenciesSchema = new mongoose.Schema(
     { timestamps: true }
 );
 
-const Residences = mongoose.model(COLLECTION.RESIDENCES, residenciesSchema);
-export default Residences;
+const Bottles = mongoose.model(COLLECTION.BOTTLES, bottleSchema);
+export default Bottles;

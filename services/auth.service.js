@@ -67,8 +67,8 @@ export class AuthService {
                         role === ROLE.AGENT
                             ? COLLECTION.AGENT
                             : role === ROLE.HOTEL
-                            ? COLLECTION.HOTEL_USER
-                            : COLLECTION.USERS;
+                                ? COLLECTION.HOTEL_USER
+                                : COLLECTION.USERS;
                     const type = role === ROLE.PRIVATE ? 'AGENCE' : undefined;
 
                     // check agreeToTerms
@@ -133,16 +133,8 @@ export class AuthService {
 
     login({ req, res, type = null }) {
         return new Promise(async (resolve, reject) => {
-            const { password, role, ...userInput } = req.cleanData;
-            console.log(password, role, req.cleanData);
-            console.log(userInput);
-            const modelName =
-                role === ROLE.AGENT
-                    ? COLLECTION.AGENT
-                    : role === ROLE.HOTEL
-                    ? COLLECTION.HOTEL_USER
-                    : COLLECTION.USERS;
-            // const userInput = req.cleanData;
+            const { password, role, ...userInput } = req.cleanLData;
+            const modelName = this.getUserTable(role)
             const { status, data } = await this.db.getOne({
                 modelName,
                 filters: userInput,
@@ -301,11 +293,23 @@ export class AuthService {
         });
     }
 
+
+    getUserTable(role) {
+        const roleToCollectionMap = {
+            [ROLE.ADMIN]: COLLECTION.ADMINS,
+            [ROLE.ASSISTANT]: COLLECTION.ADMINS,
+            [ROLE.SUPER_ADMIN]: COLLECTION.ADMINS,
+            [ROLE.STORE_OWNER]: COLLECTION.STORE_OWNER,
+            [ROLE.DELIVERY_AGENT]: COLLECTION.DELIVERY_AGENT,
+            [ROLE.USER]: COLLECTION.USERS,
+        };
+
+        return roleToCollectionMap[role] || COLLECTION.USERS;
+    }
+
     async checkLoginAttemp({ req, res }) {
         // check later if it is possible to pass the login as a callback
         return new Promise(async (resolve, reject) => {
-            const ipAddr = req.ip;
-            console.log(ipAddr);
             await this.login({ req, res }).then((response) => resolve(response));
         });
 

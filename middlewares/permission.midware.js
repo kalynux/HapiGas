@@ -79,11 +79,9 @@ export function checkPermissions(req, res, next) {
     if (req.body.backAction) {
         const backAction = req.body.backAction;
         if (req.authInfo) {
-            const { role: userRole, userId, agentId, hotelId, type } = req.authInfo;
-            console.log(futureRoles);
-            console.log(req.authInfo);
-            const userBackActions = futureRoles[type][userRole]['privileges'];
-            if (userBackActions.includes(backAction)) {
+            const { role } = req.authInfo;
+            const hasPermission = perm.hasPermission(role, backAction);
+            if (hasPermission) {
                 return next();
             } else {
                 const errorMessage = resp.getRes(resp.getError('permission', backAction));

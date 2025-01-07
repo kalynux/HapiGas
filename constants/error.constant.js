@@ -391,66 +391,171 @@ const errors = {
         },
     },
     permission: {
-        addResidence: {
-            status: 403,
-            message:
-                'You do not have permission to add a residence, please sign in as an Agent or Hotel Manager',
-            code: 'PERM100',
-        },
-        hotel_plan_not_active: {
-            status: 403,
-            message: 'Please activate a plan to continue',
-            code: 'PERM102',
-        },
-        lackCredits: {
-            status: 403,
-            message: 'You do not have enough credits',
-            code: 'PERM101',
-        },
         unknownUser: {
             status: 403,
-            message: 'User is not authenticated',
-            code: 'PERM103',
+            message: 'You have not login, Please log in an try again',
+            code: 'PERM100',
         },
         unknownAction: {
             status: 403,
-            message: 'Back-Action was not defined',
-            code: 'PERM104',
+            message: 'The server does not support the resource requested. Please try again or contact our support team.',
+            code: 'PERM101',
         },
         badAction: {
             status: 403,
-            message: 'Back-Action is not allowed for this request',
+            message: 'The resource you are trying to access is not available. Please try again or contact our support team.',
+            code: 'PERM102',
+        },
+        viewBottles:{
+            status: 403,
+            message: 'You are not allowed to view bottles. Please contact our support team.',
+            code: 'PERM103',
+        },
+        editMyBottles: {
+            status: 403,
+            message: 'You are not allowed to edit your bottles. Please contact our support team.',
+            code: 'PERM104',
+        },
+        deleteMyBottles: {
+            status: 403,
+            message: 'You are not allowed to delete your bottles. Please contact our support team.',
             code: 'PERM105',
         },
-        updateResidenceState: {
+        addMyBottles: {
             status: 403,
-            message: 'Your role does not allow you change residence state',
+            message: 'You are not allowed to add your bottles. Please contact our support team.',
             code: 'PERM106',
         },
-        createResident: {
+        createOrder: {
             status: 403,
-            message:
-                'Your role does not allow you to add new residence state. Check your role settings',
+            message: 'You are not allowed to create orders. Please contact our support team.',
             code: 'PERM107',
         },
-        deleteResident: {
+        editOrder: {
             status: 403,
-            message:
-                'Your role does not allow you to delete residence state. Check your role settings',
+            message: 'You are not allowed to edit orders. Please contact our support team.',
             code: 'PERM108',
         },
-        updateResident: {
+        viewOrders: {
             status: 403,
-            message:
-                'Your role does not allow you to update residence state. Check your role settings',
+            message: 'You are not allowed to view orders. Please contact our support team.',
             code: 'PERM109',
         },
-        updateResiStates: {
+        viewOrderHistory: {
             status: 403,
-            message:
-                'Your role does not allow you to update the status of a residence state. Check your role settings',
-            code: 'PERM109',
+            message: 'You are not allowed to view order history. Please contact our support team.',
+            code: 'PERM110',
         },
+        changeOrderStatus: {
+            status: 403,
+            message: 'You are not allowed to change order status. Please contact our support team.',
+            code: 'PERM111',
+        },
+        deleteOrderHistory: {
+            status: 403,
+            message: 'You are not allowed to delete order history. Please contact our support team.',
+            code: 'PERM112',
+        },
+        viewMyProfile: {
+            status: 403,
+            message: 'You are not allowed to view your profile. Please contact our support team.',
+            code: 'PERM113',
+        },
+        editMyProfile: {
+            status: 403,
+            message: 'You are not allowed to edit your profile. Please contact our support team.',
+            code: 'PERM114',
+        },
+        createMyProfile: {
+            status: 403,
+            message: 'You are not allowed to create your profile. Please contact our support team.',
+            code: 'PERM115',
+        },
+        processPayment: {
+            status: 403,
+            message: 'You are not allowed to process payments. Please contact our support team.',
+            code: 'PERM116',
+        },
+        viewTickets: {
+            status: 403,
+            message: 'You are not allowed to view tickets. Please contact our support team.',
+            code: 'PERM117',
+        },
+        createTicket: {
+            status: 403,
+            message: 'You are not allowed to create tickets. Please contact our support team.',
+            code: 'PERM118',
+        },
+        editTicket: {
+            status: 403,
+            message: 'You are not allowed to edit tickets. Please contact our support team.',
+            code: 'PERM119',
+        },
+        viewStoreBottles: {
+            status: 403,
+            message: 'You are not allowed to view store bottles. Please contact our support team.',
+            code: 'PERM120',
+        },
+        editStoreBottles: {
+            status: 403,
+            message: 'You are not allowed to edit store bottles. Please contact our support team.',
+            code: 'PERM121',
+        },
+        deleteStoreBottles: {
+            status: 403,
+            message: 'You are not allowed to delete store bottles. Please contact our support team.',
+            code: 'PERM122',
+        },
+        addStoreBottles: {
+            status: 403,
+            message: 'You are not allowed to add store bottles. Please contact our support team.',
+            code: 'PERM123',
+        },
+        viewStoreProfile: {
+            status: 403,
+            message: 'You are not allowed to view store profiles. Please contact our support team.',
+            code: 'PERM124',
+        },
+        editStoreProfile: {
+            status: 403,
+            message: 'You are not allowed to edit store profiles. Please contact our support team.',
+            code: 'PERM125',
+        },
+        createStore: {
+            status: 403,
+            message: 'You are not allowed to create stores. Please contact our support team.',
+            code: 'PERM126',
+        },
+        requestPayment: {
+            status: 403,
+            message: 'You are not allowed to request payments. Please contact our support team.',
+            code: 'PERM127',
+        },
+        viewAgentProfile: {
+            status: 403,
+            message: 'You are not allowed to view agent profiles. Please contact our support team.',
+            code: 'PERM128',
+        },
+        editAgentProfile: {
+            status: 403,
+            message: 'You are not allowed to edit agent profiles. Please contact our support team.',
+            code: 'PERM129',
+        },
+        createAgentProfile: {
+            status: 403,
+            message: 'You are not allowed to create agent profiles. Please contact our support team.',
+            code: 'PERM130',
+        },
+        editBottles: {
+            status: 403,
+            message: 'You are not allowed to edit bottles. Please contact our support team.',
+            code: 'PERM131',
+        },
+        deleteBottles: {
+            status: 403,
+            message: 'You are not allowed to delete bottles. Please contact our support team.',
+            code: 'PERM132',
+        }
     },
 };
 

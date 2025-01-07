@@ -4,8 +4,9 @@ dotenv.config();
 export const COLLECTION = {
     USERS: 'Users',
     DELIVERY_AGENT: 'DeliveryAgent',
-    STORES: 'Stores',
+    STORE_OWNER: 'StoreOwner',
     ADMINS: 'Admins',
+    STORES: 'Stores',
     ORDERS: 'Orders',
     TICKETS: 'Tickets',
     ARCHIVE_ORDERS: 'ArchiveOrders',
