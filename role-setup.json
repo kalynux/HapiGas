@@ -12,8 +12,8 @@
             "addMyBottles",
             "createOrder",
             "editOrder",
-            "viewOrders",
-            "viewOrderHistory",
+            "viewMyOrders",
+            "viewMyOrderHistory",
             "changeOrderStatus",
             "deleteOrderHistory",
             "viewMyProfile",
@@ -25,7 +25,7 @@
             "editTicket"
         ]
     },
-    "STORE_OWNER": {
+    "ASSISTANT": {
         "order_status": [
             "awaiting",
             "in_transit",
@@ -38,8 +38,8 @@
             "editStoreBottles",
             "deleteStoreBottles",
             "addStoreBottles",
-            "viewOrders",
-            "viewOrderHistory",
+            "viewStoreOrders",
+            "viewStoreOrderHistory",
             "changeOrderStatus",
             "deleteOrderHistory",
             "viewStoreProfile",
@@ -60,8 +60,8 @@
             "cancelled"
         ],
         "actions": [
-            "viewOrders",
-            "viewOrderHistory",
+            "viewAgentOrders",
+            "viewAgentOrderHistory",
             "changeOrderStatus",
             "viewAgentProfile",
             "editAgentProfile",

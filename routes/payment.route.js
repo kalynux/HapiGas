@@ -1,7 +1,7 @@
 import express from 'express'
 import { createPayment } from '../controllers/payment/payment.controller.js'
 import { authStrictToken } from '../middlewares/auth.midware.js'
-import { updateResidenceStateEnd } from '../controllers/residences.controller.js'
+import { updateResidenceStateEnd } from '../controllers/bottles.controller.js'
 
 const router = express.Router()
 

@@ -127,10 +127,10 @@ class Validation {
     zIsValidRegistrationInput(input, role = '') {
         if (role === ROLE.DELIVERY_AGENT) {
             return agentSchema.safeParse(input);
-        } else if (role === ROLE.ADMIN || role === ROLE.ASSISTANT || role === ROLE.SUPER_ADMIN) {
+        } else if (role === ROLE.ADMIN || role === ROLE.ASSISTANT) {
+            return agenceAdminSchema.safeParse(input);
+        } else if (role === ROLE.SUPER_ADMIN) {
             return adminSchema.safeParse(input);
-        } else if (role === ROLE.STORE_OWNER) {
-            return storeOwnerSchema.safeParse(input);
         } else {
             return userSchema.safeParse(input);
         }

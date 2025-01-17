@@ -69,10 +69,10 @@ export const agentSchema = z
         agreeToTerms: z.boolean().refine((value) => value === true, {
             message: 'You must agree to our terms and conditions to proceed.',
         }),
+        avatar: z.string(),
         bio: z.string().max(200),
         primaryPhone: phoneValidationSchema,
-        momoPaymentNumber: phoneValidationSchema,
-        omPaymentNumber: phoneValidationSchema,
+        paymentNumber: phoneValidationSchema,
         otherPhones: z.array(phoneValidationSchema),
         whatsapp: phoneValidationSchema,
         role: z.string().toUpperCase(),
@@ -87,20 +87,18 @@ export const agentSchema = z
     .partial({
         nickname: true,
         bio: true,
-        momoPaymentNumber: true,
-        omPaymentNumber: true,
+        paymentNumber: true,
         otherPhones: true,
         whatsapp: true,
     });
 
-export const storeOwnerSchema = z
+export const agenceAdminSchema = z
     .object({
         firstName: z.string().max(30),
         lastName: z.string().max(30),
         email: z.string().email(),
         primaryPhone: phoneValidationSchema,
-        momoPaymentNumber: phoneValidationSchema,
-        omPaymentNumber: phoneValidationSchema,
+        paymentNumber: phoneValidationSchema,
         otherPhones: z.array(phoneValidationSchema),
         whatsapp: phoneValidationSchema,
         region: z.string(),
@@ -119,11 +117,48 @@ export const storeOwnerSchema = z
     })
     .partial({
         email: true,
-        momoPaymentNumber: true,
-        omPaymentNumber: true,
+        paymentNumber: true,
         otherPhones: true,
         whatsapp: true,
         bio: true
+    });
+
+export const agenceStoreSchema = z
+    .object({
+        name: z.string().max(50, "Name must be at most 50 characters long").min(2, "Name must be at least 2 characters long"),
+        description: z.string(),
+        logo: z.string().url("Logo must be a valid URL"),
+        banner: z.string().url("Banner must be a valid URL"),
+        address: z.string(),
+        location: z.object({
+            longitude: z.number(),
+            latitude: z.number(),
+        }),
+        contact_number: phoneValidationSchema,
+        website: z.string().url("Website must be a valid URL"),
+        facebook: z.string().url("Facebook must be a valid URL"),
+        opening_hours: z.array(
+            z.object({
+                day: z.string(),
+                open: z.string().regex(/^(0[0-9]|1[0-2]):[0-5][0-9](AM|PM)$/i, "Open time must be in HH:MM AM/PM format"),
+                close: z.string().regex(/^(0[0-9]|1[0-2]):[0-5][0-9](AM|PM)$/i, "Close time must be in HH:MM AM/PM format"),
+            })
+        ),
+        services_offered: z.array(z.string()),
+        payment_methods: z.array(z.string()),
+        bottles: z.array(z.object({
+            number: z.number(), // the number of the bottle in stock
+            bottle: z.string(), // the id of the bottle
+        })),
+    })
+    .partial({
+        description: true,
+        logo: true,
+        banner: true,
+        location: true,
+        website: true,
+        facebook: true,
+        services_offered: true
     });
 
 export const adminSchema = z

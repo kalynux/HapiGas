@@ -2,18 +2,18 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 export const COLLECTION = {
-    USERS: 'Users',
-    DELIVERY_AGENT: 'DeliveryAgent',
-    STORE_OWNER: 'StoreOwner',
-    ADMINS: 'Admins',
-    STORES: 'Stores',
-    ORDERS: 'Orders',
-    TICKETS: 'Tickets',
-    ARCHIVE_ORDERS: 'ArchiveOrders',
-    ORDER_PAYMENTS: 'OrderPayments',
-    REQUEST_PAYMENTS: 'RequestPayments',
-    PAYMENT_TRANSACTIONS: 'PaymentTransactions',
-    BOTTLES: 'Bottles',
+    USERS: 'Users', // done
+    DELIVERY_AGENT: 'DeliveryAgent', // done
+    AGENCE_ADMIN: 'AgenceAdmin', // done
+    AGENCE_STORES: 'AgenceStores', // done
+    ADMINS: 'Admins', // done
+    ORDERS: 'Orders', // done
+    TICKETS: 'Tickets', // done
+    REQUEST_PAYMENTS: 'RequestPayments', // done
+    PAYMENT_TRANSACTIONS: 'PaymentTransactions', // done
+    BOTTLES: 'Bottles', // done
+    RATING: 'Rating', // done
+    // ARCHIVE_ORDERS: 'ArchiveOrders',
 };
 
 export const DBINFO = {
@@ -26,7 +26,6 @@ export const DBINFO = {
 export const ROLE = {
     USER: 'USER',
     DELIVERY_AGENT: "DELIVERY_AGENT",
-    STORE_OWNER: 'STORE_OWNER',
     ASSISTANT: 'ASSISTANT',
     ADMIN: 'ADMIN',
     SUPER_ADMIN: 'SUPER_ADMIN',
@@ -44,16 +43,59 @@ export const SHIPPING_METHOD = {
     STANDARD: "STANDARD",
 }
 
-export const ORDERSTATUS = {
-    PENDING: 'pending',
-    PROCESSING: 'processing',
-    APPROVED: 'approved',
-    IN_TRANSIT: 'in_transit',
-    RETURNED: 'returning',
-    REJECTED: 'Rejected',
-    COMPLETED: 'completed',
-    CANCELLED: 'cancelled',
+export const ORDER_STATUS = [
+    "PENDING",
+    "PROCESSING",
+    "APPROVED",
+    "IN_TRANSIT",
+    "RETURNED",
+    "REJECTED",
+    "COMPLETED",
+    "CANCELLED"
+]
+
+export const TICKET_SUBJECTS = [
+    'Payment Issue',
+    'Delivery Agent Issue',
+    'Delivery Requirements Issue',
+    'Information Request',
+    'Price Inquiry',
+    'Other'
+]
+
+export const TICKET_STATUS = [
+    "OPEN",
+    "IN_PROGRESS",
+    "RESOLVED",
+    "CLOSED",
+    "ON_HOLD",
+]
+
+export const TICKET_PRIORITY = [
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "URGENT",
+]
+
+export const PAYMENT_METHODS = {
+    MOMO: "MTN Mobile Money",
+    OM: "Orange Money",
+    CASH: "Cash In Hand",
 }
+
+export const PAYMENT_STATUS = [
+    "PENDING",
+    "COMPLETED",
+    "FAILED",
+    "REFUNDED",
+]
+
+export const PAYMENT_REQUEST_STATUS = [
+    "PENDING",
+    "APPROVED",
+    "REJECTED",
+]
 
 // REDIS DB CONSTANTS
 

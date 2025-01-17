@@ -6,7 +6,7 @@ import { initNotchPayment } from "./notchPay.controller.js";
 import DBManager from "../../managers/db.manager.js";
 import { COLLECTION } from "../../constants/db.constant.js";
 import { updateAgentCredits } from "../user.controller.js";
-import { updateResidenceStateEnd } from "../residences.controller.js";
+import { updateResidenceStateEnd } from "../bottles.controller.js";
 import PermisionManager from "../../managers/perm.manager.js";
 import successCode from "../../constants/success.constant.js";
 import { error } from "console";

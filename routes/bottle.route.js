@@ -11,7 +11,7 @@ import {
     updateResidenceStateEnd,
     getMyResidencesEnd,
     countResidencesEnd,
-} from '../controllers/residences.controller.js';
+} from '../controllers/bottles.controller.js';
 import { authStrictToken, authToken } from '../middlewares/auth.midware.js';
 import { checkPermissions } from '../middlewares/permission.midware.js';
 import { getFile, storeFile } from '../controllers/upload.controller.js';
@@ -22,7 +22,7 @@ const router = express.Router();
 const upload = new UploadService();
 
 router.post(
-    '/add/residence',
+    '/bottle/new',
     authStrictToken,
     getFile,
     checkPermissions,

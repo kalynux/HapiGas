@@ -1,4 +1,3 @@
-import { ORDERSTATUS } from "../constants/db.constant.js";
 import successCode from '../constants/success.constant.js';
 
 export class Common {

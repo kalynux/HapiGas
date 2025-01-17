@@ -1,0 +1,57 @@
+import mongoose from 'mongoose';
+import { COLLECTION, PAYMENT_METHODS, PAYMENT_STATUS } from "../constants/db.constant";
+
+
+const paymentSchema = new mongoose.Schema({
+    payerId: {
+        type: mongoose.Schema.Types.ObjectId, // Reference to the User for ORDER Payments or Agence for Request Payments model
+        required: true,
+        index: true,
+    },
+    receiverId: {
+        type: mongoose.Schema.Types.ObjectId, // Reference to the Agency for ORDER Payment or Delivery Agent for Request Payments model
+        required: true,
+        index: true,
+    },
+    paymentType: {
+        type: String,
+        enum: ['ORDER', 'REQUEST'],
+        required: true,
+    },
+    typeId: {
+        type: mongoose.Schema.Types.ObjectId, // Reference to the Order or Request model
+        required: true,
+        index: true,
+    },
+    amount: {
+        type: Number,
+        required: true,
+        min: 0, // Amount must be non-negative
+    },
+    paymentMethod: {
+        type: String,
+        enum: PAYMENT_METHODS,
+        required: true,
+    },
+    status: {
+        type: String,
+        enum: PAYMENT_STATUS,
+        default: 'PENDING',
+    },
+    transactionDate: {
+        type: Date,
+        default: Date.now,
+    },
+    transactionId: {
+        type: String,
+        required: true,
+        unique: true, // Ensure unique transaction IDs
+    },
+    additionalInfo: { // Optional field for any extra payment-related information
+        type: String,
+        maxlength: 500,
+    },
+}, { timestamps: true });
+
+const PaymentTransactions = mongoose.model(COLLECTION.PAYMENT_TRANSACTIONS, paymentSchema);
+export default PaymentTransactions;

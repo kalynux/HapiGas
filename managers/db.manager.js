@@ -8,7 +8,7 @@ import InterestedResidences from '../models/interestedResidences.model.js';
 import LikedResidences from '../models/likedResidences.model.js';
 import Analysis from '../models/analysis.model.js';
 import Rating from '../models/rating.model.js';
-import AGENT from '../models/agence.model.js';
+import AGENT from '../models/deliveryAgent.model.js';
 import Users from '../models/users.model.js';
 import Utility from '../utils/util.js';
 import errorHandler from './error.manager.js';

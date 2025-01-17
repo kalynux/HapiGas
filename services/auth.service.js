@@ -63,13 +63,8 @@ export class AuthService {
                     // registration starts
                     const { agreeToTerms, password, role, phone } = req.cleanData;
                     const userInput = req.cleanData;
-                    const modelName =
-                        role === ROLE.AGENT
-                            ? COLLECTION.AGENT
-                            : role === ROLE.HOTEL
-                                ? COLLECTION.HOTEL_USER
-                                : COLLECTION.USERS;
-                    const type = role === ROLE.PRIVATE ? 'AGENCE' : undefined;
+
+                    const modelName = this.getCollectionForRole(role)
 
                     // check agreeToTerms
                     if (!!!agreeToTerms)
@@ -83,7 +78,7 @@ export class AuthService {
                     const userPass = password ? await bcrypt.hash(password, 12) : null;
                     const userSaved = await this.db.save({
                         modelName,
-                        data: { ...userInput, password: userPass, type },
+                        data: { ...userInput, password: userPass },
                     });
 
                     if (userSaved.status === 'error') {
@@ -96,20 +91,18 @@ export class AuthService {
                     }
 
                     if (!userInput.role || userInput.role === ROLE.USER) {
-                        const { _id: userId, role, email, phone, username, type } = userSaved.data;
+                        const { _id: userId, role, email, phone, username } = userSaved.data;
                         const token = enc.signToken({
                             userId,
                             role,
                             email,
                             phone,
                             username,
-                            type,
                         });
                         const accessToken = enc.signAccessToken({
                             userId,
                             role,
                             valid: true,
-                            type,
                         });
                         res.access = {
                             name: 'accessToken',
@@ -134,7 +127,7 @@ export class AuthService {
     login({ req, res, type = null }) {
         return new Promise(async (resolve, reject) => {
             const { password, role, ...userInput } = req.cleanLData;
-            const modelName = this.getUserTable(role)
+            const modelName = this.getCollectionForRole(role)
             const { status, data } = await this.db.getOne({
                 modelName,
                 filters: userInput,
@@ -148,13 +141,13 @@ export class AuthService {
                 if (data.password && !password)
                     return resolve(this.resp.getRes(this.resp.getError('auth', 'password')));
 
-                const { _id: userId, role, email, phone, username, type } = data;
+                const { _id: userId, role, email, phone, username } = data;
 
                 // if user has no password, then generate token and send it to client else compare password
                 if (!data.password) {
-                    const token = enc.signToken({ userId, role, email, phone, username, type });
+                    const token = enc.signToken({ userId, role, email, phone, username });
                     res.local = { name: 'token', token, props: tokenCookieProps };
-                    const accessToken = enc.signAccessToken({ userId, role, valid: true, type });
+                    const accessToken = enc.signAccessToken({ userId, role, valid: true });
                     res.access = {
                         name: 'accessToken',
                         token: accessToken,
@@ -166,13 +159,12 @@ export class AuthService {
                 } else {
                     const verifiedPassword = await bcrypt.compare(password, data.password);
                     if (verifiedPassword) {
-                        const token = enc.signToken({ userId, role, email, phone, username, type });
+                        const token = enc.signToken({ userId, role, email, phone, username });
                         res.local = { name: 'token', token, props: tokenCookieProps };
                         const accessToken = enc.signAccessToken({
                             userId,
                             role,
                             valid: true,
-                            type,
                         });
                         res.access = {
                             name: 'accessToken',
@@ -259,9 +251,9 @@ export class AuthService {
             const { userId } = req.authInfo;
             const { status, data } = await this.users.getUserInfo({ userId });
             if (status === 'error') return resolve(this.resp.getRes(data));
-            const { email, phone, username, role, type } = data;
-            const token = enc.signToken({ userId, role, email, phone, username, type });
-            const accessToken = enc.signAccessToken({ userId, role, valid: true, type });
+            const { email, phone, username, role } = data;
+            const token = enc.signToken({ userId, role, email, phone, username });
+            const accessToken = enc.signAccessToken({ userId, role, valid: true });
             res.access = { name: 'accessToken', token: accessToken, props: tokenCookieProps };
             res.local = { name: 'token', token, props: tokenCookieProps };
 
@@ -284,9 +276,12 @@ export class AuthService {
         });
     }
 
-    logoutUser() {
-        // create a blacklist table in redis to store log out token for a short period of time befaore deleteing it
+    logoutUser({ res }) {
+        // create a blacklist table in redis to store log out token for a short period of time before deleting it
         return new Promise((resolve, reject) => {
+            if (!res) {
+                return reject(new Error('Response object is required'));
+            }
             res.clearCookie('token');
             res.clearCookie('accessToken');
             resolve(this.resp.getRes({ message: 'Logged out successfully' }));
@@ -294,14 +289,14 @@ export class AuthService {
     }
 
 
-    getUserTable(role) {
+    getCollectionForRole(role) {
         const roleToCollectionMap = {
-            [ROLE.ADMIN]: COLLECTION.ADMINS,
-            [ROLE.ASSISTANT]: COLLECTION.ADMINS,
+            [ROLE.ADMIN]: COLLECTION.AGENCE_ADMIN,
+            [ROLE.ASSISTANT]: COLLECTION.AGENCE_ADMIN,
             [ROLE.SUPER_ADMIN]: COLLECTION.ADMINS,
-            [ROLE.STORE_OWNER]: COLLECTION.STORE_OWNER,
             [ROLE.DELIVERY_AGENT]: COLLECTION.DELIVERY_AGENT,
             [ROLE.USER]: COLLECTION.USERS,
+            [false || undefined]: COLLECTION.USERS,
         };
 
         return roleToCollectionMap[role] || COLLECTION.USERS;

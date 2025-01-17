@@ -7,16 +7,23 @@ const ratingSchema = new mongoose.Schema({
         ref: COLLECTION.USERS,
         required: true
     },
-    ratedEntity: {
+    agenceId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: COLLECTION.USERS, // Reference to either AGENT or HOTEL
-        required: true
+        ref: COLLECTION.AGENCE_STORES, // Reference to the store of an agence
+    },
+    agentId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: COLLECTION.DELIVERY_AGENT, // Reference to a delivery agent
     },
     rating: {
         type: Number,
         required: true,
         min: 1,
         max: 5
+    },
+    comment: {
+        type: String,
+        required: false
     }
 }, { timestamps: true });
 
