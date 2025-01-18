@@ -1,6 +1,5 @@
 /*eslint-disable*/
 import libphonenumber from 'google-libphonenumber';
-import { z } from 'zod';
 import { ROLE } from '../constants/db.constant.js';
 import {
     agentSchema,
@@ -9,7 +8,7 @@ import {
     userLoginSchema,
     userSchema,
     userSocialLoginSchema,
-    storeOwnerSchema,
+    agenceAdminSchema,
 } from '../models/validation.model.js';
 // import Joi from 'joi';
 
@@ -103,23 +102,6 @@ class Validation {
         return regex.test(data);
     };
 
-    // JoiIsValidRegistrationInput() {
-    //     const schema = Joi.object({
-    //         username: Joi.string().alphanum().min(3).max(20),
-    //         email: Joi.string().email(),
-    //         phone: Joi.string()
-    //             .regex(/^\+(?:[0-9]●?){6,14}[0-9]$/)
-    //             .required(),
-    //         role: Joi.string().required(),
-    //         password: Joi.string()
-    //             .min(8)
-    //             .max(16)
-    //             .regex(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,16}$/),
-    //         address: Joi.string().min(5).max(100).required(),
-    //         // facebook: Joi.string().regex(/^(?:(?:https?:\/\/)?(?:www\.)?(?:facebook\.com|fb\.watch|fb\.me|fb\.com|)))
-    //     }).with('password', 'repeat_password');
-    // }
-
     zIsValidLoginInput(input) {
         return userLoginSchema.safeParse(input);
     }
@@ -129,7 +111,7 @@ class Validation {
             return agentSchema.safeParse(input);
         } else if (role === ROLE.ADMIN || role === ROLE.ASSISTANT) {
             return agenceAdminSchema.safeParse(input);
-        } else if (role === ROLE.SUPER_ADMIN) {
+        } else if (role === ROLE.SUPER_ADMIN || role === ROLE.SUPER_ASSISTANT) {
             return adminSchema.safeParse(input);
         } else {
             return userSchema.safeParse(input);

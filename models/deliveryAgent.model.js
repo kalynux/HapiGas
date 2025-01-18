@@ -35,12 +35,7 @@ const deliveryAgentSchema = new mongoose.Schema(
             required: true,
             unique: true,
         },
-        momoPaymentNumber: {
-            type: String,
-            required: false,
-            unique: true,
-        },
-        omPaymentNumber: {
+        paymentNumber: {
             type: String,
             required: false,
             unique: true,
@@ -65,6 +60,16 @@ const deliveryAgentSchema = new mongoose.Schema(
             type: String,
             required: true,
         },
+        ratings: {
+            type: Number,
+            default: 0,
+            min: 0,
+            max: 5,
+        },
+        agences: {
+            type: [{ type: mongoose.Schema.Types.ObjectId, ref: COLLECTION.AGENCE_STORES }],
+            required: false,
+        }
     },
     { timestamps: true }
 );

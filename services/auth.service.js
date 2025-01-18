@@ -61,7 +61,7 @@ export class AuthService {
                     console.log(response.code);
                     console.log('Registration has STARTED');
                     // registration starts
-                    const { agreeToTerms, password, role, phone } = req.cleanData;
+                    const { agreeToTerms, password, role, primaryPhone } = req.cleanData;
                     const userInput = req.cleanData;
 
                     const modelName = this.getCollectionForRole(role)
@@ -69,9 +69,9 @@ export class AuthService {
                     // check agreeToTerms
                     if (!!!agreeToTerms)
                         return resolve(this.resp.getRes(this.resp.getError('auth', 'terms')));
-                    if (!!!phone)
+                    if (!!!primaryPhone)
                         return resolve(
-                            this.resp.getRes(this.resp.getError('userDetails', 'phone'))
+                            this.resp.getRes(this.resp.getError('userDetails', 'primaryPhone'))
                         );
 
                     // next
@@ -91,13 +91,12 @@ export class AuthService {
                     }
 
                     if (!userInput.role || userInput.role === ROLE.USER) {
-                        const { _id: userId, role, email, phone, username } = userSaved.data;
+                        const { _id: userId, role, email, primaryPhone } = userSaved.data;
                         const token = enc.signToken({
                             userId,
                             role,
                             email,
-                            phone,
-                            username,
+                            primaryPhone,
                         });
                         const accessToken = enc.signAccessToken({
                             userId,
@@ -141,11 +140,11 @@ export class AuthService {
                 if (data.password && !password)
                     return resolve(this.resp.getRes(this.resp.getError('auth', 'password')));
 
-                const { _id: userId, role, email, phone, username } = data;
+                const { _id: userId, role, email, primaryPhone, username } = data;
 
                 // if user has no password, then generate token and send it to client else compare password
                 if (!data.password) {
-                    const token = enc.signToken({ userId, role, email, phone, username });
+                    const token = enc.signToken({ userId, role, email, primaryPhone, username });
                     res.local = { name: 'token', token, props: tokenCookieProps };
                     const accessToken = enc.signAccessToken({ userId, role, valid: true });
                     res.access = {
@@ -159,7 +158,7 @@ export class AuthService {
                 } else {
                     const verifiedPassword = await bcrypt.compare(password, data.password);
                     if (verifiedPassword) {
-                        const token = enc.signToken({ userId, role, email, phone, username });
+                        const token = enc.signToken({ userId, role, email, primaryPhone, username });
                         res.local = { name: 'token', token, props: tokenCookieProps };
                         const accessToken = enc.signAccessToken({
                             userId,
@@ -186,8 +185,8 @@ export class AuthService {
     }
 
     async isRegistered() {
-        const { email, phone, username } = this.req.body.params;
-        const userInput = this.common.removeEmptyInput({ email, phone, username });
+        const { email, primaryPhone, username } = this.req.body.params;
+        const userInput = this.common.removeEmptyInput({ email, primaryPhone, username });
 
         const { status, data } = await this.db.getOne({
             modelName: COLLECTION.USERS,
@@ -203,9 +202,9 @@ export class AuthService {
     socialLogin({ req, res }) {
         return new Promise((resolve, reject) => {
             const { provider } = req.profile;
-            const { phone, agreeToTerms } = req.query || {};
+            const { primaryPhone, agreeToTerms } = req.query || {};
             const { success, data, error } = this.validation.zIsValidUserSocialLogin({
-                phone,
+                primaryPhone,
                 agreeToTerms,
             });
 
@@ -251,8 +250,8 @@ export class AuthService {
             const { userId } = req.authInfo;
             const { status, data } = await this.users.getUserInfo({ userId });
             if (status === 'error') return resolve(this.resp.getRes(data));
-            const { email, phone, username, role } = data;
-            const token = enc.signToken({ userId, role, email, phone, username });
+            const { email, primaryPhone, username, role } = data;
+            const token = enc.signToken({ userId, role, email, primaryPhone, username });
             const accessToken = enc.signAccessToken({ userId, role, valid: true });
             res.access = { name: 'accessToken', token: accessToken, props: tokenCookieProps };
             res.local = { name: 'token', token, props: tokenCookieProps };
@@ -291,9 +290,10 @@ export class AuthService {
 
     getCollectionForRole(role) {
         const roleToCollectionMap = {
+            [ROLE.SUPER_ADMIN]: COLLECTION.ADMINS,
+            [ROLE.SUPER_ASSISTANT]: COLLECTION.ADMINS,
             [ROLE.ADMIN]: COLLECTION.AGENCE_ADMIN,
             [ROLE.ASSISTANT]: COLLECTION.AGENCE_ADMIN,
-            [ROLE.SUPER_ADMIN]: COLLECTION.ADMINS,
             [ROLE.DELIVERY_AGENT]: COLLECTION.DELIVERY_AGENT,
             [ROLE.USER]: COLLECTION.USERS,
             [false || undefined]: COLLECTION.USERS,
@@ -311,8 +311,8 @@ export class AuthService {
         // use the below code when all set with REDIS DB
         return new Promise(async (resolve, reject) => {
             const ipAddr = req.ip;
-            const { username, phone, email, password } = req.cleanData;
-            const input = phone || username || email;
+            const { username, primaryPhone, email, password } = req.cleanData;
+            const input = primaryPhone || username || email;
             const usernameIPkey = this.getUsernameIPkey(input, ipAddr);
 
             const [resUsernameAndIP, resSlowByIP] = await Promise.all([

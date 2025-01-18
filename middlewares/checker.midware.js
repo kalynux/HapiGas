@@ -15,8 +15,8 @@ export function checkUserLoginInfo(req, res, next) {
     const { success, data, error } = validation.zIsValidLoginInput(req.body.params);
 
     // there should be atleast one params
-    const { phone, username, email } = req.body.params;
-    if (!phone && !username && !email) {
+    const { primaryPhone, email } = req.body.params;
+    if (!primaryPhone && !email) {
         return res.send(resp.getRes(resp.getError('request', 'emptyData')));
     }
 

@@ -6,6 +6,11 @@ const agenceStoreSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
+    storeCode: {
+        type: String,
+        required: true,
+        unique: true,
+    },
     description: String,
     logo: String,
     banner: String,
@@ -17,18 +22,18 @@ const agenceStoreSchema = new mongoose.Schema({
         longitude: Number,
         latitude: Number,
     },
-    contact_number: String,
+    contactNumber: String,
     website: String,
     facebook: String,
-    opening_hours: [
+    openingHours: [
         {
             day: String,
             open: String,
             close: String,
         },
     ],
-    services_offered: [String],
-    payment_methods: [String],
+    servicesOffered: [String],
+    paymentMethods: [String],
     bottles: [
         {
             number: Number,

@@ -97,6 +97,8 @@ export const agenceAdminSchema = z
         firstName: z.string().max(30),
         lastName: z.string().max(30),
         email: z.string().email(),
+        storeId: z.string(),
+        storeCode: z.string(),
         primaryPhone: phoneValidationSchema,
         paymentNumber: phoneValidationSchema,
         otherPhones: z.array(phoneValidationSchema),
@@ -126,6 +128,7 @@ export const agenceAdminSchema = z
 export const agenceStoreSchema = z
     .object({
         name: z.string().max(50, "Name must be at most 50 characters long").min(2, "Name must be at least 2 characters long"),
+        storeCode: z.string().max(7, "Store-Code must be at most 7 characters long").min(5, "Store-Code must be at least 5 characters long"),
         description: z.string(),
         logo: z.string().url("Logo must be a valid URL"),
         banner: z.string().url("Banner must be a valid URL"),
@@ -134,18 +137,18 @@ export const agenceStoreSchema = z
             longitude: z.number(),
             latitude: z.number(),
         }),
-        contact_number: phoneValidationSchema,
+        contactNumber: phoneValidationSchema,
         website: z.string().url("Website must be a valid URL"),
         facebook: z.string().url("Facebook must be a valid URL"),
-        opening_hours: z.array(
+        openingHours: z.array(
             z.object({
                 day: z.string(),
                 open: z.string().regex(/^(0[0-9]|1[0-2]):[0-5][0-9](AM|PM)$/i, "Open time must be in HH:MM AM/PM format"),
                 close: z.string().regex(/^(0[0-9]|1[0-2]):[0-5][0-9](AM|PM)$/i, "Close time must be in HH:MM AM/PM format"),
             })
         ),
-        services_offered: z.array(z.string()),
-        payment_methods: z.array(z.string()),
+        servicesOffered: z.array(z.string()),
+        paymentMethods: z.array(z.string()),
         bottles: z.array(z.object({
             number: z.number(), // the number of the bottle in stock
             bottle: z.string(), // the id of the bottle

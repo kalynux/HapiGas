@@ -1,15 +1,15 @@
 import dbConnection from '../config/dbConfigs/connect.mongo.js';
-import Bottles from '../models/bottles.model.js';
-import Comments from '../models/comments.model.js';
-import CommissionFee from '../models/commissionFee.model.js';
-import ContactFees from '../models/contactFee.model.js';
-import FlaggedResidences from '../models/flaggedResidences.model.js';
-import InterestedResidences from '../models/interestedResidences.model.js';
-import LikedResidences from '../models/likedResidences.model.js';
-import Analysis from '../models/analysis.model.js';
-import Rating from '../models/rating.model.js';
-import AGENT from '../models/deliveryAgent.model.js';
-import Users from '../models/users.model.js';
+import AgenceAdmin from "../models/agenceAdmin.model.js";
+import AgenceStore from "../models/agenceStore.model.js";
+import Analysis from "../models/analysis.model.js";
+import Bottles from "../models/bottles.model.js";
+import DeliveryAgent from "../models/deliveryAgent.model.js";
+import Orders from "../models/orders.model.js";
+import PaymentTransactions from "../models/payments.model.js";
+import Rating from "../models/rating.model.js";
+import RequestPayments from "../models/requestPayments.model.js";
+import Tickets from "../models/tickets.model.js";
+import Users from "../models/users.model.js";
 import Utility from '../utils/util.js';
 import errorHandler from './error.manager.js';
 
@@ -18,15 +18,15 @@ const utils = new Utility();
 export default class DBManager {
     constructor() {
         this.Bottles = Bottles;
-        this.Comments = Comments;
-        this.CommissionFee = CommissionFee;
-        this.ContactFees = ContactFees;
-        this.FlaggedResidenceslaggedResidences = FlaggedResidences;
-        this.InterestedResidences = InterestedResidences;
-        this.LikedResidences = LikedResidences;
-        this.Rating = Rating;
+        this.AgenceAdmin = AgenceAdmin;
+        this.AgenceStore = AgenceStore;
         this.Analysis = Analysis;
-        this.AGENT = AGENT;
+        this.DeliveryAgent = DeliveryAgent;
+        this.Orders = Orders;
+        this.PaymentTransactions = PaymentTransactions;
+        this.Rating = Rating;
+        this.RequestPayments = RequestPayments;
+        this.Tickets = Tickets;
         this.Users = Users;
 
         dbConnection.mongoose();

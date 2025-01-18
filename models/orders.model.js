@@ -80,5 +80,5 @@ const orderSchema = new mongoose.Schema({
     },
 }, { timestamps: true });
 
-const Tickets = mongoose.model(COLLECTION.TICKETS, ticketSchema);
-export default Tickets;
+const Orders = mongoose.model(COLLECTION.ORDERS, orderSchema);
+export default Orders;

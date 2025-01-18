@@ -35,8 +35,8 @@ export async function loginEnd(req, res) {
 export async function authEnd(req, res) {
     const auth = new AuthService();
     auth.authUser({ req, res }).then((response) => {
-        res.set(res.local.name, res.local.token);
-        res.cookie(res.access.name, res.access.token, res.access.props);
+        if (res.local) res.set(res.local.name, res.local.token);
+        if (res.access) res.cookie(res.access.name, res.access.token, res.access.props);
         res.send(response);
     });
 }

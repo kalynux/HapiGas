@@ -5,7 +5,7 @@ export const COLLECTION = {
     USERS: 'Users', // done
     DELIVERY_AGENT: 'DeliveryAgent', // done
     AGENCE_ADMIN: 'AgenceAdmin', // done
-    AGENCE_STORES: 'AgenceStores', // done
+    AGENCE_STORES: 'AgenceStore', // done
     ADMINS: 'Admins', // done
     ORDERS: 'Orders', // done
     TICKETS: 'Tickets', // done
@@ -13,6 +13,7 @@ export const COLLECTION = {
     PAYMENT_TRANSACTIONS: 'PaymentTransactions', // done
     BOTTLES: 'Bottles', // done
     RATING: 'Rating', // done
+    ANALYSIS: 'Analysis', // done
     // ARCHIVE_ORDERS: 'ArchiveOrders',
 };
 
@@ -29,6 +30,7 @@ export const ROLE = {
     ASSISTANT: 'ASSISTANT',
     ADMIN: 'ADMIN',
     SUPER_ADMIN: 'SUPER_ADMIN',
+    SUPER_ASSISTANT: 'SUPER_ASSISTANT',
 };
 
 export const ORDER_FEES = {
