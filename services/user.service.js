@@ -32,7 +32,7 @@ export class UserService {
         });
     }
 
-    async getUserInfo({ userId }) {
+    async getUserInfo({ userId, role }) {
         return await this.db.getOne({
             modelName: COLLECTION.USERS,
             filters: { _id: userId },
