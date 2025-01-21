@@ -104,6 +104,16 @@ const successCode = {
         message: 'Favorite Deleted',
         code: 'SU350',
     },
+    updatedBottle: {
+        status: 200,
+        message: 'Bottle updated successfully',
+        code: 'SU360',
+    },
+    addedNewBottle: {
+        status: 201,
+        message: 'New bottle added successfully',
+        code: 'SU370',
+    }
 };
 
 export default successCode;

@@ -4,13 +4,13 @@ import roleBaseFile from '../role-setup.json' assert { type: 'json' };
 import errorHandler from "./error.manager";
 
 class PermisionManager {
-    constructor() {}
-    
-    hasPermission(userRole, onAction) {
+    constructor() { }
+
+    hasPermission(userRole, theAction) {
         try {
             const role = userRole.toUpperCase()
             const rolePermissions = roleBaseFile[role].actions;
-            const hasPermission = rolePermissions.includes(onAction);
+            const hasPermission = rolePermissions.includes(theAction);
             return hasPermission;
         } catch (error) {
             errorHandler.logErrorsToFile(error);

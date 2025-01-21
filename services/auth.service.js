@@ -60,18 +60,6 @@ export class AuthService {
         }
     };
 
-    get getCollectionForRole() {
-        return {
-            [ROLE.SUPER_ADMIN]: COLLECTION.ADMINS,
-            [ROLE.SUPER_ASSISTANT]: COLLECTION.ADMINS,
-            [ROLE.ADMIN]: COLLECTION.AGENCE_ADMIN,
-            [ROLE.ASSISTANT]: COLLECTION.AGENCE_ADMIN,
-            [ROLE.DELIVERY_AGENT]: COLLECTION.DELIVERY_AGENT,
-            [ROLE.USER]: COLLECTION.USERS,
-            [false || undefined]: COLLECTION.USERS,
-        };
-    }
-
     getUsernameIPkey(name, ip) {
         return `${name}_${ip}`;
     }
@@ -87,7 +75,7 @@ export class AuthService {
                     // Registration starts
                     const { agreeToTerms, password, role, primaryPhone, storeCode, storeId } = req.cleanData;
                     const userInput = req.cleanData;
-                    const modelName = this.getCollectionForRole[role];
+                    const modelName = this.common.getCollectionForRole[role];
 
                     // Check agreeToTerms
                     if (!!!agreeToTerms)
@@ -182,7 +170,7 @@ export class AuthService {
     login({ req, res, type = null }) {
         return new Promise(async (resolve, reject) => {
             const { password, role, ...userInput } = req.cleanLData;
-            const modelName = this.getCollectionForRole[role];
+            const modelName = this.common.getCollectionForRole[role];
             const { status, data } = await this.db.getOne({
                 modelName,
                 filters: userInput,
@@ -313,7 +301,7 @@ export class AuthService {
         return new Promise(async (resolve, reject) => {
             const { userId: _id, role: userRole } = req.authInfo;
 
-            const modelName = this.getCollectionForRole[userRole];
+            const modelName = this.common.getCollectionForRole[userRole];
             const { status, data } = await this.db.getOne({
                 modelName,
                 filters: { _id },

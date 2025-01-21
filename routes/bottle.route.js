@@ -1,16 +1,18 @@
 import express from 'express';
 // import { loginEnd, registerEnd } from '../controllers/auth.controller.js'
-import { checkResidenceInfo } from '../middlewares/checker.midware.js';
+import { checkBottleInfo } from '../middlewares/checker.midware.js';
 import {
     deleteResidencesEnd,
     getEntResidencesEnd,
     getResidenceEnd,
     getResidencesEnd,
-    addResidenceEnd,
     updateResidenceEnd,
     updateResidenceStateEnd,
     getMyResidencesEnd,
     countResidencesEnd,
+    newBottleEnd,
+    updateBottleEnd,
+    deleteBottlesEnd,
 } from '../controllers/bottles.controller.js';
 import { authStrictToken, authToken } from '../middlewares/auth.midware.js';
 import { checkPermissions } from '../middlewares/permission.midware.js';
@@ -26,18 +28,18 @@ router.post(
     authStrictToken,
     getFile,
     checkPermissions,
-    checkResidenceInfo,
-    addResidenceEnd
+    checkBottleInfo,
+    newBottleEnd
 );
-router.post(
-    '/update/residence',
+router.patch(
+    '/bottle/update',
     authStrictToken,
+    getFile,
     checkPermissions,
-    checkResidenceInfo,
-    updateResidenceEnd
+    checkBottleInfo,
+    updateBottleEnd
 );
-router.post('/update/residence/state', authStrictToken, checkPermissions, updateResidenceStateEnd);
-router.post('/delete/residence', authStrictToken, checkPermissions, deleteResidencesEnd);
+router.delete('/bottle/delete', authStrictToken, checkPermissions, deleteBottlesEnd);
 
 // getters
 router.post('/residence/:residenceId?', authToken, getResidenceEnd);

@@ -9,6 +9,7 @@ import {
     userSchema,
     userSocialLoginSchema,
     agenceAdminSchema,
+    updateBottleSchema,
 } from '../models/validation.model.js';
 // import Joi from 'joi';
 
@@ -124,6 +125,10 @@ class Validation {
 
     zIsValidNewBottleInput(input) {
         return newBottleSchema.safeParse(input);
+    }
+
+    zIsValidUpdateBottleInput(input) {
+        return updateBottleSchema.safeParse(input);
     }
 }
 export default Validation;

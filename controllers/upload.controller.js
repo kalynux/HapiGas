@@ -20,8 +20,8 @@ export async function getFile(req, res, next) {
     try {
         const upload = new UploadService(req, res, next);
 
-        const fileObject = fileProperties.newResiFileProps;
-        const customLimits = fileProperties.newResiFilePropsLimits;
+        const fileObject = fileProperties.newBottleFileProps;
+        const customLimits = fileProperties.newBottleFilePropsLimits;
 
         upload.conditions = fileObject;
         const multerMiddleware = upload.getMultFile({ customLimits });

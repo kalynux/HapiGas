@@ -214,6 +214,35 @@ export const newBottleSchema = z
         type: true,
         sizeUnit: true,
         currency: true,
+        images: true,
+    });
+
+export const updateBottleSchema = z
+    .object({
+        bottleId: z.string(),
+        type: z.string(),
+        brand: z.string(),
+        size: z.number(),
+        sizeUnit: z.object({
+            symbol: z.string(),
+            label: z.string(),
+        }),
+        price: z.number(),
+        currency: z.object({
+            code: z.string(),
+            label: z.string(),
+            symbol: z.string(),
+        }),
+        images: z.array(z.string()),
+    })
+    .partial({
+        type: true,
+        brand: true,
+        size: true,
+        price: true,
+        sizeUnit: true,
+        currency: true,
+        images: true,
     });
 
 

@@ -80,15 +80,20 @@ export function checkSocialUserInfo(req, res, next) {
 }
 
 export function checkBottleInfo(req, res, next) {
-    // req['cleanData'] = req.body;
-    // next();
-    // req.body.price = Number(req.body.price);
+    const isNewBottle = req.body.backAction == "addBottles";
+
+    req.body.size = req.body.size ? Number(req.body.size) : undefined;
+    req.body.price = req.body.price ? Number(req.body.price) : undefined;
+
     // req.body.currency = JSON.parse(req.body.currency);
-    // req.body.useAccountContact = utils.stringToBoolean(req.body.useAccountContact);
-    const { success, data, error } = validation.zIsValidNewBottleInput(req.body);
+    req.body.sizeUnit = req.body.sizeUnit ? JSON.parse(req.body.sizeUnit) : isNewBottle ? {} : undefined;
+    req.body.currency = req.body.currency ? JSON.parse(req.body.currency) : isNewBottle ? {} : undefined;
+    req.body.images = req.body.images ? JSON.parse(req.body.images) : isNewBottle ? [] : undefined;
+
+    const { success, data, error } = validation[isNewBottle ? 'zIsValidNewBottleInput' : 'zIsValidUpdateBottleInput'](req.body);
 
     if (success && !!data) {
-        req['cleanData'] = data;
+        req['cleanBottleData'] = data;
         next();
     } else {
         res.send(
