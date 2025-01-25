@@ -55,6 +55,10 @@ const userSchema = new mongoose.Schema(
         password: {
             type: String,
             required: false,
+        },
+        bottles: {
+            type: [mongoose.Schema.Types.ObjectId],
+            ref: COLLECTION.BOTTLES
         }
     },
     { timestamps: true }

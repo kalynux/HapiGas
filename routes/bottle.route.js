@@ -5,14 +5,16 @@ import {
     deleteResidencesEnd,
     getEntResidencesEnd,
     getResidenceEnd,
-    getResidencesEnd,
+    getBottlesEnd,
     updateResidenceEnd,
     updateResidenceStateEnd,
-    getMyResidencesEnd,
+    getMyBottlesEnd,
     countResidencesEnd,
     newBottleEnd,
     updateBottleEnd,
     deleteBottlesEnd,
+    reAddBottlesEnd,
+    getStoreBottlesEnd,
 } from '../controllers/bottles.controller.js';
 import { authStrictToken, authToken } from '../middlewares/auth.midware.js';
 import { checkPermissions } from '../middlewares/permission.midware.js';
@@ -39,13 +41,16 @@ router.patch(
     checkBottleInfo,
     updateBottleEnd
 );
+router.patch('/bottle/readd', authStrictToken, checkPermissions, reAddBottlesEnd);
 router.delete('/bottle/delete', authStrictToken, checkPermissions, deleteBottlesEnd);
 
 // getters
+router.post('/all/bottles', authToken, getBottlesEnd);
+router.post('/user/bottles', authStrictToken, getMyBottlesEnd);
+router.post('/store/bottles', authStrictToken, getStoreBottlesEnd);
+// ----------------------
 router.post('/residence/:residenceId?', authToken, getResidenceEnd);
 router.post('/ent/residences', authToken, getEntResidencesEnd);
-router.post('/my/residences', authStrictToken, getMyResidencesEnd);
-router.post('/residences', authToken, getResidencesEnd);
 router.post('/count/residences', authToken, countResidencesEnd);
 
 export { router as residenceRoute };

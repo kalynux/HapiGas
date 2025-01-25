@@ -67,9 +67,8 @@ app.use(MongoSanitizer());
 // save the origins in a log file
 app.use((req, res, next) => {
     const origin = req.get('origin') || 'Unknown Origin';
-    const logMessage = `${new Date().toISOString()} - Origin: ${origin} - Method: ${
-        req.method
-    } - URL: ${req.originalUrl}\n`;
+    const logMessage = `${new Date().toISOString()} - Origin: ${origin} - Method: ${req.method
+        } - URL: ${req.originalUrl}\n`;
 
     fs.appendFile('logs/request-log.txt', logMessage, (err) => {
         if (err) {
@@ -122,7 +121,6 @@ process.on('unhandledRejection', (err) => {
     console.log('ERROR : ' + err.message);
     console.log('shutting the server for handling uncaught rejection');
     errorHandler.logErrorsToFile(err);
-    const response = errorHandler.getErrorByRef('unknown', 'unknown');
     server.close(() => {
         process.exit(1);
     });

@@ -197,22 +197,29 @@ export class BottleService {
         });
     }
 
-    getMyBottles({ req, res }) {
+    reAddBottles({ req, res }) {
         return new Promise(async (resolve, reject) => {
-            const { userId } = req.authInfo;
-            const { data, status } = await this.db.getMany({
-                modelName: COLLECTION.RESIDENCES,
-                filters: { publisherId: userId },
-                restrictions: this.restrictions,
-                // ************** replace publisher with private
-                // refs: [ 'agentId', 'publisherId' ]
+            const { residencyId: _id } = req.body.params;
+            const { role: userRole, userId } = req.authInfo;
+            const publisherInfo = { updatePublisher: userId, updatePublisherRole: userRole };
+
+            const { data, status } = await this.db.updateOne({
+                modelName: COLLECTION.BOTTLES,
+                filters: { _id },
+                updateData: { ...publisherInfo, active: true },
+                restrictions: this.restrictions
             });
 
             if (status === 'error' || !!!data) {
                 return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
             }
 
-            return resolve(this.resp.getRes(data));
+            return resolve(
+                this.resp.setCustomRes({
+                    response: this.resp.getRes(data),
+                    message: successCode.deactivated,
+                })
+            );
         });
     }
 
@@ -220,7 +227,7 @@ export class BottleService {
         return new Promise(async (resolve, reject) => {
             const { conditions, ag } = req.body.params;
             const { data, status } = await this.db[`${ag ? 'getManyAg' : 'getMany'}`]({
-                modelName: COLLECTION.RESIDENCES,
+                modelName: COLLECTION.BOTTLES,
                 filters: { conditions, ag },
                 restrictions: this.restrictions,
             });
@@ -232,6 +239,100 @@ export class BottleService {
             return resolve(this.resp.getRes(data));
         });
     }
+
+    getMyBottles({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+            const { userId: _id } = req.authInfo;
+            const { data, status } = await this.db.getManyAg({
+                modelName: COLLECTION.USERS,
+                filters: {
+                    ag: [
+                        { $match: { _id } }, // Match the user by ID
+                        {
+                            $lookup: { // Perform the lookup to find bottles
+                                from: COLLECTION.BOTTLES,
+                                localField: 'bottles',
+                                foreignField: '_id',
+                                as: 'bottlesInfo'
+                            }
+                        },
+                        {
+                            $unwind: { // Unwind to flatten the array of bottles
+                                path: '$bottlesInfo',
+                                preserveNullAndEmptyArrays: true // Keep the document if no bottles found
+                            }
+                        },
+                        { $replaceRoot: { newRoot: '$bottlesInfo' } } // Replace root to return only bottle details
+                    ]
+                },
+                restrictions: this.restrictions,
+            });
+
+            if (status === 'error' || !!!data) {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+            }
+
+            return resolve(this.resp.getRes(data));
+        });
+    }
+
+    getStoreBottles({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+            const { userId, storeId, storeCode } = req.authInfo;
+            const { data, status } = await this.db.getManyAg({
+                modelName: COLLECTION.AGENCE_STORES,
+                filters: {
+                    ag: [
+                        {
+                            $match: { _id: storeId, storeCode } // Match the store by ID and store code
+                        },
+                        {
+                            $unwind: { // Unwind the bottles array
+                                path: '$bottles',
+                                preserveNullAndEmptyArrays: true // Preserve the document if there are no bottles
+                            }
+                        },
+                        {
+                            $lookup: {
+                                from: COLLECTION.BOTTLES, // Joining with the bottles collection
+                                localField: 'bottles.bottle', // The field that contains the ObjectId reference
+                                foreignField: '_id', // The field in the bottles model that matches
+                                as: 'bottleDetails' // The resulting field that will hold matched bottle details
+                            }
+                        },
+                        {
+                            $unwind: { // Unwind to flatten bottleDetails array
+                                path: '$bottleDetails',
+                                preserveNullAndEmptyArrays: true // Keep the document if no details were found
+                            }
+                        },
+                        {
+                            // Project only the required fields: the number and the detailed information of the bottle
+                            $project: {
+                                _id: 0, // Exclude the store _id from the output, if desired
+                                number: '$bottles.number', // Include the original number from the bottles array
+                                bottle: '$bottleDetails' // Include the full details of the bottle
+                            }
+                        }
+                    ]
+                },
+                restrictions: this.restrictions,
+            });
+
+            if (status === 'error' || !!!data) {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+            }
+
+            return resolve(this.resp.getRes(data));
+        });
+    }
+
+    // ---------------------------------
+    // ---------------------------------
+    // ---------------------------------
+    // ---------------------------------
+    // ---------------------------------
+
 
     count({ req, res }) {
         return new Promise(async (resolve, reject) => {

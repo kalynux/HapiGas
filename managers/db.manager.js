@@ -75,6 +75,22 @@ export default class DBManager {
         }
     }
 
+    // Function to read a record and populate a reference to it
+    async getOneWithARef({ modelName, filters = {}, restrictions: projection = {}, referenceField }) {
+        const newFilters = filters.conditions ? this.preparedFilter(filters) : filters;
+
+        if (!referenceField) return this.failed(new Error('No references found'));
+
+        try {
+            const result = await this[modelName].findOne(newFilters, projection).populate(referenceField)
+                .lean();
+            return this.succeed(result);
+        } catch (error) {
+            console.log(`Error reading ${modelName} records: ${error.message}`);
+            return this.failed(error);
+        }
+    }
+
     // Function to read records
     async getMany({ modelName, filters = {}, restrictions: projection = {} }) {
         const newFilters = filters.conditions ? this.preparedFilter(filters) : filters;
@@ -103,19 +119,20 @@ export default class DBManager {
     }
 
     // Function to read records
-    async getManyByRefs({ modelName, filters = {}, restrictions: projection = {}, refs = {} }) {
+    async getManyWithRefs({ modelName, filters = {}, restrictions: projection = {}, refs }) {
         const newFilters = filters.conditions ? this.preparedFilter(filters) : filters;
-        try {
-            let query = this[modelName].find(newFilters, projection);
 
-            if (!refs) return this.failed(error);
+        if (!refs) return this.failed(new Error('No references found'));
+
+        try {
+            let query = this[modelName].find(newFilters, projection).lean();
 
             if (Array.isArray(refs)) {
                 for (const field of refs) {
                     query = query.populate(field);
                 }
             } else {
-                query = query.populate(field);
+                query = query.populate(refs);
             }
 
             const result = await query.exec();
@@ -127,17 +144,21 @@ export default class DBManager {
     }
 
     // Function to read records
-    async getManyWithPopulated({
+    async getManyWithARef({
         modelName,
         filters = {},
         restrictions: projection = {},
-        referenceField = {},
+        referenceField,
     }) {
         const newFilters = filters.conditions ? this.preparedFilter(filters) : filters;
+
+        if (!referenceField) return this.failed(new Error('No references found'));
+
         try {
             const result = await this[modelName]
                 .find(newFilters, projection)
-                .populate(referenceField);
+                .populate(referenceField)
+                .lean();
             return this.succeed(result);
         } catch (error) {
             console.log(`Error reading ${modelName} records: ${error.message}`);
@@ -146,19 +167,23 @@ export default class DBManager {
     }
 
     // Function to read records
-    async getManyBy2Ref({
+    async getManyWith2Ref({
         modelName,
         filters = {},
         restrictions: projection = {},
-        referenceField = {},
-        referenceField2 = {},
+        referenceField,
+        referenceField2,
     }) {
         const newFilters = filters.conditions ? this.preparedFilter(filters) : filters;
+
+        if (!referenceField || !referenceField2) return this.failed(new Error('No references found'));
+
         try {
             const result = await this[modelName]
                 .find(newFilters, projection)
                 .populate(referenceField)
-                .populate(referenceField2);
+                .populate(referenceField2)
+                .lean();
             return this.succeed(result);
         } catch (error) {
             console.log(`Error reading ${modelName} records: ${error.message}`);

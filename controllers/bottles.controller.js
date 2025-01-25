@@ -34,6 +34,40 @@ export async function deleteBottlesEnd(req, res, next) {
     });
 }
 
+export async function reAddBottlesEnd(req, res, next) {
+    const bottle = new BottleService();
+    bottle.reAddBottles({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function getBottlesEnd(req, res, next) {
+    const bottle = new BottleService();
+    bottle.getBottles({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function getMyBottlesEnd(req, res, next) {
+    // use by users
+    const bottle = new BottleService();
+    bottle.getMyBottles({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function getStoreBottlesEnd(req, res, next) {
+    // use by stores
+    const bottle = new BottleService();
+    bottle.getStoreBottles({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+// ------------------------------------
+// ------------------------------------
+// ------------------------------------
+
 export async function changeBottleStateEnd(req, res, next) {
     const action = req.body.backAction;
     const bottle = new BottleService();
@@ -57,25 +91,7 @@ export async function viewBottlesEnd(req, res, next) {
     });
 }
 
-export async function getMyResidencesEnd(req, res, next) {
-    // get the residence base on userId called by :
-    /*
-    -the owner of the residence (a private person or a agent)
-    ...
-     */
 
-    const bottle = new BottleService();
-    bottle.getMyResidences({ req, res }).then((response) => {
-        res.send(response);
-    });
-}
-
-export async function getResidencesEnd(req, res, next) {
-    const bottle = new BottleService();
-    bottle.getResidences({ req, res }).then((response) => {
-        res.send(response);
-    });
-}
 
 export async function countResidencesEnd(req, res, next) {
     const bottle = new BottleService();
