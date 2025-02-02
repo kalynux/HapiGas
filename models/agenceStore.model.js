@@ -34,15 +34,6 @@ const agenceStoreSchema = new mongoose.Schema({
     ],
     servicesOffered: [String],
     paymentMethods: [String],
-    bottles: [
-        {
-            number: Number,
-            bottle: {
-                type: mongoose.Schema.Types.ObjectId,
-                ref: COLLECTION.BOTTLES,
-            }
-        }
-    ],
     ratings: Number,
 }, { timestamps: true });
 

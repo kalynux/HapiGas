@@ -6,6 +6,7 @@ export const COLLECTION = {
     DELIVERY_AGENT: 'DeliveryAgent', // done
     AGENCE_ADMIN: 'AgenceAdmin', // done
     AGENCE_STORES: 'AgenceStore', // done
+    AGENCE_STORE_BOTTLES: 'AgenceStoreBottles', // done
     ADMINS: 'Admins', // done
     ORDERS: 'Orders', // done
     TICKETS: 'Tickets', // done

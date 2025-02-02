@@ -56,10 +56,58 @@ export async function getMyBottlesEnd(req, res, next) {
     });
 }
 
+export async function addUserBottleEnd(req, res, next) {
+    // use by users
+    const bottle = new BottleService();
+    bottle.addUserBottle({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function deleteUserBottleEnd(req, res, next) {
+    // use by users
+    const bottle = new BottleService();
+    bottle.deleteUserBottle({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
 export async function getStoreBottlesEnd(req, res, next) {
     // use by stores
     const bottle = new BottleService();
     bottle.getStoreBottles({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function addStoreBottleEnd(req, res, next) {
+    // use by stores
+    const bottle = new BottleService();
+    bottle.addStoreBottle({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function updateStoreBottleQuantityEnd(req, res, next) {
+    // use by stores
+    const bottle = new BottleService();
+    bottle.updateStoreBottleQuantity({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function updateStoreBottleEnd(req, res, next) {
+    // use by stores
+    const bottle = new BottleService();
+    bottle.updateStoreBottle({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function deleteStoreBottleEnd(req, res, next) {
+    // use by stores
+    const bottle = new BottleService();
+    bottle.deleteStoreBottle({ req, res }).then((response) => {
         res.send(response);
     });
 }

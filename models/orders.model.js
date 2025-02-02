@@ -9,7 +9,7 @@ const orderSchema = new mongoose.Schema({
         index: true,
         ref: COLLECTION.USERS
     },
-    agencyId: {
+    orderId: {
         type: mongoose.Schema.Types.ObjectId, // Reference to the Agency model
         required: true,
         index: true,

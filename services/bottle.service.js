@@ -276,6 +276,50 @@ export class BottleService {
         });
     }
 
+    addUserBottle({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+
+            const { userId } = req.authInfo;
+            const { bottleId } = req.body;
+
+            const { data, status } = await this.db.updateOne({
+                modelName: COLLECTION.USERS,
+                filters: { _id: userId },
+                updateData: { conditions: { bottles: { pushUnique: bottleId } } },
+                option: { upsert: true },
+                restrictions: this.restrictions,
+            });
+
+            if (status === 'error' || !!!data) {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+            }
+
+            return resolve(this.resp.getRes(data));
+        });
+    }
+
+    deleteUserBottle({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+
+            const { userId } = req.authInfo;
+            const { bottleId } = req.body;
+
+            const { data, status } = await this.db.updateOne({
+                modelName: COLLECTION.USERS,
+                filters: { _id: userId },
+                updateData: { conditions: { bottles: { remove: bottleId } } },
+                option: { upsert: true },
+                restrictions: this.restrictions,
+            });
+
+            if (status === 'error' || !!!data) {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+            }
+
+            return resolve(this.resp.getRes(data));
+        });
+    }
+
     getStoreBottles({ req, res }) {
         return new Promise(async (resolve, reject) => {
             const { userId, storeId, storeCode } = req.authInfo;
@@ -326,6 +370,103 @@ export class BottleService {
             return resolve(this.resp.getRes(data));
         });
     }
+
+    addStoreBottle({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+
+            const { userId, storeId, storeCode } = req.authInfo;
+            const { bottleId, newQty } = req.body;
+
+            const { data, status } = await this.db.updateOne({
+                modelName: COLLECTION.AGENCE_STORE_BOTTLES,
+                filters: { storeId },
+                updateData: { conditions: { bottles: { pushUnique: { bottle: bottleId, number: newQty } } } },
+                option: { upsert: true },
+                restrictions: this.restrictions,
+            });
+
+            if (status === 'error' || !!!data) {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+            }
+
+            return resolve(this.resp.getRes(data));
+        });
+    }
+
+    updateStoreBottleQuantity({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+
+            const { userId, storeId, storeCode } = req.authInfo;
+            const { bottleId, newQty } = req.body;
+            // Validate input for newQty
+            if (newQty < 0) {
+                throw new Error('Quantity must be non-negative.');
+            }
+
+            // Update the specific bottle quantity
+            const { data, status } = await this.db.updateOne({
+                modelName: COLLECTION.AGENCE_STORE_BOTTLES,
+                filters: { storeId, 'bottles.bottle': bottleId },
+                updateData: { '$set': { 'bottles.$.number': newQty } },
+                option: { upsert: true },
+                restrictions: this.restrictions,
+            });
+
+
+            if (status === 'error' || !!!data) {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+            }
+
+            return resolve(this.resp.getRes(data));
+        });
+    }
+
+    updateStoreBottle({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+
+            const { userId, storeId, storeCode } = req.authInfo;
+            const { bottles } = req.body;
+
+            const { data, status } = await this.db.updateOne({
+                modelName: COLLECTION.AGENCE_STORE_BOTTLES,
+                filters: { storeId },
+                updateData: { bottles },
+                option: { upsert: true },
+                restrictions: this.restrictions,
+            });
+
+
+            if (status === 'error' || !!!data) {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+            }
+
+            return resolve(this.resp.getRes(data));
+        });
+    }
+
+    deleteStoreBottle({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+
+            const { userId, storeId, storeCode } = req.authInfo;
+            const { bottleId } = req.body;
+
+            const { data, status } = await this.db.updateOne({
+                modelName: COLLECTION.AGENCE_STORE_BOTTLES,
+                filters: { storeId },
+                updateData: { conditions: { bottles: { remove: { bottle: bottleId } } } },
+                restrictions: this.restrictions,
+            });
+
+
+
+            if (status === 'error' || !!!data) {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+            }
+
+            return resolve(this.resp.getRes(data));
+        });
+    }
+
 
     // ---------------------------------
     // ---------------------------------
