@@ -406,7 +406,7 @@ const errors = {
             message: 'The resource you are trying to access is not available. Please try again or contact our support team.',
             code: 'PERM102',
         },
-        viewBottles:{
+        viewBottles: {
             status: 403,
             message: 'You are not allowed to view bottles. Please contact our support team.',
             code: 'PERM103',
@@ -557,6 +557,53 @@ const errors = {
             code: 'PERM132',
         }
     },
+    orderStatus: {
+        pending: {
+            status: 400,
+            message: 'The order is still pending. Please wait for the order to be processed.',
+            code: 'OS400',
+        },
+        processing: {
+            status: 400,
+            message: 'You do not have the permission to change the status of this order to the processing state.',
+            code: 'OS401',
+        },
+        awaiting: {
+            status: 400,
+            message: 'You do not have the permission to change the status of this order to the awaiting state.',
+            code: 'OS402',
+        },
+        in_transit: {
+            status: 400,
+            message: 'You do not have the permission to change the status of this order to the transit state.',
+            code: 'OS403',
+        },
+        on_return: {
+            status: 400,
+            message: 'You do not have the permission to change the status of this order to the return state.',
+            code: 'OS404',
+        },
+        delivered: {
+            status: 400,
+            message: 'You do not have the permission to change the status of this order to the delivered state.',
+            code: 'OS405',
+        },
+        cancelled: {
+            status: 400,
+            message: 'You do not have the permission to change the status of this order to the cancelled state.',
+            code: 'OS406',
+        },
+        completed: {
+            status: 400,
+            message: 'You do not have the permission to change the status of this order to the completed state.',
+            code: 'OS407',
+        },
+        unknownAction: {
+            status: 400,
+            message: 'The server does not support the requested status change. Please try again or contact our support team.',
+            code: 'OS408',
+        }
+    }
 };
 
 export default errors;

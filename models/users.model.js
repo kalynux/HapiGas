@@ -59,6 +59,10 @@ const userSchema = new mongoose.Schema(
         bottles: {
             type: [mongoose.Schema.Types.ObjectId],
             ref: COLLECTION.BOTTLES
+        },
+        orders: {
+            type: [mongoose.Schema.Types.ObjectId],
+            ref: COLLECTION.ORDERS
         }
     },
     { timestamps: true }

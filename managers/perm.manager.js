@@ -18,6 +18,19 @@ class PermisionManager {
             return false;
         }
     }
+
+    canChangeStatus(userRole, theStatus) {
+        try {
+            const role = userRole.toUpperCase()
+            const rolePermissions = roleBaseFile[role].order_status;
+            const hasPermission = rolePermissions.includes(theStatus);
+            return hasPermission;
+        } catch (error) {
+            errorHandler.logErrorsToFile(error);
+            console.error(`Error while checking permission: ${error}`);
+            return false;
+        }
+    }
 }
 
 export default PermisionManager;

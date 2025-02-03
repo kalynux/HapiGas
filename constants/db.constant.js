@@ -49,10 +49,10 @@ export const SHIPPING_METHOD = {
 export const ORDER_STATUS = [
     "PENDING",
     "PROCESSING",
-    "APPROVED",
+    "AWAITING",
     "IN_TRANSIT",
-    "RETURNED",
-    "REJECTED",
+    "ON_RETURN",
+    "DELIVERED",
     "COMPLETED",
     "CANCELLED"
 ]

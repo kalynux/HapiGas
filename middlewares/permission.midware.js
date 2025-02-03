@@ -95,3 +95,24 @@ export function checkPermissions(req, res, next) {
         return res.send(resp.getRes(resp.getError('permission', 'unknownAction')));
     }
 }
+
+export function checkChangeStatusPermission(req, res, next) {
+    if (req.body.newStatus) {
+        const newStatus = req.body.newStatus;
+        if (req.authInfo) {
+            const { role } = req.authInfo;
+            const hasPermission = perm.canChangeStatus(role, newStatus);
+            if (hasPermission) {
+                return next();
+            } else {
+                const errorMessage = resp.getRes(resp.getError('orderStatus', newStatus));
+                if (errorMessage) return res.send(errorMessage);
+                return res.send(resp.getRes(resp.getError('permission', 'badAction')));
+            }
+        } else {
+            return res.send(resp.getRes(resp.getError('permission', 'unknownUser')));
+        }
+    } else {
+        return res.send(resp.getRes(resp.getError('orderStatus', 'unknownAction')));
+    }
+}
