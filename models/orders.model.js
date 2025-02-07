@@ -9,7 +9,7 @@ const orderSchema = new mongoose.Schema({
         index: true,
         ref: COLLECTION.USERS
     },
-    orderId: {
+    storeId: {
         type: mongoose.Schema.Types.ObjectId, // Reference to the Agency model
         required: true,
         index: true,
@@ -20,6 +20,14 @@ const orderSchema = new mongoose.Schema({
         required: true,
         index: true,
         ref: COLLECTION.DELIVERY_AGENT
+    },
+    userOrderCode: {
+        type: Number,
+        required: true,
+    },
+    storeOrderCode: {
+        type: Number,
+        required: true,
     },
     orderItems: [
         {
@@ -37,6 +45,7 @@ const orderSchema = new mongoose.Schema({
                 type: Number,
                 required: true,
                 min: 0, // Price must not be negative
+                default: 0,
             },
         },
     ],
@@ -45,39 +54,46 @@ const orderSchema = new mongoose.Schema({
         required: true,
         min: 0, // Total amount must not be negative
     },
-    paymentMethod: {
-        type: String,
-        enum: Object.keys(PAYMENT_METHODS),
-        required: true,
-    },
-    paidStatus: {
-        type: Boolean,
-        default: false,
-    },
-    amountPaid: {
-        type: Number,
-        min: 0,
-    },
-    amountLeft: {
-        type: Number,
-        min: 0,
-    },
-    paymentTransactionId: [
-        {
-            type: mongoose.Schema.Types.ObjectId, // Reference to the PaymentTransaction model
+    paymentInfo: {
+        paymentMethod: {
+            type: String,
+            enum: Object.keys(PAYMENT_METHODS),
             required: true,
-            ref: COLLECTION.PAYMENT_TRANSACTIONS,
-        }
-    ],
+        },
+        paidStatus: {
+            type: Boolean,
+            default: false,
+        },
+        amountPaid: {
+            type: Number,
+            min: 0,
+            default: 0,
+        },
+        amountLeft: {
+            type: Number,
+            min: 0,
+            default: 0,
+        },
+        paymentTransactionId: [
+            {
+                type: mongoose.Schema.Types.ObjectId, // Reference to the PaymentTransaction model
+                ref: COLLECTION.PAYMENT_TRANSACTIONS,
+            }
+        ],
+    },
     status: {
         type: String,
-        enum: ORDER_STATUS,
-        default: 'PENDING',
+        enum: Object.keys(ORDER_STATUS),
+        default: ORDER_STATUS.PENDING,
     },
     deliveryAddress: {
         type: String,
         required: true,
     },
+    published: { // will be true when placing the order is completed (after payment if required),
+        type: Boolean,
+        default: false,
+    }
 }, { timestamps: true });
 
 const Orders = mongoose.model(COLLECTION.ORDERS, orderSchema);

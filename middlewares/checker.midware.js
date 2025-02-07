@@ -106,6 +106,42 @@ export function checkBottleInfo(req, res, next) {
     }
 }
 
+export function checkOrderInfo(req, res, next) {
+    const isNewOrder = req.body.backAction == "addOrder";
+
+    const { success, data, error } = validation[isNewOrder ? 'zIsValidNewOrderInput' : 'zIsValidUpdateOrderInput'](req.body);
+
+    if (success && !!data) {
+        req['cleanOrderData'] = data;
+        next();
+    } else {
+        res.send(
+            resp.setCustomRes({
+                response: resp.getError('request', 'badRequest'),
+                message: error.issues,
+                field: 'errors',
+            })
+        );
+    }
+}
+
+export function checkChangeOrderStatusInfo(req, res, next) {
+    const { success, data, error } = validation[isNewOrder ? 'zIsValidNewOrderInput' : 'zIsValidUpdateOrderInput'](req.body);
+
+    if (success && !!data) {
+        req['cleanOrderData'] = data;
+        next();
+    } else {
+        res.send(
+            resp.setCustomRes({
+                response: resp.getError('request', 'badRequest'),
+                message: error.issues,
+                field: 'errors',
+            })
+        );
+    }
+}
+
 export function checkSearchInfo(req, res, next) {
     const searchText = req.params.text || req.body.params.text || req.query.text;
     if (!searchText) return res.send(resp.getRes(resp.getError('request', 'noData')));

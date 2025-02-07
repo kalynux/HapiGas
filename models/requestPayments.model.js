@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { COLLECTION, PAYMENT_METHODS, PAYMENT_REQUEST_STATUS, PAYMENT_STATUS } from "../constants/db.constant";
+import { COLLECTION, PAYMENT_METHODS, PAYMENT_REQUEST_STATUS } from "../constants/db.constant";
 
 
 const requestPaymentSchema = new mongoose.Schema({
@@ -25,7 +25,7 @@ const requestPaymentSchema = new mongoose.Schema({
     },
     status: {
         type: String,
-        enum: PAYMENT_REQUEST_STATUS,
+        enum: Object.keys(PAYMENT_REQUEST_STATUS),
         default: 'PENDING',
     },
     requestDate: {

@@ -1,5 +1,5 @@
 import passport from 'passport';
-import { COLLECTION, ROLE } from '../constants/db.constant.js';
+import { COLLECTION, ORDER_STATUS, ROLE } from '../constants/db.constant.js';
 import errors from '../constants/error.constant.js';
 import { tokenCookieProps } from '../constants/utils.constant.js';
 import DBManager from '../managers/db.manager.js';
@@ -14,28 +14,30 @@ import PermisionManager from '../managers/perm.manager.js';
 import { UploadService } from './upload.service.js';
 // import { RDB } from '../redis/redis.service.js';
 
-export class BottleService {
+export class OrderService {
     constructor(req, res, next) {
         this.req = req;
         this.res = res;
         this.next = next;
         this.utils = new Utility();
-        this.restrictions = { __v: 0 };
+        this.restrictions = { __v: 0, published: 0 };
         this.common = new Common();
         this.resp = new Resp();
         this.perm = new PermisionManager();
         this.users = new UserService();
         this.db = new DBManager();
         this.upload = new UploadService();
+        this.userOldOrderStatus = [ORDER_STATUS.ON_RETURN, ORDER_STATUS.DELIVERED, ORDER_STATUS.COMPLETED, ORDER_STATUS.CANCELLED]
+        this.storeOldOrderStatus = [ORDER_STATUS.COMPLETED, ORDER_STATUS.CANCELLED]
     }
 
-    getBottleById({ req, res }) {
+    getOrderById({ req, res }) {
         return new Promise(async (resolve, reject) => {
-            const _id = req.params.bottleId || req.body.params.bottleId;
+            const _id = req.params.orderId || req.body.params.orderId;
             const isInternal = req.body.params?.internal || false; // check if request is from end point or from function
             console.log({ _id })
             const { data, status } = await this.db[isInternal ? 'getOne' : 'getOneWithARef']({
-                modelName: COLLECTION.BOTTLES,
+                modelName: COLLECTION.ORDERS,
                 filters: { _id },
                 restrictions: this.restrictions,
                 referenceField: "publisherData",
@@ -49,113 +51,117 @@ export class BottleService {
         });
     }
 
-    addBottles({ req, res }) {
+    getOrderWithRefs({ orderId: _id, refs }) {
         return new Promise(async (resolve, reject) => {
-            const details = req.cleanBottleData;
-            const { role: userRole, userId } = req.authInfo;
-            const publisherInfo = { publisher: userId, publisherRole: userRole, updatePublisher: userId, updatePublisherRole: userRole };
+            if (!_id || !refs || !Array.isArray(refs)) reject(new Error('Invalid parameters'));
+
+            const { data, status } = await this.db.getOneWithRefs({
+                modelName: COLLECTION.ORDERS,
+                filters: { _id },
+                restrictions: this.restrictions,
+                refs,
+            })
+
+            if (status === 'error' || !!!data) {
+                return reject(data);
+            }
+
+            return resolve(data);
+        });
+    }
+
+    addOrders({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+            const details = req.cleanOrderData;
+            const { userId } = req.authInfo;
 
             const { data, status } = await this.db.save({
-                modelName: COLLECTION.BOTTLES,
-                data: { ...details, ...publisherInfo },
+                modelName: COLLECTION.ORDERS,
+                data: { ...details, userId },
             });
 
             if (status === 'error' || !!!data) {
                 return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
             }
 
-            // now that the data is saved in the db,
-            // now save the file in firebase
-
-            let bottleData = data;
-            if (req.files) {
-                try {
-                    const urls = await req.saveFile({
-                        fileFields: req.files,
-                        directory: `bottles/${data._id}/`,
-                    });
-
-                    console.log(urls);
-
-                    const updatedData = await this.db.updateOne({
-                        modelName: COLLECTION.BOTTLES,
-                        filters: { _id: data._id },
-                        updateData: { ...urls },
-                        restrictions: this.restrictions,
-                    });
-
-                    if (updatedData.status === 'error' || !!!updatedData.data) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, updatedData.data)));
-                    }
-
-                    bottleData = updatedData.data;
-                } catch (error) {
-                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, error)));
-                }
-            }
-
-            return resolve(this.resp.getRes(bottleData));
+            return resolve(this.resp.getRes(data));
         });
     }
 
-    updateBottles({ req, res }) {
+    updateOrders({ req, res }) {
         return new Promise(async (resolve, reject) => {
-            const { role: userRole, userId } = req.authInfo;
-            const { _id, imagesToReplace, ...rest } = req.cleanBottleData;
-            const publisherInfo = { updatePublisher: userId, updatePublisherRole: userRole };
-
-            let newImageList = [];
+            const { role: userRole, userId, storeId } = req.authInfo;
+            const { orderId, ...rest } = req.cleanOrderData;
 
             try {
-                if (req.files) {
-                    // Save uploaded files and get their URLs
-                    const { images: newImageUrls } = await req.saveFile({
-                        fileFields: req.files,
-                        directory: `bottles/${_id}/`,
-                    });
+                // Fetch the existing order to check its current status and fields
+                const existingOrder = await this.db.findOne({
+                    modelName: COLLECTION.ORDERS,
+                    filters: { _id: orderId },
+                    restrictions: this.restrictions
+                });
 
-
-                    req.body.params = req.body.params || {};
-                    req.body.params.bottleId = _id;
-                    req.body.params.internal = true; // indicating to "getBottleById" that he is called by a function not on a request (endpoint)
-                    const bottleData = await this.getBottleById({ req, res });
-                    console.log({ bottleData })
-
-                    if (!bottleData.message.images) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, bottleData)));
-                    }
-
-                    const existingImages = bottleData.message.images.slice();
-
-                    if (imagesToReplace && imagesToReplace.length > 0) {
-
-                        for (let i = 0; i < imagesToReplace.length; i++) {
-                            const { index, url } = imagesToReplace[i];
-
-                            if (index >= 0 && index < newImageUrls.length) {
-                                const indexToChange = existingImages.findIndex((image) => image === url);
-                                if (indexToChange !== -1) { // Only update if the image exists
-                                    existingImages[indexToChange] = newImageUrls[index];
-                                    newImageUrls.splice(index, 1);
-                                }
-                            }
-                        }
-
-                        // Delete old files 
-                        const resp = await this.fileManager.deleteFiles({ fileUrls: imagesToReplace.map(obj => obj.url), path: `bottles/${_id}/` })
-                        console.log({ DELETED_FILES: resp })
-                    }
-
-                    newImageList = [...existingImages, ...newImageUrls];
-
-                    console.log({ newImageList })
+                if (!existingOrder) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Order not found')));
                 }
 
-                // Proceed to update the database
+                const { status: currentStatus, userId: orderUserId, storeId: orderStoreId } = existingOrder;
+
+                // Validate user permissions and update constraints
+                let allowedUpdates = {};
+
+                if (userRole === ROLE.USER) {
+                    // USER can only update storeId, orderItems, and deliveryAddress under specific conditions
+                    if (rest.storeId && (currentStatus === ORDER_STATUS.PENDING || currentStatus === ORDER_STATUS.PROCESSING || currentStatus === ORDER_STATUS.CANCELLED)) {
+                        allowedUpdates.storeId = rest.storeId;
+
+                        // If status is PROCESSING and storeId is updated, revert status to PENDING
+                        if (currentStatus === ORDER_STATUS.PROCESSING) {
+                            allowedUpdates.status = ORDER_STATUS.PENDING;
+                        }
+                    }
+
+                    if (rest.orderItems && currentStatus === ORDER_STATUS.PENDING) {
+                        allowedUpdates.orderItems = rest.orderItems;
+                    }
+
+                    if (rest.deliveryAddress && (currentStatus === ORDER_STATUS.PENDING || currentStatus === ORDER_STATUS.PROCESSING)) {
+                        allowedUpdates.deliveryAddress = rest.deliveryAddress;
+                    }
+
+                    // Ensure the user is updating their own order
+                    if (orderUserId.toString() !== userId.toString()) {
+                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Unauthorized to update this order')));
+                    }
+                } else if (userRole === ROLE.ASSISTANT || userRole === ROLE.ADMIN) {
+                    // ASSISTANT and ADMIN can only update agentId under specific conditions
+                    if (rest.agentId && (currentStatus === ORDER_STATUS.PENDING || currentStatus === ORDER_STATUS.PROCESSING || currentStatus === ORDER_STATUS.AWAITING)) {
+                        allowedUpdates.agentId = rest.agentId;
+
+                        // If status is AWAITING and agentId is updated, revert status to PROCESSING
+                        if (currentStatus === ORDER_STATUS.AWAITING) {
+                            allowedUpdates.status = ORDER_STATUS.PROCESSING;
+                        }
+                    }
+
+                    // Ensure the admin/assistant is updating an order from their corresponding store
+                    if (orderStoreId.toString() !== storeId.toString()) {
+                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Unauthorized to update this order')));
+                    }
+                } else {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Unauthorized role')));
+                }
+
+                // If no allowed updates, return an error
+                if (Object.keys(allowedUpdates).length === 0) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'No valid updates allowed for this order')));
+                }
+
+                // Update the order with allowed updates
                 const { data, status } = await this.db.updateOne({
-                    modelName: COLLECTION.BOTTLES,
-                    filters: { _id },
-                    updateData: { ...rest, images: newImageList, ...publisherInfo },
+                    modelName: COLLECTION.ORDERS,
+                    filters: { _id: orderId },
+                    updateData: allowedUpdates,
                     restrictions: this.restrictions
                 });
 
@@ -163,24 +169,26 @@ export class BottleService {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
                 }
 
-                return resolve(this.resp.setCustomRes({ response: this.resp.getRes(data), message: successCode.updatedBottle.message, field: 'info' }));
+                // Log the status change
+                await this.logStatusChange({ orderId, userRole, userId, currentStatus, storeId, updateDone: allowedUpdates });
+
+                return resolve(this.resp.setCustomRes({ response: this.resp.getRes(data), message: successCode.updatedOrder.message, field: 'info' }));
+
             } catch (error) {
-                console.error('Error updating bottle:', error);
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, error)));
+                console.log(`Error updating order: ${error.message}`);
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, error.message)));
             }
         });
     }
 
-    deleteBottles({ req, res }) {
+    deleteOrders({ req, res }) {
         return new Promise(async (resolve, reject) => {
-            const { residencyId: _id } = req.body.params;
+            const { orderId: _id } = req.body.params;
             const { role: userRole, userId } = req.authInfo;
-            const publisherInfo = { updatePublisher: userId, updatePublisherRole: userRole };
 
-            const { data, status } = await this.db.updateOne({
-                modelName: COLLECTION.BOTTLES,
-                filters: { _id },
-                updateData: { ...publisherInfo, active: false },
+            const { data, status } = await this.db.deleteOne({
+                modelName: COLLECTION.ORDERS,
+                filters: { _id, status: ORDER_STATUS.CANCELLED },
                 restrictions: this.restrictions
             });
 
@@ -197,37 +205,228 @@ export class BottleService {
         });
     }
 
-    reAddBottles({ req, res }) {
+    getMyOrders({ req, res }) {
         return new Promise(async (resolve, reject) => {
-            const { residencyId: _id } = req.body.params;
-            const { role: userRole, userId } = req.authInfo;
-            const publisherInfo = { updatePublisher: userId, updatePublisherRole: userRole };
-
-            const { data, status } = await this.db.updateOne({
-                modelName: COLLECTION.BOTTLES,
-                filters: { _id },
-                updateData: { ...publisherInfo, active: true },
-                restrictions: this.restrictions
+            const { userId } = req.authInfo;
+            const { data, status } = await this.db.getMany({
+                modelName: COLLECTION.ORDERS,
+                filters: { userId, conditions: { status: { exclude: this.userOldOrderStatus } } },
+                restrictions: { ...this.restrictions, storeOrderCode: 0 },
             });
 
             if (status === 'error' || !!!data) {
                 return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
             }
 
-            return resolve(
-                this.resp.setCustomRes({
-                    response: this.resp.getRes(data),
-                    message: successCode.deactivated,
-                })
-            );
+            return resolve(this.resp.getRes(data));
         });
     }
 
-    getBottles({ req, res }) {
+    getMyOrderHistory({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+            const { userId } = req.authInfo;
+            const { data, status } = await this.db.getMany({
+                modelName: COLLECTION.ORDERS,
+                filters: { userId, conditions: { status: { include: this.userOldOrderStatus } } },
+                restrictions: { ...this.restrictions, storeOrderCode: 0 },
+            });
+
+            if (status === 'error' || !!!data) {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+            }
+
+            return resolve(this.resp.getRes(data));
+        });
+    }
+
+    getStoreOrders({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+            const { storeId } = req.authInfo;
+            const { data, status } = await this.db.getMany({
+                modelName: COLLECTION.ORDERS,
+                filters: { storeId, published: true, conditions: { status: { exclude: this.storeOldOrderStatus } } },
+                restrictions: { ...this.restrictions, userOrderCode: 0 },
+            });
+
+            if (status === 'error' || !!!data) {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+            }
+
+            return resolve(this.resp.getRes(data));
+        })
+    }
+
+    getStoreOrderHistory({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+            const { storeId } = req.authInfo;
+            const { data, status } = await this.db.getMany({
+                modelName: COLLECTION.ORDERS,
+                filters: { storeId, published: true, conditions: { status: { include: this.storeOldOrderStatus } } },
+                restrictions: { ...this.restrictions, userOrderCode: 0 },
+            });
+
+            if (status === 'error' || !!!data) {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+            }
+
+            return resolve(this.resp.getRes(data));
+        })
+    }
+
+    getAgentOrders({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+            const { userId } = req.authInfo;
+            const { data, status } = await this.db.getMany({
+                modelName: COLLECTION.ORDERS,
+                filters: { agentId: userId, published: true, conditions: { status: { exclude: this.storeOldOrderStatus } } },
+                restrictions: { ...this.restrictions, storeOrderCode: 0, userOrderCode: 0 },
+            });
+
+            if (status === 'error' || !!!data) {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+            }
+
+            return resolve(this.resp.getRes(data));
+        });
+    }
+
+    getAgentOrderHistory({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+            const { userId } = req.authInfo;
+            const { data, status } = await this.db.getMany({
+                modelName: COLLECTION.ORDERS,
+                filters: { agentId: userId, published: true, conditions: { status: { include: this.storeOldOrderStatus } } },
+                restrictions: { ...this.restrictions, storeOrderCode: 0, userOrderCode: 0 },
+            });
+
+            if (status === 'error' || !!!data) {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+            }
+
+            return resolve(this.resp.getRes(data));
+        });
+    }
+
+    changeOrderStatus({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+            const { role: userRole, userId, storeId } = req.authInfo;
+            const { orderId, newStatus, userOrderCode, storeOrderCode, agentId } = req.cleanChangeOrderStatusData;
+
+            try {
+                // Fetch the existing order
+                const existingOrder = await this.db.findOne({
+                    modelName: COLLECTION.ORDERS,
+                    filters: { _id: orderId },
+                    restrictions: { ...this.restrictions, orderItems: 0, totalAmount: 0, paymentInfo: 0, deliveryAddress: 0 },
+                });
+
+                if (!existingOrder) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Order not found')));
+                }
+
+                const { status: currentStatus, userId: orderUserId, storeId: orderStoreId, userOrderCode: orderUserCode, storeOrderCode: orderStoreCode } = existingOrder;
+
+                // Validate status change based on user role
+                let isValidStatusChange = false;
+
+                if (userRole === ROLE.USER) {
+                    // USER rules
+                    if (newStatus === ORDER_STATUS.DELIVERED && (currentStatus === ORDER_STATUS.ON_RETURN || currentStatus === ORDER_STATUS.IN_TRANSIT)) {
+                        isValidStatusChange = true;
+                    } else if (newStatus === ORDER_STATUS.CANCELLED && (currentStatus === ORDER_STATUS.PENDING || currentStatus === ORDER_STATUS.PROCESSING)) {
+                        isValidStatusChange = true;
+                    } else {
+                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Invalid Status Provided')));
+                    }
+                } else if (userRole === ROLE.DELIVERY_AGENT) {
+                    // DELIVERY_AGENT rules
+                    if (newStatus === ORDER_STATUS.AWAITING && currentStatus === ORDER_STATUS.PROCESSING) {
+                        isValidStatusChange = true;
+                    } else if (newStatus === ORDER_STATUS.IN_TRANSIT && (currentStatus === ORDER_STATUS.PROCESSING || currentStatus === ORDER_STATUS.AWAITING)) {
+                        isValidStatusChange = true;
+                    } else if ((newStatus === ORDER_STATUS.ON_RETURN || newStatus === ORDER_STATUS.CANCELLED) && userOrderCode && userOrderCode === orderUserCode) {
+                        isValidStatusChange = true;
+                    } else if (newStatus === ORDER_STATUS.COMPLETED && storeOrderCode && storeOrderCode === orderStoreCode) {
+                        isValidStatusChange = true;
+                    } else if (newStatus === ORDER_STATUS.CANCELLED && userOrderCode && userOrderCode === orderUserCode && (currentStatus === ORDER_STATUS.AWAITING || currentStatus === ORDER_STATUS.IN_TRANSIT)) {
+                        isValidStatusChange = true;
+                    } else {
+                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Invalid Status Provided')));
+                    }
+                } else if (userRole === ROLE.ASSISTANT || userRole === ROLE.ADMIN) {
+                    // ASSISTANT/ADMIN rules
+                    if (newStatus === ORDER_STATUS.PENDING && currentStatus === ORDER_STATUS.PROCESSING) {
+                        isValidStatusChange = true;
+                    } else if (newStatus === ORDER_STATUS.PROCESSING && currentStatus === ORDER_STATUS.PENDING) {
+                        isValidStatusChange = true;
+                    } else if (newStatus === ORDER_STATUS.AWAITING && agentId && (currentStatus === ORDER_STATUS.PENDING || currentStatus === ORDER_STATUS.PROCESSING)) {
+                        isValidStatusChange = true;
+                    } else if (newStatus === ORDER_STATUS.IN_TRANSIT && (currentStatus === ORDER_STATUS.PROCESSING || currentStatus === ORDER_STATUS.AWAITING)) {
+                        isValidStatusChange = true;
+                    } else if (newStatus === ORDER_STATUS.ON_RETURN && userOrderCode && userOrderCode === orderUserCode && (currentStatus === ORDER_STATUS.PROCESSING || currentStatus === ORDER_STATUS.AWAITING || currentStatus === ORDER_STATUS.IN_TRANSIT)) {
+                        isValidStatusChange = true;
+                    } else if (newStatus === ORDER_STATUS.COMPLETED && currentStatus === ORDER_STATUS.ON_RETURN && storeOrderCode && storeOrderCode === orderStoreCode) {
+                        isValidStatusChange = true;
+                    } else if (newStatus === ORDER_STATUS.CANCELLED && (currentStatus === ORDER_STATUS.PROCESSING || currentStatus === ORDER_STATUS.PENDING || currentStatus === ORDER_STATUS.AWAITING || currentStatus === ORDER_STATUS.IN_TRANSIT)) {
+                        isValidStatusChange = true;
+                    } else {
+                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Invalid Status Provided')));
+                    }
+                } else {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Unauthorized role')));
+                }
+
+                if (!isValidStatusChange) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Invalid status change')));
+                }
+
+                // Update the order status
+                const { data, status: updateStatus } = await this.db.updateOne({
+                    modelName: COLLECTION.ORDERS,
+                    filters: { _id: orderId },
+                    updateData: { status: newStatus },
+                    restrictions: this.restrictions,
+                });
+
+                if (updateStatus === 'error' || !data) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+                }
+
+                // Log the status change
+                await this.logStatusChange({ orderId, userRole, userId, currentStatus, newStatus, storeId, userOrderCode, storeOrderCode, agentId });
+
+                return resolve(this.resp.setCustomRes({ response: this.resp.getRes(data), message: successCode.updatedOrderStatus.message, field: 'info' }));
+
+            } catch (error) {
+                console.log(`Error changing order status: ${error.message}`);
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, error.message)));
+            }
+        });
+    }
+
+    // Helper function to log status changes
+    async logStatusChange(logInfo) {
+        const { orderId, userRole, userId, oldStatus, newStatus } = logInfo;
+        const info = JSON.stringify(logInfo);
+        await this.db.save({
+            modelName: COLLECTION.ORDER_LOGS,
+            data: { info },
+        });
+    }
+
+
+    // ---------------------------------
+    // ---------------------------------
+    // ---------------------------------
+    // ---------------------------------
+    // ---------------------------------
+
+
+    getOrders({ req, res }) {
         return new Promise(async (resolve, reject) => {
             const { conditions, ag } = req.body.params;
             const { data, status } = await this.db[`${ag ? 'getManyAg' : 'getMany'}`]({
-                modelName: COLLECTION.BOTTLES,
+                modelName: COLLECTION.ORDERS,
                 filters: { conditions, ag },
                 restrictions: this.restrictions,
             });
@@ -239,241 +438,6 @@ export class BottleService {
             return resolve(this.resp.getRes(data));
         });
     }
-
-    getMyBottles({ req, res }) {
-        return new Promise(async (resolve, reject) => {
-            const { userId: _id } = req.authInfo;
-            const { data, status } = await this.db.getManyAg({
-                modelName: COLLECTION.USERS,
-                filters: {
-                    ag: [
-                        { $match: { _id } }, // Match the user by ID
-                        {
-                            $lookup: { // Perform the lookup to find bottles
-                                from: COLLECTION.BOTTLES,
-                                localField: 'bottles',
-                                foreignField: '_id',
-                                as: 'bottlesInfo'
-                            }
-                        },
-                        {
-                            $unwind: { // Unwind to flatten the array of bottles
-                                path: '$bottlesInfo',
-                                preserveNullAndEmptyArrays: true // Keep the document if no bottles found
-                            }
-                        },
-                        { $replaceRoot: { newRoot: '$bottlesInfo' } } // Replace root to return only bottle details
-                    ]
-                },
-                restrictions: this.restrictions,
-            });
-
-            if (status === 'error' || !!!data) {
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
-            }
-
-            return resolve(this.resp.getRes(data));
-        });
-    }
-
-    addUserBottle({ req, res }) {
-        return new Promise(async (resolve, reject) => {
-
-            const { userId } = req.authInfo;
-            const { bottleId } = req.body;
-
-            const { data, status } = await this.db.updateOne({
-                modelName: COLLECTION.USERS,
-                filters: { _id: userId },
-                updateData: { conditions: { bottles: { pushUnique: bottleId } } },
-                option: { upsert: true },
-                restrictions: this.restrictions,
-            });
-
-            if (status === 'error' || !!!data) {
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
-            }
-
-            return resolve(this.resp.getRes(data));
-        });
-    }
-
-    deleteUserBottle({ req, res }) {
-        return new Promise(async (resolve, reject) => {
-
-            const { userId } = req.authInfo;
-            const { bottleId } = req.body;
-
-            const { data, status } = await this.db.updateOne({
-                modelName: COLLECTION.USERS,
-                filters: { _id: userId },
-                updateData: { conditions: { bottles: { remove: bottleId } } },
-                option: { upsert: true },
-                restrictions: this.restrictions,
-            });
-
-            if (status === 'error' || !!!data) {
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
-            }
-
-            return resolve(this.resp.getRes(data));
-        });
-    }
-
-    getStoreBottles({ req, res }) {
-        return new Promise(async (resolve, reject) => {
-            const { userId, storeId, storeCode } = req.authInfo;
-            const { data, status } = await this.db.getManyAg({
-                modelName: COLLECTION.AGENCE_STORES,
-                filters: {
-                    ag: [
-                        {
-                            $match: { _id: storeId, storeCode } // Match the store by ID and store code
-                        },
-                        {
-                            $unwind: { // Unwind the bottles array
-                                path: '$bottles',
-                                preserveNullAndEmptyArrays: true // Preserve the document if there are no bottles
-                            }
-                        },
-                        {
-                            $lookup: {
-                                from: COLLECTION.BOTTLES, // Joining with the bottles collection
-                                localField: 'bottles.bottle', // The field that contains the ObjectId reference
-                                foreignField: '_id', // The field in the bottles model that matches
-                                as: 'bottleDetails' // The resulting field that will hold matched bottle details
-                            }
-                        },
-                        {
-                            $unwind: { // Unwind to flatten bottleDetails array
-                                path: '$bottleDetails',
-                                preserveNullAndEmptyArrays: true // Keep the document if no details were found
-                            }
-                        },
-                        {
-                            // Project only the required fields: the number and the detailed information of the bottle
-                            $project: {
-                                _id: 0, // Exclude the store _id from the output, if desired
-                                number: '$bottles.number', // Include the original number from the bottles array
-                                bottle: '$bottleDetails' // Include the full details of the bottle
-                            }
-                        }
-                    ]
-                },
-                restrictions: this.restrictions,
-            });
-
-            if (status === 'error' || !!!data) {
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
-            }
-
-            return resolve(this.resp.getRes(data));
-        });
-    }
-
-    addStoreBottle({ req, res }) {
-        return new Promise(async (resolve, reject) => {
-
-            const { userId, storeId, storeCode } = req.authInfo;
-            const { bottleId, newQty } = req.body;
-
-            const { data, status } = await this.db.updateOne({
-                modelName: COLLECTION.AGENCE_STORE_BOTTLES,
-                filters: { storeId },
-                updateData: { conditions: { bottles: { pushUnique: { bottle: bottleId, number: newQty } } } },
-                option: { upsert: true },
-                restrictions: this.restrictions,
-            });
-
-            if (status === 'error' || !!!data) {
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
-            }
-
-            return resolve(this.resp.getRes(data));
-        });
-    }
-
-    updateStoreBottleQuantity({ req, res }) {
-        return new Promise(async (resolve, reject) => {
-
-            const { userId, storeId, storeCode } = req.authInfo;
-            const { bottleId, newQty } = req.body;
-            // Validate input for newQty
-            if (newQty < 0) {
-                throw new Error('Quantity must be non-negative.');
-            }
-
-            // Update the specific bottle quantity
-            const { data, status } = await this.db.updateOne({
-                modelName: COLLECTION.AGENCE_STORE_BOTTLES,
-                filters: { storeId, 'bottles.bottle': bottleId },
-                updateData: { '$set': { 'bottles.$.number': newQty } },
-                option: { upsert: true },
-                restrictions: this.restrictions,
-            });
-
-
-            if (status === 'error' || !!!data) {
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
-            }
-
-            return resolve(this.resp.getRes(data));
-        });
-    }
-
-    updateStoreBottle({ req, res }) {
-        return new Promise(async (resolve, reject) => {
-
-            const { userId, storeId, storeCode } = req.authInfo;
-            const { bottles } = req.body;
-
-            const { data, status } = await this.db.updateOne({
-                modelName: COLLECTION.AGENCE_STORE_BOTTLES,
-                filters: { storeId },
-                updateData: { bottles },
-                option: { upsert: true },
-                restrictions: this.restrictions,
-            });
-
-
-            if (status === 'error' || !!!data) {
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
-            }
-
-            return resolve(this.resp.getRes(data));
-        });
-    }
-
-    deleteStoreBottle({ req, res }) {
-        return new Promise(async (resolve, reject) => {
-
-            const { userId, storeId, storeCode } = req.authInfo;
-            const { bottleId } = req.body;
-
-            const { data, status } = await this.db.updateOne({
-                modelName: COLLECTION.AGENCE_STORE_BOTTLES,
-                filters: { storeId },
-                updateData: { conditions: { bottles: { remove: { bottle: bottleId } } } },
-                restrictions: this.restrictions,
-            });
-
-
-
-            if (status === 'error' || !!!data) {
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
-            }
-
-            return resolve(this.resp.getRes(data));
-        });
-    }
-
-
-    // ---------------------------------
-    // ---------------------------------
-    // ---------------------------------
-    // ---------------------------------
-    // ---------------------------------
-
 
     count({ req, res }) {
         return new Promise(async (resolve, reject) => {

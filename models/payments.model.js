@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { COLLECTION, PAYMENT_METHODS, PAYMENT_STATUS } from "../constants/db.constant";
+import { COLLECTION, PAYMENT_METHODS, PAYMENT_STATUS, PAYMENT_TYPE } from "../constants/db.constant";
 
 
 const paymentSchema = new mongoose.Schema({
@@ -15,7 +15,7 @@ const paymentSchema = new mongoose.Schema({
     },
     paymentType: {
         type: String,
-        enum: ['ORDER', 'REQUEST'],
+        enum: Object.keys(PAYMENT_TYPE),
         required: true,
     },
     typeId: {
@@ -30,12 +30,12 @@ const paymentSchema = new mongoose.Schema({
     },
     paymentMethod: {
         type: String,
-        enum: PAYMENT_METHODS,
+        enum: Object.keys(PAYMENT_METHODS),
         required: true,
     },
     status: {
         type: String,
-        enum: PAYMENT_STATUS,
+        enum: Object.keys(PAYMENT_STATUS),
         default: 'PENDING',
     },
     transactionDate: {

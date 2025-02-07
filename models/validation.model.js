@@ -245,6 +245,58 @@ export const updateBottleSchema = z
         images: true,
     });
 
+export const newOrderSchema = z
+    .object({
+        storeId: z.string(),
+        agentId: z.string(),
+        orderItems: z.array(z.object({
+            gasBottleId: z.string(),
+            quantity: z.number(),
+            service_price: z.number(),
+        })),
+        totalAmount: z.number(),
+        status: z.string(),
+        deliveryAddress: z.string(),
+    })
+    .partial({
+        status: true,
+    });
+
+export const updateOrderSchema = z
+    .object({
+        orderId: z.string(),
+        storeId: z.string(),
+        agentId: z.string(),
+        orderItems: z.array(z.object({
+            gasBottleId: z.string(),
+            quantity: z.number(),
+            service_price: z.number(),
+        })),
+        totalAmount: z.number(),
+        deliveryAddress: z.string(),
+    })
+    .partial({
+        storeId: true,
+        agentId: true,
+        orderItems: true,
+        totalAmount: true,
+        deliveryAddress: true,
+    });
+
+export const changeOrderStatusSchema = z
+    .object({
+        orderId: z.string(),
+        newStatus: z.string(),
+        userOrderCode: z.number(),
+        storeOrderCode: z.number(),
+        agentId: z.string(),
+    })
+    .partial({
+        userOrderCode: true,
+        storeOrderCode: true,
+        agentId: true,
+    });
+
 
 export const userSocialLoginSchema = z.object({
     phone: z

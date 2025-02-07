@@ -173,7 +173,7 @@ export class BottleService {
 
     deleteBottles({ req, res }) {
         return new Promise(async (resolve, reject) => {
-            const { residencyId: _id } = req.body.params;
+            const { bottleId: _id } = req.body.params;
             const { role: userRole, userId } = req.authInfo;
             const publisherInfo = { updatePublisher: userId, updatePublisherRole: userRole };
 

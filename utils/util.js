@@ -1,6 +1,6 @@
 import libphonenumber from 'google-libphonenumber';
 export default class Utility {
-    constructor() {}
+    constructor() { }
 
     formatFilter(filter) {
         // Initialize new filter object
@@ -79,8 +79,12 @@ export default class Utility {
                     };
                 }
 
-                if (field.in) {
-                    newFilter[fieldName] = { ['$in']: field.in };
+                if (field.include) {
+                    newFilter[fieldName] = { ['$in']: field.include };
+                }
+
+                if (field.exclude) {
+                    newFilter[fieldName] = { ['$nin']: field.exclude };
                 }
 
                 if (field.increment) {

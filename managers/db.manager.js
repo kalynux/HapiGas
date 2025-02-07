@@ -4,6 +4,7 @@ import AgenceStore from "../models/agenceStore.model.js";
 import Analysis from "../models/analysis.model.js";
 import Bottles from "../models/bottles.model.js";
 import DeliveryAgent from "../models/deliveryAgent.model.js";
+import OrderLogs from "../models/orderLogs.model.js";
 import Orders from "../models/orders.model.js";
 import PaymentTransactions from "../models/payments.model.js";
 import Rating from "../models/rating.model.js";
@@ -28,6 +29,7 @@ export default class DBManager {
         this.RequestPayments = RequestPayments;
         this.Tickets = Tickets;
         this.Users = Users;
+        this.OrderLogs = OrderLogs;
 
         dbConnection.mongoose();
     }
@@ -84,6 +86,31 @@ export default class DBManager {
         try {
             const result = await this[modelName].findOne(newFilters, projection).populate(referenceField)
                 .lean();
+            return this.succeed(result);
+        } catch (error) {
+            console.log(`Error reading ${modelName} records: ${error.message}`);
+            return this.failed(error);
+        }
+    }
+
+    // Function to read records
+    async getOneWithRefs({ modelName, filters = {}, restrictions: projection = {}, refs }) {
+        const newFilters = filters.conditions ? this.preparedFilter(filters) : filters;
+
+        if (!refs) return this.failed(new Error('No references found'));
+
+        try {
+            let query = this[modelName].findOne(newFilters, projection).lean();
+
+            if (Array.isArray(refs)) {
+                for (const field of refs) {
+                    query = query.populate(field);
+                }
+            } else {
+                query = query.populate(refs);
+            }
+
+            const result = await query.exec();
             return this.succeed(result);
         } catch (error) {
             console.log(`Error reading ${modelName} records: ${error.message}`);

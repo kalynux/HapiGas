@@ -15,6 +15,7 @@ export const COLLECTION = {
     BOTTLES: 'Bottles', // done
     RATING: 'Rating', // done
     ANALYSIS: 'Analysis', // done
+    ORDER_LOGS: 'OrderLogs', // done
     // ARCHIVE_ORDERS: 'ArchiveOrders',
 };
 
@@ -46,16 +47,16 @@ export const SHIPPING_METHOD = {
     STANDARD: "STANDARD",
 }
 
-export const ORDER_STATUS = [
-    "PENDING",
-    "PROCESSING",
-    "AWAITING",
-    "IN_TRANSIT",
-    "ON_RETURN",
-    "DELIVERED",
-    "COMPLETED",
-    "CANCELLED"
-]
+export const ORDER_STATUS = {
+    PENDING: "PENDING",
+    PROCESSING: "PROCESSING",
+    AWAITING: "AWAITING",
+    IN_TRANSIT: "IN_TRANSIT",
+    ON_RETURN: "ON_RETURN",
+    DELIVERED: "DELIVERED",
+    COMPLETED: "COMPLETED",
+    CANCELLED: "CANCELLED",
+}
 
 export const TICKET_SUBJECTS = [
     'Payment Issue',
@@ -81,24 +82,29 @@ export const TICKET_PRIORITY = [
     "URGENT",
 ]
 
+export const PAYMENT_TYPE = {
+    ORDER: "ORDER",
+    REQUEST: "REQUEST"
+}
+
 export const PAYMENT_METHODS = {
     MOMO: "MTN Mobile Money",
     OM: "Orange Money",
     CASH: "Cash In Hand",
 }
 
-export const PAYMENT_STATUS = [
-    "PENDING",
-    "COMPLETED",
-    "FAILED",
-    "REFUNDED",
-]
+export const PAYMENT_STATUS = {
+    PENDING: "PENDING",
+    COMPLETED: "COMPLETED",
+    FAILED: "FAILED",
+    REFUNDED: "REFUNDED",
+}
 
-export const PAYMENT_REQUEST_STATUS = [
-    "PENDING",
-    "APPROVED",
-    "REJECTED",
-]
+export const PAYMENT_REQUEST_STATUS = {
+    PENDING: "PENDING",
+    APPROVED: "APPROVED",
+    REJECTED: "REJECTED",
+}
 
 // REDIS DB CONSTANTS
 

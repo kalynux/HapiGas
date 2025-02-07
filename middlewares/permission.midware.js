@@ -101,7 +101,7 @@ export function checkChangeStatusPermission(req, res, next) {
         const newStatus = req.body.newStatus;
         if (req.authInfo) {
             const { role } = req.authInfo;
-            const hasPermission = perm.canChangeStatus(role, newStatus);
+            const hasPermission = perm.canChangeOrderStatus(role, newStatus);
             if (hasPermission) {
                 return next();
             } else {

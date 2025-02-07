@@ -19,7 +19,7 @@ class PermisionManager {
         }
     }
 
-    canChangeStatus(userRole, theStatus) {
+    canChangeOrderStatus(userRole, theStatus) {
         try {
             const role = userRole.toUpperCase()
             const rolePermissions = roleBaseFile[role].order_status;
