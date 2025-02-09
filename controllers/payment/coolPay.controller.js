@@ -74,7 +74,6 @@ export async function initCoolPayment(req, res, next) {
                         gateway: "coolPay",
                         status: responseStatus,
                         retryCount: retryCount,
-                        payment: common.getPaymentStatus(responseStatus),
                     }
                     resolve(getStatus.data);
                 }

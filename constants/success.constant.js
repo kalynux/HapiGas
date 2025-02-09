@@ -64,20 +64,27 @@ const successCode = {
         message: 'Session destroyed successfully',
         code: 'SU270',
     },
-    paymentSuccess: {
-        status: 200,
-        message: 'Success! Your payment has been approved.',
-        code: 'SU280',
-    },
-    paymentPending: {
-        status: 200,
-        message: 'Your payment is pending processing. Please await confirmation.',
-        code: 'SU290',
-    },
-    paymentFailed: {
-        status: 200,
-        message: 'Oops! Something went wrong. Payment could not be completed.',
-        code: 'SU300',
+    payment: {
+        SUCCESS: {
+            status: 200,
+            message: 'Success! Your payment was successfully completed.',
+            code: 'SUP200',
+        },
+        PENDING: {
+            status: 200,
+            message: 'Your payment is pending processing. Please await confirmation.',
+            code: 'SUP210',
+        },
+        FAILED: {
+            status: 200,
+            message: 'Oops! Something went wrong. Payment could not be completed.',
+            code: 'SUP400',
+        },
+        UNKNOWN: {
+            status: 200,
+            message: 'Oops! Something went wrong. Not sure if your payment was completed. Please contact the Delivery Agency to have more information.',
+            code: 'SUP404',
+        },
     },
     published: {
         status: 200,

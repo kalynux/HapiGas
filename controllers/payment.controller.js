@@ -1,24 +1,44 @@
 import axios from "axios";
 import dotenv from 'dotenv'
 import crypto from 'crypto'
-import { initCoolPayment } from "./coolPay.controller.js";
-import { initNotchPayment } from "./notchPay.controller.js";
-import DBManager from "../../managers/db.manager.js";
-import { COLLECTION } from "../../constants/db.constant.js";
-import { updateAgentCredits } from "../user.controller.js";
-import { updateResidenceStateEnd } from "../bottles.controller.js";
-import PermisionManager from "../../managers/perm.manager.js";
-import successCode from "../../constants/success.constant.js";
+import { initCoolPayment } from "./payment/coolPay.controller.js";
+import { initNotchPayment } from "./payment/notchPay.controller.js";
+import DBManager from "../managers/db.manager.js";
+import { COLLECTION } from "../constants/db.constant.js";
+import { updateAgentCredits } from "./user.controller.js";
+import PermisionManager from "../managers/perm.manager.js";
+import successCode from "../constants/success.constant.js";
 import { error } from "console";
-import exRate from "../../managers/currency.manager.js";
-import { Resp } from "../../services/response.service.js";
-import { Common } from "../../services/common.service.js";
+import exRate from "../managers/currency.manager.js";
+import { Resp } from "../services/response.service.js";
+import { Common } from "../services/common.service.js";
+import { PaymentService } from "../services/payment.service.js";
 dotenv.config()
 
 const dbManager = new DBManager()
 const perm = new PermisionManager()
 const resp = new Resp()
 const common = new Common()
+
+
+
+export async function initMobilePaymentEnd(req, res, next) {
+    const payment = new PaymentService(req, res, next);
+    payment.initMobilePayment({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function initCashPaymentEnd(req, res, next) {
+    const payment = new PaymentService(req, res, next);
+    payment.initCashPayment({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+
+
+
 
 export async function notchPayHook(req, res, next) {
     const secret = process.env.NPAY_HASH_KEY
@@ -44,7 +64,7 @@ export async function createPayment(req, res, next) {
             req.payment = response
             const savedPayment = await saveCoolPayment(req, res, next)
 
-            if (savedPayment.status === "error" || response.transaction_status !== "SUCCESS") return res.send(resp.getRes(resp.setCustomRes({message: res.local, response: savedPayment})))
+            if (savedPayment.status === "error" || response.transaction_status !== "SUCCESS") return res.send(resp.getRes(resp.setCustomRes({ message: res.local, response: savedPayment })))
 
             res.local = {
                 ...res.local,
@@ -58,7 +78,7 @@ export async function createPayment(req, res, next) {
                 const updatedCredit = await updateAgentCredits({ params: savedPayment.data, credits, action: "increment" })
 
                 if (!updatedCredit) {
-                    res.send(resp.getRes(resp.setCustomRes({message: res.local, response: updatedCredit})))
+                    res.send(resp.getRes(resp.setCustomRes({ message: res.local, response: updatedCredit })))
                     return
                 }
 
@@ -90,7 +110,7 @@ export async function createPayment(req, res, next) {
                     next()
                 }
             } else {
-                res.send(resp.getRes(resp.setCustomRes({message: res.local, response: resp.getError()})))
+                res.send(resp.getRes(resp.setCustomRes({ message: res.local, response: resp.getError() })))
             }
 
         }).catch((err) => { res.send(resp.getRes(resp.getError(undefined, undefined, err))) })

@@ -18,6 +18,7 @@ import exRate from './managers/currency.manager.js';
 import { preferenceRoute } from './routes/preference.route.js';
 import { userRoute } from './routes/user.route.js';
 import { agentRoutes } from './routes/agent.route.js';
+import MidErrorHandler from "./middlewares/error.midware.js";
 
 dotenv.config();
 
@@ -27,6 +28,7 @@ const allSource = '0.0.0.0';
 const allowedOrigins = [process.env.CLIENT_URL, 'https://localhost'];
 
 app.use(cookieParser());
+// app.use(helmet());
 app.use(
     cors({
         // origin: [process.env.CLIENT_URL],
@@ -52,8 +54,6 @@ app.use(
         methods: 'GET, POST, PUT, DELETE, PATCH',
     })
 );
-// app.use(cors());
-// app.use(helmet());
 // app.use(bodyParser.json({ limit: "50mb" }));
 // app.use(bodyParser.urlencoded({ limit: "20mb", extended: true }));
 app.use(express.json({ limit: '5mb' }));
@@ -102,10 +102,9 @@ app.use('/social', (req, res) => {
 // cronManager.everyDay(exRate.getCredits(5000, "XAF"))
 
 // start server
-
 const options = {
-    key: fs.readFileSync('C:/Windows/System32/cert.key'), // Path to your private key
-    cert: fs.readFileSync('C:/Windows/System32/cert.crt'), // Path to your certificate
+    key: fs.readFileSync('C:/Windows/System32/cert.key'), // Path to your private key on FANTE PC
+    cert: fs.readFileSync('C:/Windows/System32/cert.crt'), // Path to your certificate on FANTE PC
 };
 
 const server = app.listen(PORT, allSource, () => {
@@ -115,6 +114,20 @@ const server = app.listen(PORT, allSource, () => {
 // const server = https.createServer(options, app).listen(PORT, () => {
 //     console.log(`HTTPS Server running at https://localhost:${PORT}`);
 // });
+
+// Log memory usage every 10 seconds
+// setInterval(() => {
+//     console.log('MEMERY DIAGONATION START');
+//     console.log('MEMERY DIAGONATION START');
+//     const memoryUsage = process.memoryUsage();
+//     console.log('Memory Usage:');
+//     console.log(`RSS: ${(memoryUsage.rss / 1024 / 1024).toFixed(2)} MB`); // Resident Set Size
+//     console.log(`Heap Total: ${(memoryUsage.heapTotal / 1024 / 1024).toFixed(2)} MB`);
+//     console.log(`Heap Used: ${(memoryUsage.heapUsed / 1024 / 1024).toFixed(2)} MB`);
+//     console.log(`External: ${(memoryUsage.external / 1024 / 1024).toFixed(2)} MB`);
+//     console.log('MEMERY DIAGONATION END');
+//     console.log('MEMERY DIAGONATION END');
+// }, 10000); // Log every 10 seconds
 
 // handle uncaught async exceptions
 process.on('unhandledRejection', (err) => {
@@ -135,30 +148,4 @@ process.on('uncaughtException', (err) => {
         process.exit(1);
     });
 });
-
-// // custom 404
-// app.use((req, res, next) => {
-//     res.status(404).send("Sorry can't find that!");
-// });
-
-// // custom error handler
-// app.use((err, req, res, next) => {
-//     console.error(err.stack);
-//     res.status(500).send('Something broke!');
-// });
-
-
-// Log memory usage every 10 seconds
-// setInterval(() => {
-//     console.log('MEMERY DIAGONATION START');
-//     console.log('MEMERY DIAGONATION START');
-//     const memoryUsage = process.memoryUsage();
-//     console.log('Memory Usage:');
-//     console.log(`RSS: ${(memoryUsage.rss / 1024 / 1024).toFixed(2)} MB`); // Resident Set Size
-//     console.log(`Heap Total: ${(memoryUsage.heapTotal / 1024 / 1024).toFixed(2)} MB`);
-//     console.log(`Heap Used: ${(memoryUsage.heapUsed / 1024 / 1024).toFixed(2)} MB`);
-//     console.log(`External: ${(memoryUsage.external / 1024 / 1024).toFixed(2)} MB`);
-//     console.log('MEMERY DIAGONATION END');
-//     console.log('MEMERY DIAGONATION END');
-// }, 10000); // Log every 10 seconds
-
+app.use(MidErrorHandler);

@@ -52,13 +52,6 @@ export class Common {
         return base64String;
     }
 
-    getPaymentStatus(data) {
-        if (!data) return 'undefined';
-        if (data === 'PENDING') return successCode.paymentPending;
-        if (data === 'SUCCESS') return successCode.paymentSuccess;
-        if (data === 'FAILED') return successCode.paymentFailed;
-    }
-
     changeStatus({ oldStatus, newStatus, role }) {
 
     }

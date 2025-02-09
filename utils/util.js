@@ -239,6 +239,50 @@ export default class Utility {
         return randomString;
     }
 
+    generateRandomString({ type = 'letter', length = 12, range }) {
+        // Define character sets
+        const numberSet = '0123456789';
+        const letterSet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+        const symbolSet = '!@#$%^&*()_+[]{}|;:\'",.<>?';
+
+        let characters = '';
+
+        // Determine the range for letters and numbers
+        let start = range && range.start !== undefined ? range.start : 0;
+        let end = range && range.end !== undefined ? range.end : (type === 'letter' ? 25 : (type === 'number' ? 9 : 35));
+
+        // Build the character set based on the type
+        switch (type) {
+            case 'number':
+                characters = numberSet.substring(start, end + 1);
+                break;
+            case 'letter':
+                characters = letterSet.substring(start, end + 1);
+                break;
+            case 'symbol':
+                characters = symbolSet;
+                break;
+            case 'letterAndNumber':
+                characters = (letterSet + numberSet).substring(start, end + 1);
+                break;
+            case 'character':
+                characters = letterSet + numberSet + symbolSet;
+                break;
+            default:
+                throw new Error('Invalid type: Please choose one of the following - letter, number, symbol, letterAndNumber, character');
+        }
+
+        let result = '';
+
+        // Generate the random string
+        for (let i = 0; i < length; i++) {
+            const randomIndex = Math.floor(Math.random() * characters.length);
+            result += characters.charAt(randomIndex);
+        }
+
+        return result;
+    }
+
     shuffleString(str) {
         let array = str.split(''); // Convert the string to an array of characters
         for (let i = array.length - 1; i > 0; i--) {

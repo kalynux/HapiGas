@@ -35,6 +35,9 @@ export const ROLE = {
     SUPER_ASSISTANT: 'SUPER_ASSISTANT',
 };
 
+// ORDER CONSTANTS
+// ORDER CONSTANTS
+
 export const ORDER_FEES = {
     EXPRESS: 1800,
     SAME_DAY: 1200,
@@ -57,6 +60,9 @@ export const ORDER_STATUS = {
     COMPLETED: "COMPLETED",
     CANCELLED: "CANCELLED",
 }
+
+// TICKETS CONSTANTS
+// TICKETS CONSTANTS
 
 export const TICKET_SUBJECTS = [
     'Payment Issue',
@@ -82,6 +88,9 @@ export const TICKET_PRIORITY = [
     "URGENT",
 ]
 
+// PAYMENT CONSTANTS
+// PAYMENT CONSTANTS
+
 export const PAYMENT_TYPE = {
     ORDER: "ORDER",
     REQUEST: "REQUEST"
@@ -106,6 +115,51 @@ export const PAYMENT_REQUEST_STATUS = {
     REJECTED: "REJECTED",
 }
 
+
+export const PAYMENT_GATEWAY = {
+    NOTCHPAY: "NOTCHPAY",
+    MYCOOLPAY: "MYCOOLPAY",
+}
+
+export const PAYMENT_CONFIG = {
+    NOTCHPAY: {
+        GATEWAY: "NOTCHPAY",
+        PAYMENT_STATUS: {
+            PENDING: "PENDING",
+            COMPLETED: "COMPLETED",
+            FAILED: "FAILED",
+            REFUNDED: "REFUNDED",
+        },
+        COMPLETED_STATUS: "COMPLETED",
+        DEFAULT_STATUS: "PENDING",
+        MAX_RETRY: 5,
+        RETRY_DELAY: 1000 * 10, // 10 sec
+        MAX_TIMEOUT: 1000 * 60 * 2, // 120 sec (2 min)
+        PUBLIC_KEY: process.env.NPAY_PUBLIC_KEY,
+        PRIVATE_KEY: process.env.NPAY_PRIVATE_KEY,
+        HASH_KEY: process.env.NPAY_HASH_KEY,
+        BASE_URL: process.env.NPAY_BASE_URL
+    },
+    MYCOOLPAY: {
+        GATEWAY: "MYCOOLPAY",
+        PAYMENT_STATUS: {
+            PENDING: "PENDING",
+            SUCCESS: "SUCCESS",
+            FAILED: "FAILED",
+            REFUNDED: "REFUNDED",
+        },
+        COMPLETED_STATUS: "SUCCESS",
+        DEFAULT_STATUS: "PENDING",
+        MAX_RETRY: 5,
+        RETRY_DELAY: 1000 * 10, // 10 sec
+        MAX_TIMEOUT: 1000 * 60 * 2, // 120 sec (2 min)
+        PUBLIC_KEY: process.env.COOLPAY_PUBLIC_KEY,
+        PRIVATE_KEY: process.env.COOLPAY_PRIVATE_KEY,
+        BASE_URL: process.env.COOLPAY_BASE_URL
+    },
+}
+
+// REDIS DB CONSTANTS
 // REDIS DB CONSTANTS
 
 export const REDIS_DB = {

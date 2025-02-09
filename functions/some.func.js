@@ -67,13 +67,6 @@ const utils = new Utility()
     return data
 }
 
- function getPaymentStatus(data) {
-    if (!data) return "undefined";
-    if (data === "PENDING") return successCode.paymentPending
-    if (data === "SUCCESS") return successCode.paymentSuccess
-    if (data === "FAILED") return successCode.paymentFailed
-}
-
 
  function processAnalysis({ searches, filters }) {
     const preferredFilter = processPreferredFilter(filters)

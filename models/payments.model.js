@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import { COLLECTION, PAYMENT_METHODS, PAYMENT_STATUS, PAYMENT_TYPE } from "../constants/db.constant";
+import { required } from "joi";
 
 
 const paymentSchema = new mongoose.Schema({
@@ -12,6 +13,10 @@ const paymentSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId, // Reference to the Agency for ORDER Payment or Delivery Agent for Request Payments model
         required: true,
         index: true,
+    },
+    middleManId: {
+        type: String, // Will take the Id of the agent who will receive the payment in cash, or will be 'SYSTEM' for othe rpayment method
+        required: false,
     },
     paymentType: {
         type: String,
@@ -37,10 +42,6 @@ const paymentSchema = new mongoose.Schema({
         type: String,
         enum: Object.keys(PAYMENT_STATUS),
         default: 'PENDING',
-    },
-    transactionDate: {
-        type: Date,
-        default: Date.now,
     },
     transactionId: {
         type: String,

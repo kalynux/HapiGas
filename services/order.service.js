@@ -62,11 +62,7 @@ export class OrderService {
                 refs,
             })
 
-            if (status === 'error' || !!!data) {
-                return reject(data);
-            }
-
-            return resolve(data);
+            return resolve({ data, status });
         });
     }
 
@@ -75,9 +71,12 @@ export class OrderService {
             const details = req.cleanOrderData;
             const { userId } = req.authInfo;
 
+            const userOrderCode = Number(this.utils.generateRandomString({ type: 'number', length: 6 }))
+            const storeOrderCode = Number(this.utils.generateRandomString({ type: 'number', length: 6 }))
+
             const { data, status } = await this.db.save({
                 modelName: COLLECTION.ORDERS,
-                data: { ...details, userId },
+                data: { ...details, userId, userOrderCode, storeOrderCode },
             });
 
             if (status === 'error' || !!!data) {
