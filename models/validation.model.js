@@ -59,6 +59,21 @@ export const userSchema = z
         role: true,
     });
 
+export const userUpdateSchema = z
+    .object({
+        firstName: z.string().max(30),
+        lastName: z.string().max(30),
+        email: z.string().email(),
+        primaryPhone: phoneValidationSchema,
+        otherPhones: z.array(phoneValidationSchema),
+    })
+    .partial({
+        firstName: true,
+        lastName: true,
+        email: true,
+        primaryPhone: true,
+        otherPhones: true,
+    });
 
 export const agentSchema = z
     .object({
@@ -92,6 +107,57 @@ export const agentSchema = z
         whatsapp: true,
     });
 
+export const agentUpdateSchema = z
+    .object({
+        firstName: z.string().max(30),
+        lastName: z.string().max(30),
+        nickname: z.string().min(3).max(20),
+        region: z.string(),
+        avatar: z.string(),
+        bio: z.string().max(200),
+        primaryPhone: phoneValidationSchema,
+        paymentNumber: phoneValidationSchema,
+        otherPhones: z.array(phoneValidationSchema),
+        whatsapp: phoneValidationSchema,
+        password: z
+            .string()
+            .min(4)
+            .max(16)
+            .regex(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{4,16}$/),
+        oldPassword: z
+            .string()
+            .min(4)
+            .max(16)
+            .regex(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{4,16}$/),
+        newPassword: z
+            .string()
+            .min(4)
+            .max(16)
+            .regex(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{4,16}$/),
+        address: z.string(),
+        cardId: z.string(),
+    })
+    .partial({
+        firstName: true,
+        lastname: true,
+        nickname: true,
+        region: true,
+        avatar: true,
+        bio: true,
+        primaryPhone: true,
+        paymentNumber: true,
+        otherPhones: true,
+        whatsapp: true,
+        paymentNumber: true,
+        otherPhones: true,
+        whatsapp: true,
+        password: true,
+        oldPassword: true,
+        newPassword: true,
+        address: true,
+        cardId: true,
+    });
+
 export const agenceAdminSchema = z
     .object({
         firstName: z.string().max(30),
@@ -123,6 +189,52 @@ export const agenceAdminSchema = z
         otherPhones: true,
         whatsapp: true,
         bio: true
+    });
+
+export const agenceAdminUpdateSchema = z
+    .object({
+        firstName: z.string().max(30),
+        lastName: z.string().max(30),
+        email: z.string().email(),
+        primaryPhone: phoneValidationSchema,
+        paymentNumber: phoneValidationSchema,
+        otherPhones: z.array(phoneValidationSchema),
+        whatsapp: phoneValidationSchema,
+        region: z.string(),
+        password: z
+            .string()
+            .min(4)
+            .max(16)
+            .regex(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{4,16}$/),
+        oldPassword: z
+            .string()
+            .min(4)
+            .max(16)
+            .regex(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{4,16}$/),
+        newPassword: z
+            .string()
+            .min(4)
+            .max(16)
+            .regex(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{4,16}$/),
+        address: z.string(),
+        bio: z.string().max(200),
+        cardId: z.string(),
+    })
+    .partial({
+        firstName: true,
+        lastName: true,
+        email: true,
+        primaryPhone: true,
+        paymentNumber: true,
+        otherPhones: true,
+        whatsapp: true,
+        region: true,
+        password: true,
+        oldPassword: true,
+        newPassword: true,
+        address: true,
+        bio: true,
+        cardId: true
     });
 
 export const agenceStoreSchema = z
@@ -191,6 +303,52 @@ export const adminSchema = z
         otherPhones: true,
         whatsapp: true,
         bio: true
+    });
+
+export const adminUpdateSchema = z
+    .object({
+        firstName: z.string().max(30),
+        lastName: z.string().max(30),
+        username: z.string().min(3).max(30),
+        email: z.string().email(),
+        primaryPhone: phoneValidationSchema,
+        otherPhones: z.array(phoneValidationSchema),
+        whatsapp: phoneValidationSchema,
+        region: z.string(),
+        password: z
+            .string()
+            .min(4)
+            .max(16)
+            .regex(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{4,16}$/),
+        oldPassword: z
+            .string()
+            .min(4)
+            .max(16)
+            .regex(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{4,16}$/),
+        newPassword: z
+            .string()
+            .min(4)
+            .max(16)
+            .regex(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{4,16}$/),
+        address: z.string(),
+        bio: z.string().max(200),
+        cardId: z.string(),
+    })
+    .partial({
+        firstName: true,
+        lastName: true,
+        username: true,
+        email: true,
+        primaryPhone: true,
+        otherPhones: true,
+        whatsapp: true,
+        region: true,
+        password: true,
+        oldPassword: true,
+        newPassword: true,
+        address: true,
+        bio: true,
+        cardId: true
     });
 
 export const newBottleSchema = z
@@ -296,6 +454,21 @@ export const changeOrderStatusSchema = z
         storeOrderCode: true,
         agentId: true,
     });
+
+    
+export const paymentSchema = z
+.object({
+    receiverId: z.string(),
+    paymentType: z.string(),
+    typeId: z.number(),
+    amount: z.number(),
+    paymentInfo: z.any(),
+})
+.partial({
+    userOrderCode: true,
+    storeOrderCode: true,
+    agentId: true,
+});
 
 
 export const userSocialLoginSchema = z.object({

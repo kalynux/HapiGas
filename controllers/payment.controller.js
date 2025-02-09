@@ -20,7 +20,7 @@ const perm = new PermisionManager()
 const resp = new Resp()
 const common = new Common()
 
-
+// will be accessible by when BackAction is processPayment
 
 export async function initMobilePaymentEnd(req, res, next) {
     const payment = new PaymentService(req, res, next);

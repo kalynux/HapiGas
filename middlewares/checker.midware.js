@@ -57,6 +57,26 @@ export function checkUserInfo(req, res, next) {
     }
 }
 
+export function checkUserUpdateInfo(req, res, next) {
+    const { success, data, error } = validation.zIsValidUserUpdateInput(
+        req.body.params,
+        req.body.params?.role
+    );
+
+    if (success && !!data) {
+        req['cleanUserInfo'] = data;
+        next();
+    } else {
+        res.send(
+            resp.setCustomRes({
+                response: resp.getError('request', 'badRequest'),
+                message: error?.issues,
+                field: 'errors',
+            })
+        );
+    }
+}
+
 export function checkSocialUserInfo(req, res, next) {
     const { success, data, error } = validation.zIsValidRegistrationInput(
         req.body.params,
@@ -126,7 +146,7 @@ export function checkOrderInfo(req, res, next) {
 }
 
 export function checkChangeOrderStatusInfo(req, res, next) {
-    const { success, data, error } = validation[isNewOrder ? 'zIsValidNewOrderInput' : 'zIsValidUpdateOrderInput'](req.body);
+    const { success, data, error } = validation.zIsValidChangeOrderStatusInput(req.body);
 
     if (success && !!data) {
         req['cleanOrderData'] = data;
@@ -141,6 +161,23 @@ export function checkChangeOrderStatusInfo(req, res, next) {
         );
     }
 }
+
+// export function checkPaymentInfo(req, res, next) {
+//     const { success, data, error } = validation.zIsValidPaymentInput(req.body);
+
+//     if (success && !!data) {
+//         req['cleanPaymentData'] = data;
+//         next();
+//     } else {
+//         res.send(
+//             resp.setCustomRes({
+//                 response: resp.getError('request', 'badRequest'),
+//                 message: error.issues,
+//                 field: 'errors',
+//             })
+//         );
+//     }
+// }
 
 export function checkSearchInfo(req, res, next) {
     const searchText = req.params.text || req.body.params.text || req.query.text;

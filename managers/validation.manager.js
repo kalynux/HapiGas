@@ -12,6 +12,12 @@ import {
     updateBottleSchema,
     newOrderSchema,
     updateOrderSchema,
+    agentUpdateSchema,
+    agenceAdminUpdateSchema,
+    adminUpdateSchema,
+    userUpdateSchema,
+    changeOrderStatusSchema,
+    paymentSchema,
 } from '../models/validation.model.js';
 // import Joi from 'joi';
 
@@ -121,6 +127,18 @@ class Validation {
         }
     }
 
+    zIsValidUserUpdateInput(input, role = '') {
+        if (role === ROLE.DELIVERY_AGENT) {
+            return agentUpdateSchema.safeParse(input);
+        } else if (role === ROLE.ADMIN || role === ROLE.ASSISTANT) {
+            return agenceAdminUpdateSchema.safeParse(input);
+        } else if (role === ROLE.SUPER_ADMIN || role === ROLE.SUPER_ASSISTANT) {
+            return adminUpdateSchema.safeParse(input);
+        } else {
+            return userUpdateSchema.safeParse(input);
+        }
+    }
+
     zIsValidUserSocialLogin(input) {
         return userSocialLoginSchema.safeParse(input);
     }
@@ -143,6 +161,10 @@ class Validation {
 
     zIsValidChangeOrderStatusInput(input) {
         return changeOrderStatusSchema.safeParse(input);
+    }
+
+    zIsValidPaymentInput(input) {
+        return paymentSchema.safeParse(input);
     }
 }
 export default Validation;
