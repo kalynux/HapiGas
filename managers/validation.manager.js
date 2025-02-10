@@ -18,6 +18,8 @@ import {
     userUpdateSchema,
     changeOrderStatusSchema,
     paymentSchema,
+    newTicketSchema,
+    updateTicketSchema,
 } from '../models/validation.model.js';
 // import Joi from 'joi';
 
@@ -165,6 +167,14 @@ class Validation {
 
     zIsValidPaymentInput(input) {
         return paymentSchema.safeParse(input);
+    }
+    
+    zIsValidNewTicketInput(input) {
+        return newTicketSchema.safeParse(input);
+    }
+
+    zIsValidUpdateTicketInput(input) {
+        return updateTicketSchema.safeParse(input);
     }
 }
 export default Validation;

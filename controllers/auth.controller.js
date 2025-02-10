@@ -11,8 +11,6 @@ import passport from 'passport';
 import { AuthService } from '../services/auth.service.js';
 import { Common } from '../services/common.service.js';
 
-const dbManager = new DBManager();
-const restrictions = { __v: 0 };
 
 export async function registerEnd(req, res, next) {
     const auth = new AuthService();
@@ -89,56 +87,3 @@ export async function socialEnd(req, res) {
     });
 }
 
-export async function updateAgentEnd(req) {
-    const {
-        agentName: name,
-        facebook,
-        whatsapp,
-        address,
-        description,
-        logo,
-        banner,
-    } = req.body.params.agentInfo;
-    const agentInfo = { name, facebook, whatsapp, address, description, logo, banner };
-    const saniAddress = [...address].map((item) => XSani(item));
-    const updatedData = await dbManager.updateOne({
-        modelName: COLLECTION.AGENT,
-        filters: { user: req.authInfo.userId },
-        updateData: { ...agentInfo, address: saniAddress },
-        restrictions,
-    });
-
-    return updatedData;
-}
-
-export async function updateHotelEnd(req) {
-    const {
-        hotelName,
-        address: hotelAddress,
-        website: hotelWebsite,
-        facebook,
-        whatsapp,
-        description,
-        logo,
-        banner,
-    } = req.body.params.hotelInfo;
-    const hotelInput = {
-        hotelName,
-        hotelAddress,
-        hotelWebsite,
-        facebook,
-        whatsapp,
-        description,
-        logo,
-        banner,
-    };
-    const saniAddress = [...hotelAddress].map((item) => XSani(item));
-    const updatedData = await dbManager.updateOne({
-        modelName: COLLECTION.HOTEL,
-        filters: { user: req.authInfo.userId },
-        updateData: { ...hotelInput, hotelAddress: saniAddress },
-        restrictions,
-    });
-
-    return updatedData;
-}

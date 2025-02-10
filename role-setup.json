@@ -18,9 +18,9 @@
             "getMyProfile",
             "updateMyProfile",
             "processPayment",
-            "getTickets",
             "addTicket",
-            "updateTicket"
+            "updateTicket",
+            "getMyTickets"
         ]
     },
     "DELIVERY_AGENT": {
@@ -40,8 +40,10 @@
             "addAgentProfile",
             "processPayment",
             "requestPayment",
-            "getTickets",
-            "addTicket"
+            "addTicket",
+            "updateTicket",
+            "getMyTickets",
+            "getStoreTickets"
         ]
     },
     "ASSISTANT": {
@@ -70,9 +72,12 @@
             "updateMyProfile",
             "addAgentProfile",
             "updateAgentProfile",
-            "getTickets",
             "addTicket",
-            "updateTicket"
+            "updateTicket",
+            "getMyTickets",
+            "getStoreTickets",
+            "getTicketByCode",
+            "getTicketById"
         ]
     },
     "ADMIN": {
@@ -101,16 +106,16 @@
             "changeOrderStatus",
             "getStoreProfile",
             "updateStoreProfile",
-            "getTickets",
-            "addTicket",
-            "updateTicket",
             "addMyProfile",
             "updateMyProfile",
             "addAgentProfile",
             "updateAgentProfile",
-            "getTickets",
             "addTicket",
             "updateTicket",
+            "getMyTickets",
+            "getStoreTickets",
+            "getTicketByCode",
+            "getTicketById",
             "deleteTicket",
             "processPaymentRequest"
         ]
@@ -148,9 +153,12 @@
             "updateAgentProfile",
             "deleteAgentProfile",
             "addAgentProfile",
-            "getTickets",
             "addTicket",
             "updateTicket",
+            "getMyTickets",
+            "getStoreTickets",
+            "getTicketByCode",
+            "getTicketById",
             "deleteTicket",
             "processPaymentRequest"
         ]
@@ -189,9 +197,12 @@
             "updateAgentProfile",
             "deleteAgentProfile",
             "addAgentProfile",
-            "getTickets",
             "addTicket",
             "updateTicket",
+            "getMyTickets",
+            "getStoreTickets",
+            "getTicketByCode",
+            "getTicketById",
             "deleteTicket",
             "processPaymentRequest"
         ]

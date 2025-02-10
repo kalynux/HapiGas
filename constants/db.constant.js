@@ -64,29 +64,28 @@ export const ORDER_STATUS = {
 // TICKETS CONSTANTS
 // TICKETS CONSTANTS
 
-export const TICKET_SUBJECTS = [
-    'Payment Issue',
-    'Delivery Agent Issue',
-    'Delivery Requirements Issue',
-    'Information Request',
-    'Price Inquiry',
-    'Other'
-]
+export const TICKET_SUBJECTS = {
+    payment: 'Payment Issue',
+    agentIssue: 'Delivery Agent Issue',
+    deliveryRrequirements: 'Delivery Requirements Issue',
+    information: 'Information Request',
+    other: 'Other'
+}
 
-export const TICKET_STATUS = [
-    "OPEN",
-    "IN_PROGRESS",
-    "RESOLVED",
-    "CLOSED",
-    "ON_HOLD",
-]
+export const TICKET_STATUS = {
+    OPEN: "OPEN",
+    IN_PROGRESS: "IN_PROGRESS",
+    RESOLVED: "RESOLVED",
+    CLOSED: "CLOSED",
+    ON_HOLD: "ON_HOLD",
+}
 
-export const TICKET_PRIORITY = [
-    "LOW",
-    "MEDIUM",
-    "HIGH",
-    "URGENT",
-]
+export const TICKET_PRIORITY = {
+    LOW: "LOW",
+    MEDIUM: "MEDIUM",
+    HIGH: "HIGH",
+    URGENT: "URGENT",
+}
 
 // PAYMENT CONSTANTS
 // PAYMENT CONSTANTS

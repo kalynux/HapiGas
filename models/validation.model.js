@@ -455,20 +455,59 @@ export const changeOrderStatusSchema = z
         agentId: true,
     });
 
-    
+
 export const paymentSchema = z
-.object({
-    receiverId: z.string(),
-    paymentType: z.string(),
-    typeId: z.number(),
-    amount: z.number(),
-    paymentInfo: z.any(),
-})
-.partial({
-    userOrderCode: true,
-    storeOrderCode: true,
-    agentId: true,
-});
+    .object({
+        receiverId: z.string(),
+        paymentType: z.string(),
+        typeId: z.number(),
+        amount: z.number(),
+        paymentInfo: z.any(),
+    })
+    .partial({
+        userOrderCode: true,
+        storeOrderCode: true,
+        agentId: true,
+    });
+
+
+export const newTicketSchema = z
+    .object({
+        agencyId: z.string(),
+        subject: z.string().max(50),
+        description: z.string().min(50).max(360),
+        status: z.string(),
+        priority: z.string(),
+        assignedTo: z.string(),
+        assignedRole: z.string(),
+    })
+    .partial({
+        status: true,
+        priority: true,
+        assignedTo: true,
+        assignedRole: true,
+    });
+
+export const updateTicketSchema = z
+    .object({
+        ticketId: z.string(),
+        subject: z.string().max(50),
+        description: z.string().min(50).max(360),
+        status: z.string(),
+        priority: z.string(),
+        assignedTo: z.string(),
+        assignedRole: z.string(),
+        updateNotes: z.string(),
+    })
+    .partial({
+        subject: true,
+        description: true,
+        status: true,
+        priority: true,
+        assignedTo: true,
+        assignedRole: true,
+        updateNotes: true,
+    });
 
 
 export const userSocialLoginSchema = z.object({
