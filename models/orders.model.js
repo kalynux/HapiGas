@@ -21,6 +21,14 @@ const orderSchema = new mongoose.Schema({
         index: true,
         ref: COLLECTION.DELIVERY_AGENT
     },
+    agentAssignedAt: {
+        type: Date, // Timestamp when agentId is assigned
+        default: null,
+    },
+    agentCheckId: {
+        type: String, // Store the job ID for cancellation
+        default: null,
+    },
     userOrderCode: {
         type: Number,
         required: true,
@@ -41,7 +49,13 @@ const orderSchema = new mongoose.Schema({
                 required: true,
                 min: 1, // Minimum quantity must be 1
             },
-            service_price: {
+            service_fee: {
+                type: Number,
+                required: true,
+                min: 0, // Price must not be negative
+                default: 0,
+            },
+            delivery_fee: {
                 type: Number,
                 required: true,
                 min: 0, // Price must not be negative

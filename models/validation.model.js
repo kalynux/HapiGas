@@ -410,7 +410,8 @@ export const newOrderSchema = z
         orderItems: z.array(z.object({
             gasBottleId: z.string(),
             quantity: z.number(),
-            service_price: z.number(),
+            service_fee: z.number(),
+            delivery_fee: z.number(),
         })),
         totalAmount: z.number(),
         status: z.string(),
@@ -428,7 +429,8 @@ export const updateOrderSchema = z
         orderItems: z.array(z.object({
             gasBottleId: z.string(),
             quantity: z.number(),
-            service_price: z.number(),
+            service_fee: z.number(),
+            delivery_fee: z.number(),
         })),
         totalAmount: z.number(),
         deliveryAddress: z.string(),

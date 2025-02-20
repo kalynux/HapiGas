@@ -180,7 +180,6 @@ export class AuthService {
             if (status === 'error') return resolve(this.resp.getRes(this.resp.getError()));
 
             if (data && data._id) {
-
                 // User must provide a password if one exists in the database
                 if (data.password) {
                     if (!password) {

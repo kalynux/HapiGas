@@ -49,7 +49,7 @@ const paymentSchema = new mongoose.Schema({
         unique: true, // Ensure unique transaction IDs
     },
     additionalInfo: { // Optional field for any extra payment-related information
-        type: String,
+        type: [String],
         maxlength: 500,
     },
 }, { timestamps: true });

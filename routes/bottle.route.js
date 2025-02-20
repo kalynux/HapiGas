@@ -63,12 +63,5 @@ router.post('/all/bottles', authToken, getBottlesEnd);
 router.post('/user/bottles', authStrictToken, getMyBottlesEnd);
 router.post('/store/bottles', authStrictToken, getStoreBottlesEnd);
 
-// ----------------------
-// ----------------------
-// ----------------------
 
-router.post('/residence/:residenceId?', authToken, getResidenceEnd);
-router.post('/ent/residences', authToken, getEntResidencesEnd);
-router.post('/count/residences', authToken, countResidencesEnd);
-
-export { router as residenceRoute };
+export { router as bottleRoute };

@@ -7,4 +7,4 @@ const router = express.Router()
 router.post("/webhook/pay", paymentWebhook)
 router.post("/webhook/httpsms", httpSmsWebHook)
 
-export { router as residenceRoute }
+export { router as webhookRoute }

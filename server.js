@@ -13,12 +13,12 @@ import { MongoSanitizer, Sanitizer } from './middlewares/sanitisers.midware.js';
 import errorHandler from './managers/error.manager.js';
 import { residenceRoute } from './routes/residence.route.js';
 import { paymentRoute } from './routes/payment.route.js';
-import cronManager from './managers/cron.manager.js';
 import exRate from './managers/currency.manager.js';
 import { preferenceRoute } from './routes/preference.route.js';
 import { userRoute } from './routes/user.route.js';
 import { agentRoutes } from './routes/agent.route.js';
 import MidErrorHandler from "./middlewares/error.midware.js";
+import { CronManager } from "./managers/cron.manager.js";
 
 dotenv.config();
 
@@ -98,18 +98,22 @@ app.use('/social', (req, res) => {
 });
 
 // // crons - JOBS - Test
-// cronManager.everyDay(exRate.getLatesRate())
-// cronManager.everyDay(exRate.getCredits(5000, "XAF"))
+// app.use(() => {
+//     const cronManager = new CronManager();
+//     cronManager.everyDay(exRate.getLatesRate())
+//     cronManager.everyDay(exRate.getCredits(5000, "XAF"))
+// })
 
 // start server
+const server = app.listen(PORT, allSource, () => {
+    console.log(`Server is running on port ${PORT}`);
+});
+
+// start server locally with ssl
 const options = {
     key: fs.readFileSync('C:/Windows/System32/cert.key'), // Path to your private key on FANTE PC
     cert: fs.readFileSync('C:/Windows/System32/cert.crt'), // Path to your certificate on FANTE PC
 };
-
-const server = app.listen(PORT, allSource, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
 
 // const server = https.createServer(options, app).listen(PORT, () => {
 //     console.log(`HTTPS Server running at https://localhost:${PORT}`);
@@ -148,4 +152,6 @@ process.on('uncaughtException', (err) => {
         process.exit(1);
     });
 });
+
+// handle thrown errors 
 app.use(MidErrorHandler);

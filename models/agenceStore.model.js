@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import { COLLECTION } from '../constants/db.constant.js';
+import { required } from "joi";
 
 const agenceStoreSchema = new mongoose.Schema({
     name: {

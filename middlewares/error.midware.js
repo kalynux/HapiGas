@@ -14,7 +14,7 @@ const MidErrorHandler = (err, req, res, next) => {
     const statusCode = err.status || 500; // Default to 500 for internal server error
     const response = {
         status: 'error',
-        message: 'Something went wrong!',
+        message: 'Something went wrong! Please try again later.',
         ...(process.env.NODE_ENV === 'development' && { // In development, show more details
             stack: err.stack,
             path: req.originalUrl,

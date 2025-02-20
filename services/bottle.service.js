@@ -328,7 +328,7 @@ export class BottleService {
                 filters: {
                     ag: [
                         {
-                            $match: { _id: storeId, storeCode } // Match the store by ID and store code
+                            $match: { _id: storeId } // Match the store by ID
                         },
                         {
                             $unwind: { // Unwind the bottles array

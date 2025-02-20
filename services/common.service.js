@@ -52,8 +52,4 @@ export class Common {
         return base64String;
     }
 
-    changeStatus({ oldStatus, newStatus, role }) {
-
-    }
-
 }

@@ -66,10 +66,6 @@ const deliveryAgentSchema = new mongoose.Schema(
             min: 0,
             max: 5,
         },
-        agences: {
-            type: [{ type: mongoose.Schema.Types.ObjectId, ref: COLLECTION.AGENCE_STORES }],
-            required: false,
-        }
     },
     { timestamps: true }
 );

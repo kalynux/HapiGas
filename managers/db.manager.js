@@ -1,6 +1,8 @@
 import dbConnection from '../config/dbConfigs/connect.mongo.js';
 import AgenceAdmin from "../models/agenceAdmin.model.js";
 import AgenceStore from "../models/agenceStore.model.js";
+import AgenceStoreBottles from "../models/agenceStoreBottles.model.js";
+import AgenceStoreDeliveryAgent from "../models/agenceStoreDeliveryAgent.model.js";
 import Analysis from "../models/analysis.model.js";
 import Bottles from "../models/bottles.model.js";
 import DeliveryAgent from "../models/deliveryAgent.model.js";
@@ -18,17 +20,20 @@ const utils = new Utility();
 
 export default class DBManager {
     constructor() {
-        this.Bottles = Bottles;
+        this.Users = Users;
+        this.DeliveryAgent = DeliveryAgent;
         this.AgenceAdmin = AgenceAdmin;
         this.AgenceStore = AgenceStore;
-        this.Analysis = Analysis;
-        this.DeliveryAgent = DeliveryAgent;
+        this.AgenceStoreBottles = AgenceStoreBottles;
+        this.AgenceStoreDeliveryAgent = AgenceStoreDeliveryAgent;
+        this.Admins = Admins;
         this.Orders = Orders;
-        this.PaymentTransactions = PaymentTransactions;
-        this.Rating = Rating;
-        this.RequestPayments = RequestPayments;
         this.Tickets = Tickets;
-        this.Users = Users;
+        this.RequestPayments = RequestPayments;
+        this.PaymentTransactions = PaymentTransactions;
+        this.Bottles = Bottles;
+        this.Rating = Rating;
+        this.Analysis = Analysis;
         this.OrderLogs = OrderLogs;
 
         dbConnection.mongoose();

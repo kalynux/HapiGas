@@ -1,8 +1,9 @@
-import cron from "node-cron"
-import dotenv from "dotenv"
+import cron from "node-cron";
+import dotenv from "dotenv";
+import Queue from "bull";
 dotenv.config()
 
-class CronManager {
+export class CronManager {
     constructor() { }
 
     everyDay(load = () => { console.log('No function set for Every Day') }) {
@@ -18,7 +19,7 @@ class CronManager {
             load();
         });
     }
-    
+
     everyMinute(load = () => { console.log('No function set for Every Minutes') }) {
         if (typeof load !== "function") return null
         cron.schedule('* * * * *', () => {
@@ -55,8 +56,20 @@ class CronManager {
         });
     }
 
+    doJob({ queueName = "newJobs", job = () => { console.log('No function set for Every New Year') }, wait = 60 }) {
+        if (typeof job !== "function" || typeof wait !== "number") return null
+        const queues = new Queue(queueName, 'redis://127.0.0.1:6379')
+        const newJob = queues.add(
+            { job },
+            { delay: wait * 1000 }
+        );
+        return newJob;
+    }
+
+    findJobById({ queueName = "newJobs", jobId }) {
+        if (typeof jobId !== "string" || !jobId) return null
+        const queues = new Queue(queueName, 'redis://127.0.0.1:6379')
+        return queues.getJob(jobId)
+    }
+
 }
-
-const cronManager = new CronManager()
-
-export default cronManager;

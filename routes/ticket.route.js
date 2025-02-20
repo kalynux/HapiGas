@@ -13,4 +13,4 @@ router.post('/ticket/code', authStrictToken, checkPermissions, getTicketByCodeEn
 router.post('/ticket/user', authStrictToken, checkPermissions, getMyTicketsEnd);
 router.post('/ticket/store', authStrictToken, checkPermissions, getStoreTicketsEnd);
 
-export { router as residenceRoute };
+export { router as ticketRoute };

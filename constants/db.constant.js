@@ -7,6 +7,7 @@ export const COLLECTION = {
     AGENCE_ADMIN: 'AgenceAdmin', // done
     AGENCE_STORES: 'AgenceStore', // done
     AGENCE_STORE_BOTTLES: 'AgenceStoreBottles', // done
+    AGENCE_STORE_DELIVERY_AGENT: 'AgenceStoreDeliveryAgent', // done
     ADMINS: 'Admins', // done
     ORDERS: 'Orders', // done
     TICKETS: 'Tickets', // done
@@ -156,6 +157,16 @@ export const PAYMENT_CONFIG = {
         PRIVATE_KEY: process.env.COOLPAY_PRIVATE_KEY,
         BASE_URL: process.env.COOLPAY_BASE_URL
     },
+}
+
+// AGENT REQUEST CONSTANTS
+// AGENT REQUEST CONSTANTS
+
+export const AGENT_STATUS_IN_STORE = {
+    PENDING: "PENDING",
+    ACCEPTED: "ACCEPTED",
+    REJECTED: "REJECTED",
+    BLOCKED: "BLOCKED",
 }
 
 // REDIS DB CONSTANTS
