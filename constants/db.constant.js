@@ -93,8 +93,11 @@ export const TICKET_PRIORITY = {
 
 export const PAYMENT_TYPE = {
     ORDER: "ORDER",
-    REQUEST: "REQUEST"
+    CASHOUT: "CASHOUT",
+    REFUND: "REFUND",
 }
+
+export const MIN_PAYABLE_AMOUNT = 3000
 
 export const PAYMENT_METHODS = {
     MOMO: "MTN Mobile Money",
@@ -138,7 +141,9 @@ export const PAYMENT_CONFIG = {
         PUBLIC_KEY: process.env.NPAY_PUBLIC_KEY,
         PRIVATE_KEY: process.env.NPAY_PRIVATE_KEY,
         HASH_KEY: process.env.NPAY_HASH_KEY,
-        BASE_URL: process.env.NPAY_BASE_URL
+        BASE_URL: process.env.NPAY_BASE_URL,
+        PAYOUT_FEE: process.env.NPAYOUT_FEE,
+        SYSTEM_PAYOUT_FEE: process.env.NSYSTEM_PAYOUT_FEE,
     },
     MYCOOLPAY: {
         GATEWAY: "MYCOOLPAY",
@@ -155,9 +160,13 @@ export const PAYMENT_CONFIG = {
         MAX_TIMEOUT: 1000 * 60 * 2, // 120 sec (2 min)
         PUBLIC_KEY: process.env.COOLPAY_PUBLIC_KEY,
         PRIVATE_KEY: process.env.COOLPAY_PRIVATE_KEY,
-        BASE_URL: process.env.COOLPAY_BASE_URL
+        BASE_URL: process.env.COOLPAY_BASE_URL,
+        PAYOUT_FEE: process.env.COOLPAY_PAYOUT_FEE,
+        SYSTEM_PAYOUT_FEE: process.env.COOLPAY_SYSTEM_PAYOUT_FEE,
     },
 }
+
+
 
 // AGENT REQUEST CONSTANTS
 // AGENT REQUEST CONSTANTS

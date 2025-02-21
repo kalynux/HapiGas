@@ -68,6 +68,33 @@ export class OrderService {
         });
     }
 
+    getOrderByCode({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+            const { userId, role, storeId } = req.authInfo; // Authenticated user ID
+            const { orderCode: code, userOrderCode, storeOrderCode } = req.body.params;
+
+            const orderCode = storeId.toString() + '_' + code;
+
+            const filters = {
+                ...(code ? { orderCode } : {}),
+                ...(userOrderCode ? { userOrderCode } : {}),
+                ...(storeOrderCode ? { storeOrderCode } : {})
+            }
+
+            const { data: orders, status: fetchStatus } = await this.db.getOne({
+                modelName: COLLECTION.ORDERS,
+                filters,
+            });
+
+            if (fetchStatus === 'error') {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, orders)));
+            }
+
+            // Return success response with the updated order
+            return resolve(this.resp.getRes(orders));
+        });
+    }
+
     addOrders({ req, res }) {
         return new Promise(async (resolve, reject) => {
             const details = req.cleanOrderData;
@@ -75,10 +102,11 @@ export class OrderService {
 
             const userOrderCode = Number(this.utils.generateRandomString({ type: 'number', length: 6 }))
             const storeOrderCode = Number(this.utils.generateRandomString({ type: 'number', length: 6 }))
+            const orderCode = details.storeId.toString() + '_' + (this.utils.generateRandomString({ type: 'character', length: 9 })).toLocaleUpperCase()
 
             const { data, status } = await this.db.save({
                 modelName: COLLECTION.ORDERS,
-                data: { ...details, userId, userOrderCode, storeOrderCode },
+                data: { ...details, userId, userOrderCode, storeOrderCode, orderCode },
             });
 
             if (status === 'error' || !!!data) {
@@ -96,7 +124,7 @@ export class OrderService {
 
             try {
                 // Fetch the existing order to check its current status and fields
-                const existingOrder = await this.db.findOne({
+                const existingOrder = await this.db.getOne({
                     modelName: COLLECTION.ORDERS,
                     filters: { _id: orderId },
                     restrictions: this.restrictions
@@ -144,7 +172,7 @@ export class OrderService {
                         const job = this.jobs.doJob({
                             queueName: "resetAgent",
                             job: async () => {
-                                const { data, status } = await this.db.findOne({
+                                const { data, status } = await this.db.getOne({
                                     modelName: COLLECTION.ORDERS,
                                     filters: { _id: orderId },
                                     restrictions: this.restrictions,
@@ -351,7 +379,7 @@ export class OrderService {
 
             try {
                 // Fetch the existing order
-                const existingOrder = await this.db.findOne({
+                const existingOrder = await this.db.getOne({
                     modelName: COLLECTION.ORDERS,
                     filters: { _id: orderId },
                     restrictions: { __v: 0, published: 0, orderItems: 0, totalAmount: 0, paymentInfo: 0, deliveryAddress: 0 },

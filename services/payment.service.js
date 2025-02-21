@@ -1,4 +1,4 @@
-import { COLLECTION, PAYMENT_CONFIG, PAYMENT_GATEWAY, PAYMENT_STATUS, PAYMENT_TYPE } from "../constants/db.constant";
+import { COLLECTION, MIN_PAYABLE_AMOUNT, PAYMENT_CONFIG, PAYMENT_GATEWAY, PAYMENT_METHODS, PAYMENT_STATUS, PAYMENT_TYPE } from "../constants/db.constant";
 import successCode from "../constants/success.constant";
 import DBManager from "../managers/db.manager";
 import Utility from "../utils/util";
@@ -51,8 +51,8 @@ export class PaymentService {
                     }
 
                     // Validate the amount collected
-                    if (transData.transaction_amount < orderData.totalAmount) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Amount paid is less than the total order amount")));
+                    if (transData.transaction_amount < MIN_PAYABLE_AMOUNT) {
+                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `Amount paid is less than the minimum amount: ${MIN_PAYABLE_AMOUNT} XAF`)));
                     }
 
                     // Save payment information
@@ -326,7 +326,91 @@ export class PaymentService {
         });
     }
 
-    initMyCoolPayCashOut({ userInfo, paymentInfo }) {
+    initMobileCashOut({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+            const { userInfo, paymentInfo, requestInfo } = req.paymentRequestInfo;
+            const { gateway } = req.body;
+
+            try {
+                if (gateway === PAYMENT_GATEWAY.MYCOOLPAY) {
+
+                    // apply the system fee on cashout
+                    if (requestInfo.requestType === PAYMENT_TYPE.CASHOUT) {
+                        paymentInfo.amount = this.applySystemCashOutFee(paymentInfo.amount);
+                    }
+
+                    // Process MyCoolPay cash out
+                    const { transData, responseData } = await this.processMyCoolPayCashOut({ userInfo, paymentInfo });
+
+                    // Save payment information
+                    const paymentTransaction = {
+                        payerId: userInfo.payerId, // User making the payment
+                        receiverId: userInfo._id, // Store receiving the payment
+                        middleManId: 'SYSTEM',
+                        paymentType: PAYMENT_TYPE.CASHOUT, // Payment type is ORDER
+                        typeId: requestInfo._id, // Reference to the request
+                        amount: paymentInfo.amount, // Amount paid
+                        paymentMethod: PAYMENT_METHODS.MOMO, // Payment method (e.g., MOMO, OM, CASH)
+                        status: requestInfo.requestType === PAYMENT_TYPE.CASHOUT ? PAYMENT_STATUS.COMPLETED : PAYMENT_STATUS.REFUNDED, // Payment status (e.g., COMPLETED, PENDING)
+                        transactionId: responseData.transaction_ref,
+                        conditions: {
+                            additionalInfo: {
+                                push: JSON.stringify({ transData, responseData })
+                            }
+                        } // Additional info as a JSON string
+                    };
+
+                    // Save the payment transaction
+                    const { data: savedPayment, status: paymentStatus } = await this.savePaymentTransaction(paymentTransaction);
+
+                    if (paymentStatus === 'error' || !savedPayment) {
+                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, savedPayment)));
+                    }
+
+                    // Save the transaction Id in the request
+                    const { data: savedRequest, status: requestStatus } = await this.updateRequestPayment({ requestId: requestInfo._id, savedPaymentId: savedPayment._id });
+
+                    if (requestStatus === 'error' || !savedRequest) {
+                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, savedRequest)));
+                    }
+
+                    // Return success response
+                    return resolve(this.resp.setCustomRes({
+                        response: this.resp.getRes('SUCCESS'),
+                        message: 'Cash out proceed successfully',
+                        field: 'info',
+                    }));
+
+                }
+            } catch (error) {
+                console.error('Error in Cashing out:', error.message);
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, error.message)));
+            }
+        });
+    }
+
+    applySystemCashOutFee(amount) {
+        if (typeof amount !== 'number' || amount < 0) {
+            throw new Error('Invalid amount');
+        }
+
+        // Calculate the fee
+        const percentageFee = this.paymentConfig.SYSTEM_PAYOUT_FEE || 2;
+
+        const fee = (amount * percentageFee) / 100
+
+        // Calculate the net amount after deducting the fee
+        const netAmount = amount - fee;
+
+        // Ensure the net amount is not negative
+        if (netAmount < 0) {
+            throw new Error('Amount after fee deduction is negative');
+        }
+
+        return netAmount;
+    }
+
+    processMyCoolPayCashOut({ userInfo, paymentInfo }) {
         return new Promise(async (resolve, reject) => {
             const transRef = this.utils.generateRandomString({ type: 'character', length: 16 });
 
@@ -342,10 +426,10 @@ export class PaymentService {
                 transaction_reason: paymentInfo?.reason || 'Customer refund',
                 transaction_operator: 'CM_OM',
                 app_transaction_ref: transRef,
-                customer_phone_number: userInfo.paymentNumber,
-                customer_name: userInfo?.firstName ? `${userInfo?.firstName} ${userInfo?.lastName}` : userInfo?.nickname ? userInfo?.nickname : userInfo.role,
+                customer_phone_number: userInfo.paymentNumber || userInfo.primaryPhone,
+                customer_name: userInfo?.firstName ? `${userInfo?.firstName} ${userInfo?.lastName}` : userInfo?.nickname ? userInfo?.nickname : userInfo?.username || userInfo.role,
                 customer_email: userInfo?.email || 'noemail@email.com',
-                customer_lang: paymentInfo?.language || "en",
+                customer_lang: userInfo?.language || "en",
             };
             const test_payload = {
                 "transaction_amount": 15,
@@ -359,17 +443,27 @@ export class PaymentService {
                 "customer_lang": "en",
             };
 
+            const test_responseData = {
+                "status": "success",
+                "message": "Successful transaction !",
+                "transaction_ref": "17178321-c6d229f2-5c12-43a7-85d3-2c687425e2fe"
+            }
+
+            resolve({ transData: test_payload, responseData: test_responseData });
+            return
+
             try {
-                const response = await got.post(url, {
+                const responseData = await got.post(url, {
                     headers: {
                         'Content-Type': 'application/json',
                         'Accept': 'application/json',
                         'X-PRIVATE-KEY': this.paymentConfig.PRIVATE_KEY,
                     },
-                    json: test_payload, // Automatically stringifies the payload to JSON
+                    json: test_payload,
                 });
 
                 console.log('Payout successful:', response.body);
+                resolve({ transData: test_payload, responseData });
             } catch (error) {
                 console.error('Payout failed:', error.response ? error.response.body : error.message);
             }
@@ -412,6 +506,19 @@ export class PaymentService {
         return await this.db.updateOne({
             modelName: COLLECTION.ORDERS,
             filters: { _id: orderId },
+            updateData: allowedUpdates,
+            restrictions: { _id: 1 },
+        });
+    }
+
+    async updateRequestPayment({ requestId, savedPaymentId }) {
+        const allowedUpdates = {
+            conditions: { paymentTransactionId: { push: savedPaymentId } }
+        };
+
+        return await this.db.updateOne({
+            modelName: COLLECTION.REQUEST_PAYMENTS,
+            filters: { _id: requestId },
             updateData: allowedUpdates,
             restrictions: { _id: 1 },
         });

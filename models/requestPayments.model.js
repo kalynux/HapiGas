@@ -1,40 +1,57 @@
 import mongoose from 'mongoose';
-import { COLLECTION, PAYMENT_METHODS, PAYMENT_REQUEST_STATUS } from "../constants/db.constant";
+import { COLLECTION, PAYMENT_REQUEST_STATUS, PAYMENT_TYPE } from "../constants/db.constant";
 
 
 const requestPaymentSchema = new mongoose.Schema({
-    deliveryAgentId: {
+    approverId: {
         type: mongoose.Schema.Types.ObjectId, // Reference to the Delivery Agent model
+        index: true,
+    },
+    requesterId: {
+        type: mongoose.Schema.Types.ObjectId, // Reference to the Agency model
         required: true,
         index: true,
     },
-    agencyId: {
-        type: mongoose.Schema.Types.ObjectId, // Reference to the Agency model
+    storeId: {
+        type: mongoose.Schema.Types.ObjectId, // Reference to the Store model
+        index: true,
+    },
+    approverRole: {
+        type: String,
+    },
+    requesterRole: {
+        type: String,
+        required: true,
+    },
+    requestType: {
+        type: String,
+        enum: Object.keys(PAYMENT_TYPE),
         required: true,
         index: true,
     },
     amount: {
         type: Number,
         required: true,
-        min: 0, // Amount must be non-negative
+        min: 1999, // atleast 2000
     },
     reason: {
         type: String,
         required: true,
         maxlength: 250, // Reason for requesting payment
     },
+    paymentTransactionId: [
+        {
+            type: mongoose.Schema.Types.ObjectId, // Reference to the PaymentTransaction model
+            ref: COLLECTION.PAYMENT_TRANSACTIONS,
+        }
+    ],
     status: {
         type: String,
         enum: Object.keys(PAYMENT_REQUEST_STATUS),
-        default: 'PENDING',
-    },
-    requestDate: {
-        type: Date,
-        default: Date.now,
+        default: PAYMENT_REQUEST_STATUS.PENDING,
     },
     additionalInfo: {
-        type: String,
-        maxlength: 500, // Optional field for additional information
+        type: [String],
     },
 }, { timestamps: true });
 

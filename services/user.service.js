@@ -417,7 +417,7 @@ export class UserService extends AuthService {
             const { userId, role, storeId } = req.authInfo;
             const { newStatus, linkId } = req.body.params;
 
-            const { data: existingLinkData, status: existingLinkStatus } = await this.db.findOne({
+            const { data: existingLinkData, status: existingLinkStatus } = await this.db.getOne({
                 modelName: COLLECTION.AGENCE_STORE_DELIVERY_AGENT,
                 filters: { _id: linkId },
                 restrictions: this.restrictions,

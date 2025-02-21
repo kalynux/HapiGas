@@ -60,7 +60,7 @@ export class TicketService {
         return new Promise(async (resolve, reject) => {
             const { ticketId } = req.body.params;
 
-            const { data: tickets, status: fetchStatus } = await this.db.findOne({
+            const { data: tickets, status: fetchStatus } = await this.db.getOne({
                 modelName: COLLECTION.TICKETS,
                 filters: { _id: ticketId },
             });
@@ -81,7 +81,7 @@ export class TicketService {
 
             const ticketCode = storeId.toString() + '_' + code;
 
-            const { data: tickets, status: fetchStatus } = await this.db.findOne({
+            const { data: tickets, status: fetchStatus } = await this.db.getOne({
                 modelName: COLLECTION.TICKETS,
                 filters: { ticketCode }
             });
@@ -178,7 +178,7 @@ export class TicketService {
             const { ticketId, subject, description, assignedTo, assignedRole, status, priority, updateNotes: notes } = req.cleanTicketData; // Ticket details to update
 
             try {
-                const { data: existingTicket, status: fetchStatus } = await this.db.findOne({
+                const { data: existingTicket, status: fetchStatus } = await this.db.getOne({
                     modelName: COLLECTION.TICKETS,
                     filters: { _id: ticketId },
                     restrictions: this.restrictions,

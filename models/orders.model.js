@@ -29,6 +29,11 @@ const orderSchema = new mongoose.Schema({
         type: String, // Store the job ID for cancellation
         default: null,
     },
+    orderCode: {
+        type: String,
+        required: true,
+        unique: true, // Order code must be unique
+    },
     userOrderCode: {
         type: Number,
         required: true,
