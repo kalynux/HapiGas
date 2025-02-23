@@ -1,4 +1,4 @@
-import { COLLECTION, PAYMENT_CONFIG, PAYMENT_GATEWAY, PAYMENT_REQUEST_STATUS, PAYMENT_STATUS, PAYMENT_TYPE, ROLE } from "../constants/db.constant";
+import { COLLECTION, ORDER_STATUS, PAYMENT_CONFIG, PAYMENT_GATEWAY, PAYMENT_REQUEST_STATUS, PAYMENT_STATUS, PAYMENT_TYPE, ROLE } from "../constants/db.constant";
 import successCode from "../constants/success.constant";
 import DBManager from "../managers/db.manager";
 import Utility from "../utils/util";
@@ -41,7 +41,7 @@ export class RequestService extends PaymentService {
                 const { data: orderData, status: orderStatus } = await this.db.getOne({
                     modelName: COLLECTION.ORDERS,
                     filters: { _id: orderId },
-                    restrictions: { paymentInfo: 1 }
+                    restrictions: { paymentInfo: 1, status: 1 }
                 });
 
                 if (orderStatus === 'error' || !orderData) {
@@ -52,7 +52,33 @@ export class RequestService extends PaymentService {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `The amount paid: ${orderData.paymentInfo.amountPaid} XAF, is not a valid request amount.`)));
                 }
 
+                const allowedStatus = [ORDER_STATUS.PENDING, ORDER_STATUS.PROCESSING, ORDER_STATUS.CANCELLED];
+
+                if (!allowedStatus.includes(orderData.status)) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `Orders with the ${(orderData.status).toLowerCase()} status can not be refunded, Please change status to ${(allowedStatus.join(', ')).toLowerCase()} before proceeding.`)));
+                }
+
                 req.cleanRequestInfo.amount = orderData.paymentInfo.amountPaid
+            } else if (isCashout) {
+                // check if total cashin is greater than amount
+                const isStore = role === ROLE.ADMIN && storeId
+                const modelName = isStore ? COLLECTION.AGENCE_STORES : COLLECTION.DELIVERY_AGENT
+                const { data: userInfo, status: userStatus } = await this.db.getOne({
+                    modelName,
+                    filters: isStore ? { _id: storeId } : { _id: userId },
+                    restrictions: { totalCashin: 1 }
+                })
+
+                if (userStatus === 'error' || !userInfo) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, userInfo)));
+                }
+
+                if (req.cleanRequestInfo.amount > userInfo.totalCashin) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `The amount requester is not valid, max amount is ${userInfo.totalCashin}`)));
+                }
+            } else {
+                req.cleanRequestInfo.amount = 0
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `Your request is not valid. Please contact our support line for more info.`)));
             }
 
             if (canRequest[role]) {
@@ -61,6 +87,7 @@ export class RequestService extends PaymentService {
                         ...req.cleanRequestInfo,
                         ...(isCashout ? { requesterId: userId } : {}),
                         ...(isCashout ? { requesterRole: role } : {}),
+                        ...(isRefund ? { typeId: orderId } : {}),
                         ...(storeId ? { storeId } : {}),
                         ...(isRefund ? {
                             conditions: {
@@ -176,7 +203,7 @@ export class RequestService extends PaymentService {
 
                 // Verify the password
                 const { data: user, status: userStatus } = await this.db.getOne({
-                    modelName: COLLECTION.USERS,
+                    modelName: COLLECTION.ADMINS,
                     filters: { _id: userId },
                     restrictions: { password: 1 }, // Fetch only the password field
                 });
@@ -203,13 +230,18 @@ export class RequestService extends PaymentService {
                 }
 
                 if (updatedRequest.status === PAYMENT_REQUEST_STATUS.APPROVED) {
-                    // inittiate the payout request to the requester
+                    // initiate the payout request to the requester
 
                     // get requester info
-                    const { data: userInfo, status: userInfoStatus } = await this.db.getOne({
-                        modelName: COLLECTION.USERS,
-                        filters: { _id: updatedRequest.requesterId },
-                        restrictions: { _id: 1, paymentNumber: 1, primaryPhone: 1, firstName: 1, lastName: 1, username: 1, nickname: 1, email: 1, role: 1, language: 1 },
+                    const isStore = updatedRequest.storeId && updatedRequest.requesterRole === ROLE.ADMIN
+
+                    const modelName = isStore ? COLLECTION.AGENCE_STORES : COLLECTION.DELIVERY_AGENT
+
+                    const { data: userInfo, status: userInfoStatus } = await this.db[isStore ? 'getOneWithARef' : 'getOne']({
+                        modelName,
+                        filters: { _id: isStore ? updatedRequest.storeId : updatedRequest.requesterId },
+                        referenceField: 'owner',
+                        restrictions: { _id: 1, paymentNumber: 1, primaryPhone: 1, firstName: 1, lastName: 1, username: 1, nickname: 1, email: 1, role: 1, language: 1, notchRecipientId: 1, owner: 1 },
                     });
 
                     if (userInfoStatus === 'error' || !userInfo) {
@@ -218,7 +250,7 @@ export class RequestService extends PaymentService {
 
                     // setup the requestInfo object
                     req['paymentRequestInfo'] = {
-                        userInfo: { ...userInfo, payerId: userId },
+                        userInfo: { ...(isStore ? userInfo.owner : userInfo), payerId: userId },
                         paymentInfo: {
                             amount: updatedRequest.amount,
                             currency: updatedRequest.currency,
@@ -251,7 +283,7 @@ export class RequestService extends PaymentService {
 
 
 
-// userInfo: _id, paymentNumber, primaryPhone, firstName, lastName, username, nickname, email, role, language
+// userInfo: _id, paymentNumber, primaryPhone, firstName, lastName, username, nickname, email, role, language, notchRecipientId
 // paymentInfo: amount, currency, reason
 
 cleanRequestInfo: "amount", "reason", "requestType", "requesterId", "requesterRole"

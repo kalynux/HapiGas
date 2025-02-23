@@ -318,7 +318,7 @@ export class UserService extends AuthService {
             const { userId, role: userRole } = req.authInfo;
 
             // Auto-generate a password in Uppercase
-            assistantData.password = (this.utils.generateRandomString({ type: 'character', length: 8 })).toLocaleUpperCase();
+            assistantData.password = (this.utils.generateRandomString({ type: 'character', length: 8 })).toUpperCase();
 
             // Set default role to ASSISTANT
             assistantData.role = ROLE.ASSISTANT;
@@ -460,5 +460,23 @@ export class UserService extends AuthService {
 
             return resolve(this.resp.getRes('Agent request status was successfully updated.'));
         });
+    }
+
+    async updateStoreAgentCashoutAmount(data) {
+
+        Object.keys(data).forEach(async key => {
+            const amount = data[key].amount;
+            const userId = data[key]._id;
+            const role = data[key].role;
+            const modelName = this.common.getCollectionForRole[role]
+            return await this.db.updateOne({
+                modelName,
+                filters: { _id: userId },
+                updateData: { $inc: { totalCashin: amount } },
+                restrictions: { _id: 1 },
+            });
+        })
+
+
     }
 }

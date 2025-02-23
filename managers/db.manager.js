@@ -74,7 +74,7 @@ export default class DBManager {
     async getOne({ modelName, filters = {}, restrictions: projection = {} }) {
         const newFilters = filters.conditions ? this.preparedFilter(filters) : filters;
         try {
-            const result = await this[modelName].findOne(newFilters, projection);
+            const result = await this[modelName].findOne(newFilters, projection).lean();
             return this.succeed(result);
         } catch (error) {
             console.log(`Error reading ${modelName} records: ${error.message}`);

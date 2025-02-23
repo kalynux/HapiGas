@@ -66,6 +66,18 @@ const deliveryAgentSchema = new mongoose.Schema(
             min: 0,
             max: 5,
         },
+        notchRecipientId: {
+            type: String,
+            required: false,
+        },
+        totalCashin: {
+            type: Number,
+            default: 0,
+        },
+        totalCashout: {
+            type: Number,
+            default: 0,
+        }
     },
     { timestamps: true }
 );

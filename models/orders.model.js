@@ -68,6 +68,16 @@ const orderSchema = new mongoose.Schema({
             },
         },
     ],
+    totalServiceFee: {
+        type: Number,
+        required: true,
+        min: 0, // Total amount must not be negative
+    },
+    totalDeliveryFee: {
+        type: Number,
+        required: true,
+        min: 0, // Total amount must not be negative
+    },
     totalAmount: {
         type: Number,
         required: true,

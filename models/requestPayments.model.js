@@ -29,6 +29,11 @@ const requestPaymentSchema = new mongoose.Schema({
         required: true,
         index: true,
     },
+    typeId: {
+        type: mongoose.Schema.Types.ObjectId, // Reference to the order for teh request if refund
+        ref: COLLECTION.ORDERS,
+        index: true,
+    },
     amount: {
         type: Number,
         required: true,

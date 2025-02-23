@@ -103,6 +103,7 @@ export const PAYMENT_METHODS = {
     MOMO: "MTN Mobile Money",
     OM: "Orange Money",
     CASH: "Cash In Hand",
+    MOBILE: "Mobile Money",
 }
 
 export const PAYMENT_STATUS = {
@@ -128,13 +129,13 @@ export const PAYMENT_CONFIG = {
     NOTCHPAY: {
         GATEWAY: "NOTCHPAY",
         PAYMENT_STATUS: {
-            PENDING: "PENDING",
-            COMPLETED: "COMPLETED",
-            FAILED: "FAILED",
-            REFUNDED: "REFUNDED",
+            PENDING: "pending",
+            PROCESSING: "processing",
+            COMPLETED: "complete",
+            FAILED: "failed",
         },
-        COMPLETED_STATUS: "COMPLETED",
-        DEFAULT_STATUS: "PENDING",
+        COMPLETED_STATUS: "complete",
+        DEFAULT_STATUS: "pending",
         MAX_RETRY: 5,
         RETRY_DELAY: 1000 * 10, // 10 sec
         MAX_TIMEOUT: 1000 * 60 * 2, // 120 sec (2 min)
@@ -151,7 +152,6 @@ export const PAYMENT_CONFIG = {
             PENDING: "PENDING",
             SUCCESS: "SUCCESS",
             FAILED: "FAILED",
-            REFUNDED: "REFUNDED",
         },
         COMPLETED_STATUS: "SUCCESS",
         DEFAULT_STATUS: "PENDING",

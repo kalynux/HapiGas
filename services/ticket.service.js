@@ -30,7 +30,7 @@ export class TicketService {
                     details.assignedRole = undefined;
                 }
 
-                const ticketCode = details.agencyId.toString() + '_' + (this.utils.generateRandomString({ type: 'character', length: 9 })).toUpperCase()
+                const ticketCode = (this.utils.generateRandomString({ type: 'character', length: 9 })).toUpperCase();
 
                 // Save the ticket to the database
                 const { data: savedTicket, status: saveStatus } = await this.db.save({
@@ -83,7 +83,7 @@ export class TicketService {
 
             const { data: tickets, status: fetchStatus } = await this.db.getOne({
                 modelName: COLLECTION.TICKETS,
-                filters: { ticketCode }
+                filters: { ticketCode, agencyId: storeId }
             });
 
             if (fetchStatus === 'error') {

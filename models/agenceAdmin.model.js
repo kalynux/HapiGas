@@ -72,6 +72,9 @@ const agenceAdminSchema = new mongoose.Schema(
         active: {
             type: Boolean,
             default: true,
+        },
+        notchRecipientId: {
+            type: String,
         }
     },
     { timestamps: true }

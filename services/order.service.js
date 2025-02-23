@@ -76,9 +76,9 @@ export class OrderService {
             const orderCode = storeId.toString() + '_' + code;
 
             const filters = {
-                ...(code ? { orderCode } : {}),
-                ...(userOrderCode ? { userOrderCode } : {}),
-                ...(storeOrderCode ? { storeOrderCode } : {})
+                ...(code ? { orderCode, storeId } : {}),
+                ...(userOrderCode ? { userOrderCode, storeId } : {}),
+                ...(storeOrderCode ? { storeOrderCode, storeId } : {}),
             }
 
             const { data: orders, status: fetchStatus } = await this.db.getOne({
@@ -102,7 +102,20 @@ export class OrderService {
 
             const userOrderCode = Number(this.utils.generateRandomString({ type: 'number', length: 6 }))
             const storeOrderCode = Number(this.utils.generateRandomString({ type: 'number', length: 6 }))
-            const orderCode = details.storeId.toString() + '_' + (this.utils.generateRandomString({ type: 'character', length: 9 })).toLocaleUpperCase()
+            const orderCode = (this.utils.generateRandomString({ type: 'character', length: 9 })).toUpperCase()
+
+            // check if the total is actually the total the user should pay for
+            let totalServiceFee = 0;
+            let totalDeliveryFee = 0;
+
+            details.orderItems.forEach(item => {
+                totalServiceFee += item.service_fee * item.quantity;
+                totalDeliveryFee += item.delivery_fee * item.quantity;
+            });
+
+            details["totalServiceFee"] = totalServiceFee;
+            details["totalDeliveryFee"] = totalDeliveryFee;
+            details["totalAmount"] = totalServiceFee + totalDeliveryFee;
 
             const { data, status } = await this.db.save({
                 modelName: COLLECTION.ORDERS,
@@ -445,6 +458,9 @@ export class OrderService {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Invalid status change')));
                 }
 
+
+                let dataToUpdate = { status: newStatus }
+
                 // If the status is updated to "AWAITING", cancel the reset job
                 if (newStatus !== ORDER_STATUS.PENDING && newStatus !== ORDER_STATUS.PROCESSING && agentCheckId) {
                     const job = await this.jobs.findJobById({
@@ -452,34 +468,35 @@ export class OrderService {
                         jobId: agentCheckId,
                     });
 
-                    if (job) {
-                        await job.remove();
-                        await this.db.updateOne({
-                            modelName: COLLECTION.ORDERS,
-                            filters: { _id: orderId },
-                            updateData: { agentCheckId: null },
-                            restrictions: this.restrictions,
-                        });
-                        console.log(`Reset job canceled for order ${orderId}`);
-                    }
+                    if (job) await job.remove();
+
+                    dataToUpdate = { ...dataToUpdate, agentCheckId: null }
+                    console.log(`Reset job canceled for order ${orderId}`);
                 }
 
                 // Update the order status
-                const { data, status: updateStatus } = await this.db.updateOne({
+                const { data: updatedOrder, status: updateStatus } = await this.db.updateOne({
                     modelName: COLLECTION.ORDERS,
                     filters: { _id: orderId },
-                    updateData: { status: newStatus },
+                    updateData: dataToUpdate,
                     restrictions: this.restrictions,
                 });
 
-                if (updateStatus === 'error' || !data) {
-                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+                if (updateStatus === 'error' || !updatedOrder) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, updatedOrder)));
                 }
+
+                // update the agent and store cashoutable amount
+                const theUsers = {
+                    store: { amount: updatedOrder.totalServiceFee, role: ROLE.ADMIN, _id: updatedOrder.storeId },
+                    agent: { amount: updatedOrder.totalDeliveryFee, role: ROLE.DELIVERY_AGENT, _id: updatedOrder.agentId }
+                }
+                await this.users.updateStoreAgentCashoutAmount(theUsers)
 
                 // Log the status change
                 await this.logStatusChange({ orderId, userRole, userId, currentStatus, newStatus, storeId, userOrderCode, storeOrderCode, agentId });
 
-                return resolve(this.resp.setCustomRes({ response: this.resp.getRes(data), message: successCode.updatedOrderStatus.message, field: 'info' }));
+                return resolve(this.resp.setCustomRes({ response: this.resp.getRes(updatedOrder), message: successCode.updatedOrderStatus.message, field: 'info' }));
 
             } catch (error) {
                 console.log(`Error changing order status: ${error.message}`);

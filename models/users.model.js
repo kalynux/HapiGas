@@ -63,6 +63,10 @@ const userSchema = new mongoose.Schema(
         orders: {
             type: [mongoose.Schema.Types.ObjectId],
             ref: COLLECTION.ORDERS
+        },
+        notchRecipientId: {
+            type: String,
+            required: false,
         }
     },
     { timestamps: true }
