@@ -1,8 +1,9 @@
 import { initializeApp } from 'firebase/app';
-import { getStorage, ref, getDownloadURL, uploadBytesResumable } from 'firebase/storage';
+import { getStorage, ref, getDownloadURL, uploadBytesResumable, deleteObject, listAll } from 'firebase/storage';
 import dotenv from 'dotenv';
 import GoogleService from './google.service.js';
 dotenv.config();
+
 
 export default class FirebaseService extends GoogleService {
     constructor(options) {
@@ -28,6 +29,21 @@ export default class FirebaseService extends GoogleService {
         this.storageBucket = getStorage(this.app, bucket);
     }
 
+    getFilePathFromUrl(fileUrl) {
+        try {
+            const url = new URL(fileUrl);
+            const segments = url.pathname.split('/');
+            console.log({ segments })
+            const fileName = segments[segments.length - 1];
+
+            const deCodedName = decodeURIComponent(fileName)
+            return deCodedName;
+        } catch (error) {
+            console.error("Invalid URL provided:", error);
+            throw new Error(`Error Getting filename: ${error.message}`);
+        }
+    }
+
     async storeFile({ file, path }) {
         try {
             if (!file) throw new Error('Please provide a file to store in Firebase');
@@ -42,13 +58,96 @@ export default class FirebaseService extends GoogleService {
             };
             // await storageRef.put(file, { metadata: metadata });
             const snapShot = await uploadBytesResumable(storageRef, file.buffer, metadata);
-            const downloadUrl = await getDownloadURL(snapShot.ref);
+            const downloadUrl = await this.getUrl(snapShot);
 
             console.log('Got URL:', downloadUrl);
             return downloadUrl;
         } catch (error) {
             console.log({ 'ERROR GETTING URL': error });
             throw new Error(`Error storing file: ${error.message}`);
+        }
+    }
+
+    async getUrl(snapShot) {
+        return await getDownloadURL(snapShot.ref)
+    }
+
+    async updateFile({ oldFileName, newFile, path }) {
+        try {
+            if (!oldFileName) throw new Error('Please provide the old file name for deletion.');
+            if (!newFile) throw new Error('Please provide a new file to store.');
+
+            // Construct file path for old file
+            const oldFilePath = `${path}/${oldFileName}`;
+
+            // Delete the old file
+            const storageRefOld = ref(this.storageBucket, oldFilePath);
+            await deleteObject(storageRefOld);
+
+            console.log(`Successfully deleted old file: ${oldFilePath}`);
+
+            // Store the new file and construct new file name
+            const timestamp = Date.now();
+            const newFileName = `image_${timestamp}_${newFile.originalname}`;
+            const newFilePath = `${path}/${newFileName}`;
+
+            const newStorageRef = ref(this.storageBucket, newFilePath);
+            const metadata = {
+                contentType: newFile.mimetype,
+                customMetadata: {
+                    canAccess: true,
+                },
+            };
+
+            // Upload new file
+            const snapShot = await uploadBytesResumable(newStorageRef, newFile.buffer, metadata);
+            const downloadUrl = await this.getUrl(snapShot);
+
+            console.log('Got new URL:', downloadUrl);
+            return downloadUrl;
+
+        } catch (error) {
+            console.log({ 'ERROR UPDATING FILE': error });
+            throw new Error(`Error updating file: ${error.message}`);
+        }
+    }
+
+    async deleteFile(filePath) {
+        try {
+            if (!filePath) throw new Error('Please provide the file path to be deleted.');
+
+            const storageRef = ref(this.storageBucket, filePath);
+
+            // Delete the file from Firebase Storage
+            await deleteObject(storageRef);
+
+            console.log(`Successfully deleted: ${filePath}`);
+            return { success: true, message: `Successfully deleted: ${filePath}` };
+
+        } catch (error) {
+            console.log({ 'ERROR DELETING FILE': error });
+            throw new Error(`Error deleting file: ${error.message}`);
+        }
+    }
+
+    async deleteAllFilesInFolder(folderPath) {
+        try {
+            const storage = getStorage();
+            const folderRef = ref(storage, folderPath);
+
+            // List all items (files) in the folder
+            const result = await listAll(folderRef);
+
+            // Create an array of deletion promises
+            const deletePromises = result.items.map(item => deleteObject(item));
+
+            // Wait for all deletion promises to complete
+            await Promise.all(deletePromises);
+
+            console.log(`Successfully deleted all files in folder: ${folderPath}`);
+            return { success: true, message: `Successfully deleted: ${folderPath}` };
+        } catch (error) {
+            console.error('Error deleting files:', error);
         }
     }
 }

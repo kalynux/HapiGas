@@ -13,6 +13,7 @@ const router = express.Router();
 router.post('/register', checkUserInfo, registerEnd);
 router.post('/login', checkUserLoginInfo, loginEnd);
 router.post('/auth-user', authStrictToken, authEnd);
+// router.post('/auth-user', authStrictToken, (req, res) => res.send("VAlID"));
 
 // google authentication routes
 // router.get(

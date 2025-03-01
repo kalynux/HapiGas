@@ -1,7 +1,7 @@
 import got from "got";
-import Utility from "../utils/util";
-import { PaymentService } from "./payment.service";
-import { PAYMENT_CONFIG } from "../constants/db.constant";
+import Utility from "../utils/util.js";
+import { PaymentService } from "./payment.service.js";
+import { PAYMENT_CONFIG } from "../constants/db.constant.js";
 
 export class MyCoolPayService {
     constructor() {
@@ -117,7 +117,7 @@ export class MyCoolPayService {
                 transaction_operator: 'CM_OM',
                 app_transaction_ref: transRef,
                 customer_phone_number: userInfo.paymentNumber || userInfo.primaryPhone,
-                customer_name: userInfo?.firstName ? `${userInfo?.firstName} ${userInfo?.lastName}` : userInfo?.nickname ? userInfo?.nickname : userInfo?.username || userInfo.role,
+                customer_name: userInfo?.firstName ? `${userInfo?.firstName} ${userInfo?.lastName}` : userInfo?.nickName ? userInfo?.nickName : userInfo?.username || userInfo.role,
                 customer_email: userInfo?.email || 'noemail@email.com',
                 customer_lang: userInfo?.language || "en",
             };

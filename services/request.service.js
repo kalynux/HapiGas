@@ -1,10 +1,10 @@
-import { COLLECTION, ORDER_STATUS, PAYMENT_CONFIG, PAYMENT_GATEWAY, PAYMENT_REQUEST_STATUS, PAYMENT_STATUS, PAYMENT_TYPE, ROLE } from "../constants/db.constant";
-import successCode from "../constants/success.constant";
-import DBManager from "../managers/db.manager";
-import Utility from "../utils/util";
-import { OrderService } from "./order.service";
-import { PaymentService } from "./payment.service";
-import { Resp } from "./response.service";
+import { COLLECTION, ORDER_STATUS, PAYMENT_CONFIG, PAYMENT_GATEWAY, PAYMENT_REQUEST_STATUS, PAYMENT_STATUS, PAYMENT_TYPE, ROLE } from "../constants/db.constant.js";
+import successCode from "../constants/success.constant.js";
+import DBManager from "../managers/db.manager.js";
+import Utility from "../utils/util.js";
+import { OrderService } from "./order.service.js";
+import { PaymentService } from "./payment.service.js";
+import { Resp } from "./response.service.js";
 
 export class RequestService extends PaymentService {
     constructor(req, res, next) {
@@ -241,15 +241,19 @@ export class RequestService extends PaymentService {
                         modelName,
                         filters: { _id: isStore ? updatedRequest.storeId : updatedRequest.requesterId },
                         referenceField: 'owner',
-                        restrictions: { _id: 1, paymentNumber: 1, primaryPhone: 1, firstName: 1, lastName: 1, username: 1, nickname: 1, email: 1, role: 1, language: 1, notchRecipientId: 1, owner: 1 },
+                        restrictions: { _id: 1, paymentNumber: 1, primaryPhone: 1, firstName: 1, lastName: 1, username: 1, nickName: 1, email: 1, role: 1, language: 1, notchRecipientId: 1, owner: 1 },
                     });
 
                     if (userInfoStatus === 'error' || !userInfo) {
                         return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Failed to fetch requester information')));
                     }
 
+                    if (isStore && !userInfo.owner) {
+                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Store holder not found!!!')));
+                    }
+
                     // setup the requestInfo object
-                    req['paymentRequestInfo'] = {
+                    const paymentRequestInfo = {
                         userInfo: { ...(isStore ? userInfo.owner : userInfo), payerId: userId },
                         paymentInfo: {
                             amount: updatedRequest.amount,
@@ -260,7 +264,7 @@ export class RequestService extends PaymentService {
                     }
 
                     // initialise the payout
-                    const payout = super.initMobileCashOut({ req, res })
+                    const payout = super.initMobileCashOut(paymentRequestInfo)
 
                     if (payout.message !== 'SUCCESS') {
                         return resolve(payout);
@@ -283,7 +287,7 @@ export class RequestService extends PaymentService {
 
 
 
-// userInfo: _id, paymentNumber, primaryPhone, firstName, lastName, username, nickname, email, role, language, notchRecipientId
+// userInfo: _id, paymentNumber, primaryPhone, firstName, lastName, username, nickName, email, role, language, notchRecipientId
 // paymentInfo: amount, currency, reason
 
-cleanRequestInfo: "amount", "reason", "requestType", "requesterId", "requesterRole"
+// cleanRequestInfo: "amount", "reason", "requestType", "requesterId", "requesterRole"

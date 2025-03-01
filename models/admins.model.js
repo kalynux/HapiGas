@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { COLLECTION, ROLE } from "../constants/db.constant";
+import { COLLECTION, ROLE } from "../constants/db.constant.js";
 
 const adminSchema = new mongoose.Schema(
     {

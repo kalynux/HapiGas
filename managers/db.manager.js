@@ -1,4 +1,5 @@
 import dbConnection from '../config/dbConfigs/connect.mongo.js';
+import Admins from "../models/admins.model.js";
 import AgenceAdmin from "../models/agenceAdmin.model.js";
 import AgenceStore from "../models/agenceStore.model.js";
 import AgenceStoreBottles from "../models/agenceStoreBottles.model.js";
@@ -15,6 +16,7 @@ import Tickets from "../models/tickets.model.js";
 import Users from "../models/users.model.js";
 import Utility from '../utils/util.js';
 import errorHandler from './error.manager.js';
+// import mongoose from "mongoose";
 
 const utils = new Utility();
 
@@ -35,6 +37,7 @@ export default class DBManager {
         this.Rating = Rating;
         this.Analysis = Analysis;
         this.OrderLogs = OrderLogs;
+        // this.Mongoose = mongoose;
 
         dbConnection.mongoose();
     }
@@ -139,13 +142,19 @@ export default class DBManager {
     async getManyAg({ modelName, filters = {}, restrictions: projection = {} }) {
         const newFilters = filters.conditions ? this.preparedFilter(filters) : filters;
         if (!newFilters?.ag) {
-            return this.failed(`Error reading aggregated filters from the filters`);
+            return this.failed(`Error: Aggregated filters (newFilters.ag) are missing or invalid.`);
         }
+        const restrictStage = !utils.isEmpty(projection) ? { $project: projection } : null;
+
         try {
-            const result = await this[modelName].aggregate(newFilters.ag).exec();
+            const pipeline = [...newFilters.ag];
+            if (restrictStage) {
+                pipeline.push(restrictStage);
+            }
+            const result = await this[modelName].aggregate(pipeline).exec();
             return this.succeed(result);
         } catch (error) {
-            console.log(`Error reading ${modelName} records: ${error.message}`);
+            console.error(`Error reading ${modelName} records:`, error.message);
             return this.failed(error);
         }
     }
@@ -161,10 +170,17 @@ export default class DBManager {
 
             if (Array.isArray(refs)) {
                 for (const field of refs) {
-                    query = query.populate(field);
+                    // Check if the field has a `select` option
+                    if (typeof field === 'object' && field.path && field.select) {
+                        query = query.populate(field.path, field.select); // Populate with field selection
+                    } else {
+                        query = query.populate(field); // Default populate
+                    }
                 }
+            } else if (typeof refs === 'object' && refs.path && refs.select) {
+                query = query.populate(refs.path, refs.select); // Populate with field selection
             } else {
-                query = query.populate(refs);
+                query = query.populate(refs); // Default populate
             }
 
             const result = await query.exec();

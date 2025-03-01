@@ -1,6 +1,5 @@
 import mongoose from 'mongoose';
 import { COLLECTION, ROLE } from '../constants/db.constant.js';
-import { required } from "joi";
 
 const agenceStoreSchema = new mongoose.Schema({
     name: {
@@ -38,7 +37,6 @@ const agenceStoreSchema = new mongoose.Schema({
     owner: {
         type: mongoose.Schema.Types.ObjectId,
         ref: COLLECTION.AGENCE_ADMIN,
-        required: true,
     },
     totalCashin: {
         type: Number,

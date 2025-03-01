@@ -1,12 +1,12 @@
-import { COLLECTION, MIN_PAYABLE_AMOUNT, PAYMENT_CONFIG, PAYMENT_GATEWAY, PAYMENT_METHODS, PAYMENT_STATUS, PAYMENT_TYPE, ROLE } from "../constants/db.constant";
-import successCode from "../constants/success.constant";
-import DBManager from "../managers/db.manager";
-import Utility from "../utils/util";
-import { Common } from "./common.service";
-import { MyCoolPayService } from "./mycoolpay.payment.service";
-import { NotchPayService } from "./notchpay.payment.service";
-import { OrderService } from "./order.service";
-import { Resp } from "./response.service";
+import { COLLECTION, MIN_PAYABLE_AMOUNT, PAYMENT_CONFIG, PAYMENT_GATEWAY, PAYMENT_METHODS, PAYMENT_STATUS, PAYMENT_TYPE, ROLE } from "../constants/db.constant.js";
+import successCode from "../constants/success.constant.js";
+import DBManager from "../managers/db.manager.js";
+import Utility from "../utils/util.js";
+import { Common } from "./common.service.js";
+import { MyCoolPayService } from "./mycoolpay.payment.service.js";
+import { NotchPayService } from "./notchpay.payment.service.js";
+import { OrderService } from "./order.service.js";
+import { Resp } from "./response.service.js";
 
 export class PaymentService {
     constructor(req, res, next) {
@@ -358,9 +358,9 @@ export class PaymentService {
         });
     }
 
-    initMobileCashOut({ req, res }) {
+    initMobileCashOut(paymentRequestInfo) {
         return new Promise(async (resolve, reject) => {
-            const { userInfo, paymentInfo, requestInfo } = req.paymentRequestInfo;
+            const { userInfo, paymentInfo, requestInfo } = paymentRequestInfo;
 
             try {
                 if (this.gateway === PAYMENT_GATEWAY.MYCOOLPAY) {

@@ -5,7 +5,6 @@ import got from 'got';
 import * as fileType from 'file-type';
 import FirebaseService from '../services/firebase.service.js';
 import { title } from 'process';
-import YoutubeService from '../services/youtube.service.js';
 import { Readable } from 'stream';
 dotenv.config();
 
@@ -23,7 +22,6 @@ export default class FileManager {
         this.allowedMimes = [];
         this.allowedSize = {};
         this.firebase = new FirebaseService();
-        this.youtube = new YoutubeService();
     }
 
     get genFileName() {
@@ -118,27 +116,28 @@ export default class FileManager {
             if (!filename) {
                 reject(new Error('Invalid filename', filename));
                 return;
-            }
+            };
             const path = `${filepath}${filename}${extension}`;
             fs.readFile(path, 'utf8', (err, data) => {
                 if (err) {
                     reject(false);
                     return;
-                }
+                };
+                
                 try {
                     const jsonData = JSON.parse(data);
                     resolve(jsonData);
                 } catch (parseError) {
                     reject(false);
-                }
+                };
             });
         });
-    }
+    };
 
     formatFileSize(bytes) {
         if (bytes < 0) {
             throw new Error('Size must be a non-negative number.');
-        }
+        };
 
         const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
         if (bytes === 0) return '0 B';
@@ -147,29 +146,27 @@ export default class FileManager {
         const size = bytes / Math.pow(1024, index);
 
         return `${size.toFixed(2)} ${sizes[index]}`;
-    }
+    };
 
     async saveFile({ file, path }) {
         const filetype = this.getFileType(file);
         file.filename = this.getGeneratedFileName(file.originalname, { filetype });
         return await this.firebase.storeFile({ file, path });
-    }
+    };
+    
+    async deleteFile({ fileUrl, path, file }) {
+        const filePath = this.firebase.getFilePathFromUrl(fileUrl);
+        return await this.firebase.deleteFile(filePath);
+    };
 
-    async saveYTBVideo({ file, info = {} }) {
-        if (!file.buffer) {
-            throw new Error('Invalid file buffer');
-        }
-        file.filename = this.getGeneratedFileName(file.originalname);
-        const videoStream = this.bufferToStream(file.buffer);
-        const snippet = {
-            title: info?.title || file.filename,
-            description: info?.description || 'New video from HapiGas',
-            tags: info?.tags || ['hapigas', 'hotel', 'room', 'rent', 'building', 'bed'],
-            categoryId: info?.categoryId || '22',
-            privacyStatus: info?.privacyStatus || 'private',
-        };
+    async deleteFiles({ fileUrls, path, files }) {
+        return await Promise.all(fileUrls.map(async (fileUrl) => {
+            const filePath = this.firebase.getFilePathFromUrl(fileUrl);
+            return await this.firebase.deleteFile(filePath);
+        }));
+    };
 
-        const videoId = this.youtube.uploadVideo({ snippet, file: videoStream });
-        return videoId;
-    }
+    async deleteFolder(folderPath) {
+        return await this.firebase.deleteAllFilesInFolder(folderPath);
+    };
 }

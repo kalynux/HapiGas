@@ -7,10 +7,10 @@ import { checkPermissions } from "../middlewares/permission.midware.js";
 const router = express.Router();
 
 router.post('/ticket/new', authStrictToken, checkPermissions, checkTicketInfo, addTicketEnd);
-router.post('/ticket/update', authStrictToken, checkPermissions, checkTicketInfo, updateTicketEnd);
 router.post('/ticket/id', authStrictToken, checkPermissions, getTicketByIdEnd);
 router.post('/ticket/code', authStrictToken, checkPermissions, getTicketByCodeEnd);
 router.post('/ticket/user', authStrictToken, checkPermissions, getMyTicketsEnd);
 router.post('/ticket/store', authStrictToken, checkPermissions, getStoreTicketsEnd);
+router.post('/ticket/update', authStrictToken, checkPermissions, checkTicketInfo, updateTicketEnd);
 
 export { router as ticketRoute };

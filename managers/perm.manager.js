@@ -1,7 +1,7 @@
 import dotenv from 'dotenv';
 dotenv.config();
 import roleBaseFile from '../role-setup.json' assert { type: 'json' };
-import errorHandler from "./error.manager";
+import errorHandler from "./error.manager.js";
 
 class PermisionManager {
     constructor() { }

@@ -11,19 +11,21 @@ import path from 'path';
 import Limiter from './middlewares/limiter.midware.js';
 import { MongoSanitizer, Sanitizer } from './middlewares/sanitisers.midware.js';
 import errorHandler from './managers/error.manager.js';
-import { residenceRoute } from './routes/residence.route.js';
 import { paymentRoute } from './routes/payment.route.js';
 import exRate from './managers/currency.manager.js';
-import { preferenceRoute } from './routes/preference.route.js';
 import { userRoute } from './routes/user.route.js';
-import { agentRoutes } from './routes/agent.route.js';
 import MidErrorHandler from "./middlewares/error.midware.js";
-import { CronManager } from "./managers/cron.manager.js";
+import { bottleRoute } from "./routes/bottle.route.js";
+import { orderRoute } from "./routes/order.route.js";
+import { requestRoute } from "./routes/request.route.js";
+import { ticketRoute } from "./routes/ticket.route.js";
+import { storeRoute } from "./routes/store.route.js";
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 8900;
+const version = process.env.version || 'v1'
 const allSource = '0.0.0.0';
 const allowedOrigins = [process.env.CLIENT_URL, 'https://localhost'];
 
@@ -81,19 +83,25 @@ app.use((req, res, next) => {
 
 // endPoints :::: V1 API
 app.use('/api/v1', authRoute);
-app.use('/api/v1', residenceRoute);
+app.use('/api/v1', bottleRoute);
+app.use('/api/v1', orderRoute);
 app.use('/api/v1', paymentRoute);
-app.use('/api/v1', preferenceRoute);
+app.use('/api/v1', requestRoute);
+app.use('/api/v1', storeRoute);
+app.use('/api/v1', ticketRoute);
 app.use('/api/v1', userRoute);
-app.use('/api/v1', agentRoutes);
+// app.use('/api/v1', preferenceRoute);
+// app.use('/api/v1', agentRoutes);
 
 // health check endpoint from aws load balancer
 app.use('/api/v1/health-check', (req, res) => res.sendStatus(200));
 
 // test social buttons
-app.use('/social', (req, res) => {
+app.use('/isup', (req, res) => {
     res.send(
-        "<a href='/api/v1/social/twitter?agreeToTerms=true&phone=+237667676767'> You Can Access OK</a>"
+        `<iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/52iLDrSoRtf9lcgFuLVfqE?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`
+        // `<a href='https://wa.me/237672745831?text=Hello%20there!'> The backend is UP (version: ${version}) </a>`
+        // "<a href='/api/v1/social/twitter?agreeToTerms=true&phone=+237667676767'> The API is UP </a>"
     );
 });
 

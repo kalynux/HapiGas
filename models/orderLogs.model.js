@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { COLLECTION, ORDER_STATUS, PAYMENT_METHODS } from "../constants/db.constant";
+import { COLLECTION, ORDER_STATUS, PAYMENT_METHODS } from "../constants/db.constant.js";
 
 
 const orderLogsSchema = new mongoose.Schema({

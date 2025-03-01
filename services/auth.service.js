@@ -73,9 +73,9 @@ export class AuthService {
                     console.log('Registration has STARTED');
 
                     // Registration starts
-                    const { agreeToTerms, password, role, primaryPhone, storeCode, storeId } = req.cleanData;
+                    const { agreeToTerms, password, role: userRole, primaryPhone, storeCode, storeId } = req.cleanData;
                     const userInput = req.cleanData;
-                    const modelName = this.common.getCollectionForRole[role];
+                    const modelName = this.common.getCollectionForRole[userRole];
 
                     // Check agreeToTerms
                     if (!!!agreeToTerms)
@@ -86,8 +86,8 @@ export class AuthService {
                         return resolve(this.resp.getRes(this.resp.getError('userDetails', 'primaryPhone')));
 
                     // Check role-specific requirements
-                    if (this.roleSpecificRequirements[role]) {
-                        const { requiresPassword, requiresStore } = this.roleSpecificRequirements[role];
+                    if (this.roleSpecificRequirements[userRole]) {
+                        const { requiresPassword, requiresStore } = this.roleSpecificRequirements[userRole];
 
                         // Validate password if required
                         if (requiresPassword) {
@@ -121,7 +121,7 @@ export class AuthService {
                         }
 
 
-                        const { _id: userId, role, email, primaryPhone, storeId, storeCode } = data;
+                        const { _id: userId, role, email, primaryPhone, storeId, storeCode, firstName, lastName, nickName, userName } = data;
 
                         // Prepare payload for token, including storeId and storeCode if they exist
                         const tokenPayload = {
@@ -133,6 +133,7 @@ export class AuthService {
                             ...(firstName ? { firstName } : {}),
                             ...(lastName ? { lastName } : {}),
                             ...(nickName ? { nickName } : {}),
+                            ...(userName ? { userName } : {}),
 
                         };
 
@@ -193,7 +194,7 @@ export class AuthService {
                     }
                 }
 
-                const { _id: userId, role, email, primaryPhone, storeId, storeCode } = data;
+                const { _id: userId, role, email, primaryPhone, storeId, storeCode, firstName, lastName, nickName, userName } = data;
 
                 // Prepare payload for token, including storeId and storeCode if they exist
                 const tokenPayload = {
@@ -205,6 +206,7 @@ export class AuthService {
                     ...(firstName ? { firstName } : {}),
                     ...(lastName ? { lastName } : {}),
                     ...(nickName ? { nickName } : {}),
+                    ...(userName ? { userName } : {}),
 
                 };
 
@@ -309,7 +311,7 @@ export class AuthService {
 
             if (status === 'error') return resolve(this.resp.getRes(this.resp.getError()));
 
-            const { _id: userId, role, email, primaryPhone, storeId, storeCode } = data;
+            const { _id: userId, role, email, primaryPhone, storeId, storeCode, firstName, lastName, nickName, userName } = data;
 
             // Prepare payload for token, including storeId and storeCode if they exist
             const tokenPayload = {
@@ -321,7 +323,7 @@ export class AuthService {
                 ...(firstName ? { firstName } : {}),
                 ...(lastName ? { lastName } : {}),
                 ...(nickName ? { nickName } : {}),
-
+                ...(userName ? { userName } : {}),
             };
 
             const token = enc.signToken(tokenPayload);

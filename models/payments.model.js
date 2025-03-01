@@ -1,7 +1,5 @@
 import mongoose from 'mongoose';
-import { COLLECTION, PAYMENT_METHODS, PAYMENT_STATUS, PAYMENT_TYPE } from "../constants/db.constant";
-import { required } from "joi";
-
+import { COLLECTION, PAYMENT_METHODS, PAYMENT_STATUS, PAYMENT_TYPE } from "../constants/db.constant.js";
 
 const paymentSchema = new mongoose.Schema({
     payerId: {

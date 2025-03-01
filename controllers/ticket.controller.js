@@ -9,13 +9,6 @@ export async function addTicketEnd(req, res, next) {
     });
 }
 
-export async function updateTicketEnd(req, res, next) {
-    const ticket = new TicketService(req, res);
-    return ticket.updateTicket({ req, res }).then((response) => {
-        res.send(response);
-    });
-}
-
 export async function getTicketByIdEnd(req, res, next) {
     const ticket = new TicketService(req, res);
     return ticket.getTicketById({ req, res }).then((response) => {
@@ -43,5 +36,13 @@ export async function getStoreTicketsEnd(req, res, next) {
         res.send(response);
     });
 }
+
+export async function updateTicketEnd(req, res, next) {
+    const ticket = new TicketService(req, res);
+    return ticket.updateTicket({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
 
 

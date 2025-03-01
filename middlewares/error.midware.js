@@ -1,5 +1,5 @@
 import dotenv from 'dotenv';
-import errorHandler from "../managers/error.manager";
+import errorHandler from "../managers/error.manager.js";
 dotenv.config();
 
 const MidErrorHandler = (err, req, res, next) => {

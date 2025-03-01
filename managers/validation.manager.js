@@ -20,6 +20,8 @@ import {
     paymentSchema,
     newTicketSchema,
     updateTicketSchema,
+    bottleIdSchema,
+    adminLoginSchema,
 } from '../models/validation.model.js';
 // import Joi from 'joi';
 
@@ -113,8 +115,12 @@ class Validation {
         return regex.test(data);
     };
 
-    zIsValidLoginInput(input) {
-        return userLoginSchema.safeParse(input);
+    zIsValidLoginInput(input, role = '') {
+        if (!role || role === ROLE.USER) {
+            return userLoginSchema.safeParse(input);
+        } else {
+            return adminLoginSchema.safeParse(input);
+        }
     }
 
     zIsValidRegistrationInput(input, role = '') {
@@ -153,6 +159,10 @@ class Validation {
         return updateBottleSchema.safeParse(input);
     }
 
+    zIsValidBottleIdInput(input) {
+        return bottleIdSchema.safeParse(input);
+    }
+
     zIsValidNewOrderInput(input) {
         return newOrderSchema.safeParse(input);
     }
@@ -168,7 +178,7 @@ class Validation {
     zIsValidPaymentInput(input) {
         return paymentSchema.safeParse(input);
     }
-    
+
     zIsValidNewTicketInput(input) {
         return newTicketSchema.safeParse(input);
     }

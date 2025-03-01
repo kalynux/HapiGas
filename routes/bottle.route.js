@@ -1,13 +1,9 @@
 import express from 'express';
 // import { loginEnd, registerEnd } from '../controllers/auth.controller.js'
-import { checkBottleInfo } from '../middlewares/checker.midware.js';
+import { checkBottleIdInfo, checkBottleInfo } from '../middlewares/checker.midware.js';
 import {
-    getEntResidencesEnd,
-    getResidenceEnd,
     getBottlesEnd,
     getMyBottlesEnd,
-    countResidencesEnd,
-    newBottleEnd,
     updateBottleEnd,
     deleteBottlesEnd,
     reAddBottlesEnd,
@@ -18,10 +14,12 @@ import {
     deleteStoreBottleEnd,
     addUserBottleEnd,
     deleteUserBottleEnd,
+    getBottleByIdEnd,
+    addBottlesEnd,
 } from '../controllers/bottle.controller.js';
 import { authStrictToken, authToken } from '../middlewares/auth.midware.js';
 import { checkPermissions } from '../middlewares/permission.midware.js';
-import { getFile, storeFile } from '../controllers/upload.controller.js';
+import { getFile } from '../controllers/upload.controller.js';
 import { UploadService } from '../services/upload.service.js';
 
 const router = express.Router();
@@ -34,7 +32,7 @@ router.post(
     getFile,
     checkPermissions,
     checkBottleInfo,
-    newBottleEnd
+    addBottlesEnd
 );
 router.patch(
     '/bottle/update',
@@ -44,12 +42,12 @@ router.patch(
     checkBottleInfo,
     updateBottleEnd
 );
-router.patch('/bottle/readd', authStrictToken, checkPermissions, reAddBottlesEnd);
 router.delete('/bottle/delete', authStrictToken, checkPermissions, deleteBottlesEnd);
+router.patch('/bottle/readd', authStrictToken, checkPermissions, reAddBottlesEnd);
 
 // user
-router.post('/user/bottle/add', authStrictToken, checkPermissions, addUserBottleEnd);
-router.delete('/user/bottle/delete', authStrictToken, checkPermissions, deleteUserBottleEnd);
+router.post('/user/bottle/add', authStrictToken, checkPermissions, checkBottleIdInfo, addUserBottleEnd);
+router.delete('/user/bottle/delete', authStrictToken, checkPermissions, checkBottleIdInfo, deleteUserBottleEnd);
 
 
 // stores
@@ -59,9 +57,10 @@ router.put('/store/bottle/update', authStrictToken, checkPermissions, updateStor
 router.delete('/store/bottle/delete', authStrictToken, checkPermissions, deleteStoreBottleEnd);
 
 // getters
+router.post('/bottle/id', authToken, getBottleByIdEnd);
 router.post('/all/bottles', authToken, getBottlesEnd);
-router.post('/user/bottles', authStrictToken, getMyBottlesEnd);
-router.post('/store/bottles', authStrictToken, getStoreBottlesEnd);
+router.post('/user/bottles', authStrictToken, checkPermissions, getMyBottlesEnd);
+router.post('/store/bottles', authStrictToken, checkPermissions, getStoreBottlesEnd);
 
 
 export { router as bottleRoute };

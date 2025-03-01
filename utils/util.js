@@ -4,12 +4,15 @@ export default class Utility {
 
     formatFilter(filter) {
         // Initialize new filter object
-        const newFilter = { ...filter };
+        let { conditions, ag, ...rest } = filter
+
+        if (ag && !Array.isArray(ag)) {
+            throw new Error("the 'ag' object must be an array");
+        }
+
+        const newFilter = { ...(ag && { ag }) };
 
         // processConditions(newFilter);
-
-        // Remove the conditions object from the new filter
-        delete newFilter.conditions;
 
         // Format the row structure of the new filter
         if (filter.conditions && filter.ag && filter.conditions.row) {
@@ -32,6 +35,7 @@ export default class Utility {
         // Format the rest of the field structure of the new filter
         if (filter.conditions) {
             for (const fieldName in filter.conditions) {
+                console.log("test", newFilter)
                 if (fieldName === 'lookFor') {
                     newFilter['$text'] = {
                         ...newFilter['$text'],
@@ -109,8 +113,8 @@ export default class Utility {
                     newFilter['$pull'] = { ...newFilter['$pull'], [fieldName]: field.remove };
                 }
 
-                if (filter.ag && !Array.isArray(newFilter[fieldName])) {
-                    filter.ag = { ...filter.ag, [fieldName]: newFilter[fieldName] };
+                if (!Array.isArray(filter.conditions[fieldName] && ag)) {
+                    rest = { [fieldName]: filter.conditions[fieldName], ...rest };
                 }
             }
         }
@@ -120,10 +124,6 @@ export default class Utility {
                 // if (typeof obj.conditions === 'string'){
                 //     obj.conditions = JSON.parse(obj.conditions);
                 // }
-                // console.log("in onCondition")
-                // console.log(obj.conditions)
-                // console.log("Out onCondition")
-                // Format the row structure of the new filter
                 if (obj.conditions.row) {
                     const row = obj.conditions.row;
                     const skip = row.from;
@@ -211,8 +211,8 @@ export default class Utility {
             }
         }
 
-        if (filter.ag) {
-            const match = { ['$match']: { ...filter.ag } };
+        if (rest && ag) {
+            const match = { ['$match']: { ...rest } };
             newFilter.ag.unshift(match);
         }
 

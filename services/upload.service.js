@@ -46,11 +46,10 @@ export class UploadService extends FileManager {
             return cb(
                 this.resp.setCustomRes({
                     response: this.resp.getError('file', 'FileTypeUnknown'),
-                    message: `File [name: ${
-                        file.originalname
-                    }]. Format acceptable are: ${this.allowedMimes
-                        .filter((mime) => file.fieldname.includes(mime.split('/')[0]))
-                        .join(', ')}`,
+                    message: `File [name: ${file.originalname
+                        }]. Format acceptable are: ${this.allowedMimes
+                            .filter((mime) => file.fieldname.includes(mime.split('/')[0]))
+                            .join(', ')}`,
                     field: 'message',
                 }),
                 false
@@ -64,11 +63,10 @@ export class UploadService extends FileManager {
             return cb(
                 this.resp.setCustomRes({
                     response: this.resp.getError('file', 'FileTypeNotSupported'),
-                    message: `File [name: ${
-                        file.originalname
-                    }] [format: ${fileType}]. Format acceptable are: ${this.allowedMimes
-                        .filter((mime) => file.fieldname.includes(mime.split('/')[0]))
-                        .join(', ')}`,
+                    message: `File [name: ${file.originalname
+                        }] [format: ${fileType}]. Format acceptable are: ${this.allowedMimes
+                            .filter((mime) => file.fieldname.includes(mime.split('/')[0]))
+                            .join(', ')}`,
                     field: 'message',
                 }),
                 false
@@ -140,13 +138,12 @@ export class UploadService extends FileManager {
                                 success: false,
                                 message: this.resp.setCustomRes({
                                     response: this.resp.getError('file', 'fileTooLarge'),
-                                    message: `File [name: ${
-                                        file.originalname
-                                    }] [size: ${super.formatFileSize(
-                                        file.size
-                                    )}]. Maximum size acceptable is ${super.formatFileSize(
-                                        this.allowedSize[fileType]
-                                    )}`,
+                                    message: `File [name: ${file.originalname
+                                        }] [size: ${super.formatFileSize(
+                                            file.size
+                                        )}]. Maximum size acceptable is ${super.formatFileSize(
+                                            this.allowedSize[fileType]
+                                        )}`,
                                     field: 'message',
                                 }),
                             };
@@ -174,7 +171,7 @@ export class UploadService extends FileManager {
                     try {
                         const url = await super.saveFile({
                             file,
-                            path: `${directory}/NEW_HOME_ID/`,
+                            path: `${directory}/`,
                         });
                         return url;
                     } catch (error) {

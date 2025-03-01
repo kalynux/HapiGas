@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { COLLECTION, PAYMENT_REQUEST_STATUS, PAYMENT_TYPE } from "../constants/db.constant";
+import { COLLECTION, PAYMENT_REQUEST_STATUS, PAYMENT_TYPE } from "../constants/db.constant.js";
 
 
 const requestPaymentSchema = new mongoose.Schema({

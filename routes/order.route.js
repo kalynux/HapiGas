@@ -2,15 +2,19 @@ import express from 'express';
 // import { loginEnd, registerEnd } from '../controllers/auth.controller.js'
 import { checkOrderInfo } from '../middlewares/checker.midware.js';
 import {
-    getEntResidencesEnd,
-    getResidenceEnd,
-    getOrdersEnd,
     getMyOrdersEnd,
-    countResidencesEnd,
-    newOrderEnd,
-    updateOrderEnd,
-    deleteOrdersEnd,
     getStoreOrdersEnd,
+    addOrdersEnd,
+    updateOrdersEnd,
+    getMyOrderHistoryEnd,
+    getStoreOrderHistoryEnd,
+    getAgentOrdersEnd,
+    getAgentOrderHistoryEnd,
+    changeOrderStatusEnd,
+    getTotalAmountForStoreEnd,
+    getTotalAmountForAgentEnd,
+    getAllOrdersEnd,
+    countOrdersEnd,
 } from '../controllers/order.controller.js';
 import { authStrictToken, authToken } from '../middlewares/auth.midware.js';
 import { checkChangeStatusPermission, checkPermissions } from '../middlewares/permission.midware.js';
@@ -25,45 +29,40 @@ router.post(
     authStrictToken,
     checkPermissions,
     checkOrderInfo,
-    newOrderEnd
+    addOrdersEnd
 );
 router.patch(
     '/order/update',
     authStrictToken,
     checkPermissions,
     checkOrderInfo,
-    updateOrderEnd
+    updateOrdersEnd
 );
 router.patch('/order/status', authStrictToken, checkPermissions, checkChangeStatusPermission, changeOrderStatusEnd);
-router.delete('/order/delete', authStrictToken, checkPermissions, deleteOrdersEnd);
+// router.delete('/order/delete', authStrictToken, checkPermissions, deleteOrdersEnd);
 
 // user
 router.post('/user/orders', authStrictToken, checkPermissions, getMyOrdersEnd);
 router.post('/user/orders/history', authStrictToken, checkPermissions, getMyOrderHistoryEnd);
-router.delete('/user/orders/delete', authStrictToken, checkPermissions, deleteMyOrderHistoryEnd);
+// router.delete('/user/orders/delete', authStrictToken, checkPermissions, deleteMyOrderHistoryEnd);
 
 
 // stores
 router.post('/store/orders', authStrictToken, checkPermissions, getStoreOrdersEnd);
 router.post('/store/orders/history', authStrictToken, checkPermissions, getStoreOrderHistoryEnd);
+router.post('/store/orders/totalamount', authStrictToken, checkPermissions, getTotalAmountForStoreEnd);
 // router.delete('/store/orders/delete', authStrictToken, checkPermissions, deleteStoreOrderEnd);
 
 
-// stores
+// agent
 router.post('/agent/orders', authStrictToken, checkPermissions, getAgentOrdersEnd);
 router.post('/agent/orders/history', authStrictToken, checkPermissions, getAgentOrderHistoryEnd);
+router.post('/agent/orders/totalamount', authStrictToken, checkPermissions, getTotalAmountForAgentEnd);
 // router.delete('/agent/orders/delete', authStrictToken, checkPermissions, deleteAgentOrderEnd);
 
 // getters
-router.post('/all/orders', authToken, checkPermissions, getOrdersEnd);
-router.post('/all/orders/history', authToken, checkPermissions, getOrderHistoryEnd);
+router.post('/all/orders', authStrictToken, checkPermissions, getAllOrdersEnd);
+router.post('/all/orders/count', authStrictToken, checkPermissions, countOrdersEnd);
 
-// ----------------------
-// ----------------------
-// ----------------------
-
-router.post('/residence/:residenceId?', authToken, getResidenceEnd);
-router.post('/ent/residences', authToken, getEntResidencesEnd);
-router.post('/count/residences', authToken, countResidencesEnd);
 
 export { router as orderRoute };

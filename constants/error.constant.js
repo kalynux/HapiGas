@@ -331,9 +331,9 @@ const errors = {
             message: 'The phone number you provided is invalid. Please enter a valid phone number.',
             code: 'UD403',
         },
-        nickname: {
+        nickName: {
             status: 400,
-            message: 'Please provide a nickname to proceed.',
+            message: 'Please provide a nickName to proceed.',
             code: 'UD404',
         },
         whatsapp: {
@@ -555,7 +555,12 @@ const errors = {
             status: 403,
             message: 'You are not allowed to delete bottles. Please contact our support team.',
             code: 'PERM132',
-        }
+        },
+        addBottles: {
+            status: 403,
+            message: 'You are not allowed to add bottles, please contact our support team if this is not suppose to happen.',
+            code: 'PERM133',
+        },
     },
     orderStatus: {
         pending: {

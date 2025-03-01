@@ -1,6 +1,19 @@
 
 ----------------------------------------------------------------------
-2024-11-11T14:35:33.730Z - 
+2025-02-28T14:32:39.936Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-02-28T14:32:39.940Z - 
+Message: [object Object]
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-02-28T14:32:39.936Z - 
 Message: An unknown error occurred. Please try again later, if it persist contact our support team 
 Code Status: 500 
 Back-Office Code: UNKNOWN500 
@@ -9,645 +22,1029 @@ Context: undefined
 ----------------------------------------------------------------------
 
 ----------------------------------------------------------------------
-2024-11-11T14:36:16.163Z - 
+2025-02-28T14:32:39.940Z - 
 Message: An unknown error occurred. Please try again later, if it persist contact our support team 
 Code Status: 500 
 Back-Office Code: UNKNOWN500 
 Context: undefined 
 
 ----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-11T14:36:21.955Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
+2025-02-28T14:48:13.210Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
 Context: undefined 
 
 ----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-11T14:37:20.020Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-11T14:41:57.491Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2024-11-11T14:35:33.730Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-11T14:36:16.163Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-11T14:36:21.955Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-11T14:37:20.020Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-11T14:41:57.491Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-11T14:43:42.596Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2024-11-11T14:49:25.432Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2024-11-11T14:52:24.288Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2024-11-16T11:31:25.342Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-2024-11-16T23:11:29.595Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-2024-11-16T23:11:29.595Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:43:06.651Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-2024-11-16T23:11:29.595Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:43:06.651Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:45:55.923Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-2024-11-16T23:11:29.595Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:43:06.651Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:45:55.923Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:47:19.507Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-2024-11-16T23:11:29.595Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:43:06.651Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:45:55.923Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:47:19.507Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:47:45.172Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-2024-11-16T23:11:29.595Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:43:06.651Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:45:55.923Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:47:19.507Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:47:45.172Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:48:18.536Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-2024-11-16T23:48:19.054Z - 
-Message: MongoServerError: E11000 duplicate key error collection: clara_0_kaly_834.users index: phone_1 dup key: { phone: "+237672745839" }
-From: MongoServerError: E11000 duplicate key error collection: clara_0_kaly_834.users index: phone_1 dup key: { phone: "+237672745839" }
-    at InsertOneOperation.execute (C:\Users\Fante\Desktop\projects\Immobilier\backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+2025-02-28T14:50:12.365Z - 
+Message: TypeError: Cannot read properties of undefined (reading 'deleteFiles')
+From: TypeError: Cannot read properties of undefined (reading 'deleteFiles')
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:146:61
     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
-    at async executeOperation (C:\Users\Fante\Desktop\projects\Immobilier\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
 ----------------------------------------------------------------------
 
 ----------------------------------------------------------------------
-2024-11-16T23:11:29.595Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
+2025-02-28T14:50:12.365Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-02-28T14:50:12.365Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
 Context: undefined 
 
 ----------------------------------------------------------------------
 
 ----------------------------------------------------------------------
-2024-11-16T23:43:06.651Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
+2025-02-28T14:51:41.333Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
 Context: undefined 
 
 ----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:45:55.923Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
+2025-02-28T14:51:41.333Z - 
+Message: TypeError: Cannot read properties of undefined (reading 'deleteFiles')
+From: TypeError: Cannot read properties of undefined (reading 'deleteFiles')
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:146:61
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
 ----------------------------------------------------------------------
 
 ----------------------------------------------------------------------
-2024-11-16T23:47:19.507Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:47:45.172Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:48:18.536Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:48:19.055Z - 
-Message: This account already exists 
-Code Status: 401 
-Back-Office Code: AU413 
-Context: undefined 
-
-----------------------------------------------------------------------
-2024-11-16T23:11:29.595Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:43:06.651Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:45:55.923Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:47:19.507Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:47:45.172Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:48:18.536Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:48:19.055Z - 
-Message: This account already exists 
-Code Status: 401 
-Back-Office Code: AU413 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:48:56.539Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-2024-11-16T23:11:29.595Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:43:06.651Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:45:55.923Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:47:19.507Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:47:45.172Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:48:18.536Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:48:19.055Z - 
-Message: This account already exists 
-Code Status: 401 
-Back-Office Code: AU413 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:48:56.539Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:55:02.728Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-2024-11-16T23:11:29.595Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:43:06.651Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:45:55.923Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:47:19.507Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:47:45.172Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:48:18.536Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:48:19.055Z - 
-Message: This account already exists 
-Code Status: 401 
-Back-Office Code: AU413 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:48:56.539Z - 
-Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
-Code Status: 404 
-Back-Office Code: AU404 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:55:02.728Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2024-11-16T23:55:32.797Z - 
-Message: Back-Action was not defined 
+2025-02-28T21:26:10.622Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
 Code Status: 403 
-Back-Office Code: PERM104 
+Back-Office Code: PERM101 
 Context: undefined 
 
 ----------------------------------------------------------------------
-2024-11-17T00:10:06.888Z - 
-Message: Your role does not allow you to add new residence state. Check your role settings 
+2025-02-28T21:26:10.622Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
 Code Status: 403 
-Back-Office Code: PERM107 
+Back-Office Code: PERM101 
 Context: undefined 
 
 ----------------------------------------------------------------------
-2024-11-17T00:12:00.058Z - 
-Message: Your role does not allow you to add new residence state. Check your role settings 
+
+----------------------------------------------------------------------
+2025-02-28T21:26:41.947Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
 Code Status: 403 
-Back-Office Code: PERM107 
+Back-Office Code: PERM101 
 Context: undefined 
 
 ----------------------------------------------------------------------
-2024-11-17T00:12:00.058Z - 
-Message: Your role does not allow you to add new residence state. Check your role settings 
+2025-02-28T21:26:10.622Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
 Code Status: 403 
-Back-Office Code: PERM107 
+Back-Office Code: PERM101 
 Context: undefined 
 
 ----------------------------------------------------------------------
 
 ----------------------------------------------------------------------
-2024-11-17T00:12:18.054Z - 
-Message: Your role does not allow you to add new residence state. Check your role settings 
+2025-02-28T21:26:41.947Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
 Code Status: 403 
-Back-Office Code: PERM107 
-Context: undefined 
-
-----------------------------------------------------------------------
-2024-11-17T00:29:53.025Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-2024-11-17T00:29:53.025Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
+Back-Office Code: PERM101 
 Context: undefined 
 
 ----------------------------------------------------------------------
 
 ----------------------------------------------------------------------
-2024-11-17T00:32:17.789Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
+2025-02-28T21:26:49.998Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
 Context: undefined 
+
+----------------------------------------------------------------------
+2025-02-28T21:26:10.622Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-02-28T21:26:41.947Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-02-28T21:26:49.998Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-02-28T21:31:37.944Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-02-28T21:50:25.470Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-02-28T22:01:10.047Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-02-28T22:41:26.964Z - 
+Message: TypeError: Cannot destructure property 'conditions' of 'req.body.params' as it is undefined.
+From: TypeError: Cannot destructure property 'conditions' of 'req.body.params' as it is undefined.
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:233:21
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:36:5)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at Route.dispatch (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:114:3)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-02-28T22:53:29.536Z - 
+Message: Error reading aggregated filters from the filters
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-02-28T22:53:29.536Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-02-28T23:00:34.826Z - 
+Message: TypeError: (intermediate value)(intermediate value)(intermediate value) is not iterable
+From: TypeError: (intermediate value)(intermediate value)(intermediate value) is not iterable
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:236:37
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:36:5)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at Route.dispatch (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:114:3)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-02-28T23:04:48.063Z - 
+Message: TypeError: (intermediate value)(intermediate value)(intermediate value) is not iterable
+From: TypeError: (intermediate value)(intermediate value)(intermediate value) is not iterable
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:236:37
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:36:5)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at Route.dispatch (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:114:3)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-02-28T23:05:33.557Z - 
+Message: Error: Arguments must be aggregate pipeline operators
+From: Error: Arguments must be aggregate pipeline operators
+    at Aggregate.append (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:149:11)
+    at new Aggregate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:59:17)
+    at Function.aggregate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\model.js:4167:21)
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:146:50)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:238:86
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-02-28T23:05:33.558Z - 
+Message: Arguments must be aggregate pipeline operators
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-02-28T23:05:33.558Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-02-28T23:18:04.610Z - 
+Message: Error: Arguments must be aggregate pipeline operators
+From: Error: Arguments must be aggregate pipeline operators
+    at Aggregate.append (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:149:11)
+    at new Aggregate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:59:17)
+    at Function.aggregate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\model.js:4167:21)
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:146:50)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:238:86
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-02-28T23:18:04.611Z - 
+Message: Arguments must be aggregate pipeline operators
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-02-28T23:18:04.611Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-02-28T23:19:10.556Z - 
+Message: Arguments must be aggregate pipeline operators
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-02-28T23:19:10.557Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-02-28T23:19:10.556Z - 
+Message: Error: Arguments must be aggregate pipeline operators
+From: Error: Arguments must be aggregate pipeline operators
+    at Aggregate.append (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:149:11)
+    at new Aggregate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:59:17)
+    at Function.aggregate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\model.js:4167:21)
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:146:50)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:238:86
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-02-28T23:25:28.716Z - 
+Message: Error: Arguments must be aggregate pipeline operators
+From: Error: Arguments must be aggregate pipeline operators
+    at Aggregate.append (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:149:11)
+    at new Aggregate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:59:17)
+    at Function.aggregate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\model.js:4167:21)
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:146:50)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:238:86
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-02-28T23:25:28.716Z - 
+Message: Arguments must be aggregate pipeline operators
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-02-28T23:25:28.717Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-02-28T23:28:13.719Z - 
+Message: Error: Arguments must be aggregate pipeline operators
+From: Error: Arguments must be aggregate pipeline operators
+    at Aggregate.append (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:149:11)
+    at new Aggregate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:59:17)
+    at Function.aggregate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\model.js:4167:21)
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:146:50)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:238:86
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-02-28T23:28:13.720Z - 
+Message: Arguments must be aggregate pipeline operators
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-02-28T23:28:13.721Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T00:06:56.632Z - 
+Message: Error: Arguments must be aggregate pipeline operators
+From: Error: Arguments must be aggregate pipeline operators
+    at Aggregate.append (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:149:11)
+    at new Aggregate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:59:17)
+    at Function.aggregate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\model.js:4167:21)
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:146:50)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:238:86
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T00:06:56.633Z - 
+Message: Arguments must be aggregate pipeline operators
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T00:06:56.633Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T00:08:35.014Z - 
+Message: Error: Arguments must be aggregate pipeline operators
+From: Error: Arguments must be aggregate pipeline operators
+    at Aggregate.append (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:149:11)
+    at new Aggregate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:59:17)
+    at Function.aggregate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\model.js:4167:21)
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:146:50)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:238:86
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T00:08:35.015Z - 
+Message: Arguments must be aggregate pipeline operators
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T00:08:35.015Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T00:10:25.690Z - 
+Message: Error: Arguments must be aggregate pipeline operators
+From: Error: Arguments must be aggregate pipeline operators
+    at Aggregate.append (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:149:11)
+    at new Aggregate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:59:17)
+    at Function.aggregate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\model.js:4167:21)
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:146:50)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:238:86
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T00:10:25.691Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T00:10:25.691Z - 
+Message: Arguments must be aggregate pipeline operators
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T00:50:51.532Z - 
+Message: TypeError: Cannot read properties of undefined (reading 'unshift')
+From: TypeError: Cannot read properties of undefined (reading 'unshift')
+    at Utility.formatFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/utils/util.js:220:26)
+    at DBManager.preparedFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:319:46)
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:141:54)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:238:86
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:36:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T00:56:27.876Z - 
+Message: TypeError: Cannot read properties of undefined (reading 'active')
+From: TypeError: Cannot read properties of undefined (reading 'active')
+    at Utility.formatFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/utils/util.js:120:56)
+    at DBManager.preparedFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:319:46)
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:141:54)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:238:86
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:36:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T00:57:48.160Z - 
+Message: TypeError: Cannot read properties of undefined (reading 'active')
+From: TypeError: Cannot read properties of undefined (reading 'active')
+    at Utility.formatFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/utils/util.js:121:49)
+    at DBManager.preparedFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:319:46)
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:141:54)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:238:86
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:36:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T00:58:09.267Z - 
+Message: TypeError: Cannot read properties of undefined (reading 'active')
+From: TypeError: Cannot read properties of undefined (reading 'active')
+    at Utility.formatFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/utils/util.js:121:49)
+    at DBManager.preparedFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:319:46)
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:141:54)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:238:86
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:36:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T00:59:19.836Z - 
+Message: TypeError: Cannot read properties of undefined (reading 'active')
+From: TypeError: Cannot read properties of undefined (reading 'active')
+    at Utility.formatFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/utils/util.js:121:50)
+    at DBManager.preparedFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:319:46)
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:141:54)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:238:86
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:36:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T01:00:25.426Z - 
+Message: TypeError: Cannot read properties of undefined (reading 'active')
+From: TypeError: Cannot read properties of undefined (reading 'active')
+    at Utility.formatFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/utils/util.js:124:56)
+    at DBManager.preparedFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:319:46)
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:141:54)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:238:86
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:36:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T01:01:44.990Z - 
+Message: TypeError: Cannot read properties of undefined (reading 'active')
+From: TypeError: Cannot read properties of undefined (reading 'active')
+    at Utility.formatFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/utils/util.js:125:56)
+    at DBManager.preparedFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:319:46)
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:141:54)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:238:86
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:36:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T01:07:37.931Z - 
+Message: TypeError: Assignment to constant variable.
+From: TypeError: Assignment to constant variable.
+    at Utility.formatFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/utils/util.js:117:26)
+    at DBManager.preparedFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:319:46)
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:141:54)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:238:86
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:232:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:36:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T01:19:36.981Z - 
+Message: MongooseError: Aggregate has empty pipeline
+From: MongooseError: Aggregate has empty pipeline
+    at Aggregate.exec (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:1046:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:146:28)
+    at async file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:237:38
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T01:19:36.982Z - 
+Message: Aggregate has empty pipeline
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T01:19:36.983Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T15:06:25.948Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T15:06:25.948Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T15:06:49.742Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T15:07:30.325Z - 
+Message: Error: the 'ag' object must be an array
+From: Error: the 'ag' object must be an array
+    at Utility.formatFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/utils/util.js:10:19)
+    at DBManager.preparedFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:319:46)
+    at DBManager.updateOne (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:236:36)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:296:52
+    at new Promise (<anonymous>)
+    at BottleService.addUserBottle (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:292:16)
+    at addUserBottleEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:68:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkBottleIdInfo (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/checker.midware.js:137:9)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T15:10:31.326Z - 
+Message: MongoServerError: Cannot do inclusion on field bottles in exclusion projection
+From: MongoServerError: Cannot do inclusion on field bottles in exclusion projection
+    at Connection.sendCommand (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:281:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Connection.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:304:26)
+    at async Server.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\sdam\server.js:169:24)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+    at async FindCursor._initialize (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\find_cursor.js:55:26)
+    at async [kInit] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:454:27)
+    at async next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:514:13)
+    at async Collection.findOne (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\collection.js:275:21)
+    at async model.Query._findOne (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\query.js:2528:15)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T15:10:31.328Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T15:10:31.327Z - 
+Message: Cannot do inclusion on field bottles in exclusion projection
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T15:11:23.517Z - 
+Message: MongoServerError: Cannot do exclusion on field __v in inclusion projection
+From: MongoServerError: Cannot do exclusion on field __v in inclusion projection
+    at Connection.sendCommand (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:281:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Connection.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:304:26)
+    at async Server.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\sdam\server.js:169:24)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+    at async FindCursor._initialize (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\find_cursor.js:55:26)
+    at async [kInit] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:454:27)
+    at async next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:514:13)
+    at async Collection.findOne (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\collection.js:275:21)
+    at async model.Query._findOne (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\query.js:2528:15)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T15:11:23.520Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T15:11:23.519Z - 
+Message: Cannot do exclusion on field __v in inclusion projection
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T15:39:45.135Z - 
+Message: MongoServerError: Invalid $project :: caused by :: projection specification must have at least one field
+From: MongoServerError: Invalid $project :: caused by :: projection specification must have at least one field
+    at Connection.sendCommand (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:281:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Connection.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:304:26)
+    at async Server.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\sdam\server.js:169:24)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+    at async AggregationCursor._initialize (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\aggregation_cursor.js:46:26)
+    at async [kInit] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:454:27)
+    at async next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:514:13)
+    at async [Symbol.asyncIterator] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:160:34)
+    at async AggregationCursor.toArray (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:273:26)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T15:39:45.204Z - 
+Message: Invalid $project :: caused by :: projection specification must have at least one field
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T15:39:45.204Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T15:53:50.572Z - 
+Message: TypeError: Class constructor ObjectId cannot be invoked without 'new'
+From: TypeError: Class constructor ObjectId cannot be invoked without 'new'
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:249:34
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:236:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:36:5)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at Route.dispatch (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:114:3)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T15:55:55.624Z - 
+Message: TypeError: ObjectId is not a function
+From: TypeError: ObjectId is not a function
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:249:34
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:236:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:36:5)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at Route.dispatch (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:114:3)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T15:56:42.517Z - 
+Message: TypeError: this.db.Mongoose.Types is not a constructor
+From: TypeError: this.db.Mongoose.Types is not a constructor
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:241:34
+    at new Promise (<anonymous>)
+    at BottleService.getBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:236:16)
+    at getBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:52:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:36:5)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at Route.dispatch (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:114:3)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T16:00:45.100Z - 
+Message: MongoServerError: PlanExecutor error during aggregation :: caused by :: 'newRoot' expression  must evaluate to an object, but resulting value was: MISSING. Type of resulting value: 'missing'. Input document: {bottles: [67c234227391978fa0ea6f6a, 67c1cc71012732395a4f2481]}
+From: MongoServerError: PlanExecutor error during aggregation :: caused by :: 'newRoot' expression  must evaluate to an object, but resulting value was: MISSING. Type of resulting value: 'missing'. Input document: {bottles: [67c234227391978fa0ea6f6a, 67c1cc71012732395a4f2481]}
+    at Connection.sendCommand (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:281:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Connection.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:304:26)
+    at async Server.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\sdam\server.js:169:24)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+    at async AggregationCursor._initialize (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\aggregation_cursor.js:46:26)
+    at async [kInit] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:454:27)
+    at async next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:514:13)
+    at async [Symbol.asyncIterator] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:160:34)
+    at async AggregationCursor.toArray (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:273:26)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T16:00:45.103Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T16:00:45.102Z - 
+Message: PlanExecutor error during aggregation :: caused by :: 'newRoot' expression  must evaluate to an object, but resulting value was: MISSING. Type of resulting value: 'missing'. Input document: {bottles: [67c234227391978fa0ea6f6a, 67c1cc71012732395a4f2481]}
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T16:05:09.143Z - 
+Message: MongoServerError: Invalid $project :: caused by :: projection specification must have at least one field
+From: MongoServerError: Invalid $project :: caused by :: projection specification must have at least one field
+    at Connection.sendCommand (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:281:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Connection.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:304:26)
+    at async Server.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\sdam\server.js:169:24)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+    at async AggregationCursor._initialize (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\aggregation_cursor.js:46:26)
+    at async [kInit] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:454:27)
+    at async next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:514:13)
+    at async [Symbol.asyncIterator] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:160:34)
+    at async AggregationCursor.toArray (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:273:26)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T16:05:09.146Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T16:05:09.145Z - 
+Message: Invalid $project :: caused by :: projection specification must have at least one field
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T16:06:52.153Z - 
+Message: TypeError: (intermediate value)(intermediate value)(intermediate value) is not iterable
+From: TypeError: (intermediate value)(intermediate value)(intermediate value) is not iterable
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:148:83)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:260:52
+    at new Promise (<anonymous>)
+    at BottleService.getMyBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:256:16)
+    at getMyBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:60:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/permission.midware.js:14:24)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T16:06:52.154Z - 
+Message: (intermediate value)(intermediate value)(intermediate value) is not iterable
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T16:06:52.155Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T16:11:07.407Z - 
+Message: TypeError: restict is not iterable
+From: TypeError: restict is not iterable
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:150:82)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:260:52
+    at new Promise (<anonymous>)
+    at BottleService.getMyBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:256:16)
+    at getMyBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:60:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/permission.midware.js:14:24)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T16:11:07.408Z - 
+Message: restict is not iterable
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T16:11:07.408Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T16:12:37.952Z - 
+Message: Error: Arguments must be aggregate pipeline operators
+From: Error: Arguments must be aggregate pipeline operators
+    at Aggregate.append (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:149:11)
+    at new Aggregate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\aggregate.js:59:17)
+    at Function.aggregate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\model.js:4167:21)
+    at DBManager.getManyAg (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:150:50)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:260:52
+    at new Promise (<anonymous>)
+    at BottleService.getMyBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/bottle.service.js:256:16)
+    at getMyBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/bottle.controller.js:60:12)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T16:12:37.954Z - 
+Message: Arguments must be aggregate pipeline operators
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T16:12:37.954Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T16:15:58.642Z - 
+Message: PlanExecutor error during aggregation :: caused by :: 'newRoot' expression  must evaluate to an object, but resulting value was: MISSING. Type of resulting value: 'missing'. Input document: {bottles: [67c234227391978fa0ea6f6a, 67c1cc71012732395a4f2481]}
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T16:15:58.640Z - 
+Message: MongoServerError: PlanExecutor error during aggregation :: caused by :: 'newRoot' expression  must evaluate to an object, but resulting value was: MISSING. Type of resulting value: 'missing'. Input document: {bottles: [67c234227391978fa0ea6f6a, 67c1cc71012732395a4f2481]}
+From: MongoServerError: PlanExecutor error during aggregation :: caused by :: 'newRoot' expression  must evaluate to an object, but resulting value was: MISSING. Type of resulting value: 'missing'. Input document: {bottles: [67c234227391978fa0ea6f6a, 67c1cc71012732395a4f2481]}
+    at Connection.sendCommand (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:281:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Connection.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:304:26)
+    at async Server.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\sdam\server.js:169:24)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+    at async AggregationCursor._initialize (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\aggregation_cursor.js:46:26)
+    at async [kInit] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:454:27)
+    at async next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:514:13)
+    at async [Symbol.asyncIterator] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:160:34)
+    at async AggregationCursor.toArray (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:273:26)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T16:15:58.642Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T16:32:56.926Z - 
+Message: MongoServerError: PlanExecutor error during aggregation :: caused by :: 'newRoot' expression  must evaluate to an object, but resulting value was: MISSING. Type of resulting value: 'missing'. Input document: {bottles: [67c234227391978fa0ea6f6a, 67c1cc71012732395a4f2481]}
+From: MongoServerError: PlanExecutor error during aggregation :: caused by :: 'newRoot' expression  must evaluate to an object, but resulting value was: MISSING. Type of resulting value: 'missing'. Input document: {bottles: [67c234227391978fa0ea6f6a, 67c1cc71012732395a4f2481]}
+    at Connection.sendCommand (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:281:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Connection.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:304:26)
+    at async Server.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\sdam\server.js:169:24)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+    at async AggregationCursor._initialize (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\aggregation_cursor.js:46:26)
+    at async [kInit] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:454:27)
+    at async next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:514:13)
+    at async [Symbol.asyncIterator] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:160:34)
+    at async AggregationCursor.toArray (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:273:26)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T16:32:56.928Z - 
+Message: PlanExecutor error during aggregation :: caused by :: 'newRoot' expression  must evaluate to an object, but resulting value was: MISSING. Type of resulting value: 'missing'. Input document: {bottles: [67c234227391978fa0ea6f6a, 67c1cc71012732395a4f2481]}
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T16:32:56.928Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T16:34:14.865Z - 
+Message: MongoServerError: PlanExecutor error during aggregation :: caused by :: 'newRoot' expression  must evaluate to an object, but resulting value was: 67c234227391978fa0ea6f6a. Type of resulting value: 'objectId'. Input document: {bottles: 67c234227391978fa0ea6f6a, bottlesInfo: []}
+From: MongoServerError: PlanExecutor error during aggregation :: caused by :: 'newRoot' expression  must evaluate to an object, but resulting value was: 67c234227391978fa0ea6f6a. Type of resulting value: 'objectId'. Input document: {bottles: 67c234227391978fa0ea6f6a, bottlesInfo: []}
+    at Connection.sendCommand (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:281:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Connection.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:304:26)
+    at async Server.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\sdam\server.js:169:24)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+    at async AggregationCursor._initialize (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\aggregation_cursor.js:46:26)
+    at async [kInit] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:454:27)
+    at async next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:514:13)
+    at async [Symbol.asyncIterator] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:160:34)
+    at async AggregationCursor.toArray (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:273:26)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T16:34:14.866Z - 
+Message: PlanExecutor error during aggregation :: caused by :: 'newRoot' expression  must evaluate to an object, but resulting value was: 67c234227391978fa0ea6f6a. Type of resulting value: 'objectId'. Input document: {bottles: 67c234227391978fa0ea6f6a, bottlesInfo: []}
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T16:34:14.866Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T16:53:48.085Z - 
+Message: MongoServerError: Cannot do exclusion on field __v in inclusion projection
+From: MongoServerError: Cannot do exclusion on field __v in inclusion projection
+    at Connection.sendCommand (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:281:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Connection.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:304:26)
+    at async Server.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\sdam\server.js:169:24)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+    at async FindCursor._initialize (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\find_cursor.js:55:26)
+    at async [kInit] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:454:27)
+    at async next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:514:13)
+    at async [Symbol.asyncIterator] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:160:34)
+    at async FindCursor.toArray (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:273:26)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-01T16:53:48.092Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-01T16:53:48.092Z - 
+Message: Cannot do exclusion on field __v in inclusion projection
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------

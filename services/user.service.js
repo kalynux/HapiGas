@@ -3,12 +3,10 @@ import DBManager from '../managers/db.manager.js';
 import Utility from '../utils/util.js';
 import { Common } from './common.service.js';
 import { Resp } from './response.service.js';
-import { AuthService } from "./auth.service.js";
 import bcrypt from 'bcrypt';
 
-export class UserService extends AuthService {
+export class UserService {
     constructor(req, res, next) {
-        super();
         this.req = req;
         this.res = res;
         this.next = next;
@@ -44,7 +42,7 @@ export class UserService extends AuthService {
             const modelName = this.common.getCollectionForRole[role];
             try {
                 // Check if sensitive fields are being updated
-                const sensitiveFields = ["primaryPhone", "address", "region", "cardId", "paymentNumber"];
+                const sensitiveFields = ["primaryPhone", "address", "addressDescription", "region", "cardId", "paymentNumber"];
                 const isSensitiveUpdate = sensitiveFields.some((field) => updateData[field] !== undefined);
 
                 // Verify password if sensitive fields are being updated
@@ -133,35 +131,19 @@ export class UserService extends AuthService {
         });
     }
 
-    getStores({ req, res }) {
+    getAllStores({ req, res }) {
         return new Promise(async (resolve, reject) => {
+            const { role } = req.authInfo
             const { conditions, ag } = req.body.params;
 
-            console.log("body" + JSON.stringify(req.body.params))
+            if (role && (role === ROLE.ADMIN || role === ROLE.ASSISTANT)) {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Invalid request")));
+            }
 
             const { data, status } = await this.db[`${ag ? 'getManyAg' : 'getMany'}`]({
                 modelName: COLLECTION.AGENCE_STORES,
                 filters: { conditions, ag },
-                restrictions: { ...this.restrictions, storeCode: 0 },
-            });
-
-            if (status === 'error' || !!!data) {
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
-            }
-
-            return resolve(this.resp.getRes(data));
-        });
-    }
-
-    getAllStores({ req, res }) {
-        return new Promise(async (resolve, reject) => {
-            const { conditions, ag } = req.body.params;
-
-            console.log("body" + JSON.stringify(req.body.params))
-
-            const { data, status } = await this.db[`${ag ? 'getManyAg' : 'getMany'}`]({
-                modelName: COLLECTION.AGENCE_STORES,
-                filters: { conditions, ag }
+                restrictions: { ...this.restrictions, ...(!role || role === ROLE.USER ? { storeCode: 0, owner: 0, totalCashin: 0, totalCashout: 0 } : {}) },
             });
 
             if (status === 'error' || !!!data) {
@@ -356,7 +338,7 @@ export class UserService extends AuthService {
         });
     }
 
-    getAgentInStore({ req, res }) {
+    getStoreAgents({ req, res }) {
         return new Promise(async (resolve, reject) => {
             const { userId, role, storeId } = req.authInfo; // Authenticated user ID
             const { status } = req.body; // Optional filters
@@ -379,7 +361,7 @@ export class UserService extends AuthService {
 
                 return resolve(this.resp.getRes(agentInStore));
             } catch (error) {
-                error.message = `Error in ${req.backAction || 'getAgentInStore'}: ${error.message}`;
+                error.message = `Error in ${req.backAction || 'getStoreAgents'}: ${error.message}`;
                 throw error;
             }
         });
@@ -463,7 +445,6 @@ export class UserService extends AuthService {
     }
 
     async updateStoreAgentCashoutAmount(data) {
-
         Object.keys(data).forEach(async key => {
             const amount = data[key].amount;
             const userId = data[key]._id;

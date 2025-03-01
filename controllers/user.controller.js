@@ -1,9 +1,4 @@
-import { COLLECTION, ROLE } from '../constants/db.constant.js';
-import DBManager from '../managers/db.manager.js';
 import { UserService } from '../services/user.service.js';
-
-const dbManager = new DBManager();
-const restrictions = { __v: 0 };
 
 export async function getMyProfileEnd(req, res, next) {
     const user = new UserService(req, res);
@@ -15,6 +10,76 @@ export async function getMyProfileEnd(req, res, next) {
 export async function updateMyProfileEnd(req, res, next) {
     const user = new UserService(req, res);
     return user.updateMyProfile({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function getAllStoresEnd(req, res, next) {
+    const user = new UserService(req, res);
+    return user.getAllStores({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function getStoreInfoEnd(req, res, next) {
+    const user = new UserService(req, res);
+    return user.getStoreInfo({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function getStoreProfileEnd(req, res, next) {
+    const user = new UserService(req, res);
+    return user.getStoreProfile({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function updateStoreProfileEnd(req, res, next) {
+    const user = new UserService(req, res);
+    return user.updateStoreProfile({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function getStoreAssistantsEnd(req, res, next) {
+    const user = new UserService(req, res);
+    return user.getStoreAssistants({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function addAssistantToStoreEnd(req, res, next) {
+    const user = new UserService(req, res);
+    return user.addAssistantToStore({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function deleteAssitantFromStoreEnd(req, res, next) {
+    const user = new UserService(req, res);
+    return user.deleteAssitantFromStore({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function getStoreAgentsEnd(req, res, next) {
+    const user = new UserService(req, res);
+    return user.getStoreAgents({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function requestAddAgentToStoreEnd(req, res, next) {
+    const user = new UserService(req, res);
+    return user.requestAddAgentToStore({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function changeAgentStatusInStoreEnd(req, res, next) {
+    const user = new UserService(req, res);
+    return user.changeAgentStatusInStore({ req, res }).then((response) => {
         res.send(response);
     });
 }

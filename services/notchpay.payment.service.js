@@ -1,10 +1,10 @@
 import got from "got";
-import Utility from "../utils/util";
-import { PaymentService } from "./payment.service";
-import { PAYMENT_CONFIG } from "../constants/db.constant";
-import { UserService } from "./user.service";
-import DBManager from "../managers/db.manager";
-import { Common } from "./common.service";
+import Utility from "../utils/util.js";
+import { PaymentService } from "./payment.service.js";
+import { PAYMENT_CONFIG } from "../constants/db.constant.js";
+import { UserService } from "./user.service.js";
+import DBManager from "../managers/db.manager.js";
+import { Common } from "./common.service.js";
 
 export class NotchPayService {
     constructor() {
@@ -176,7 +176,7 @@ export class NotchPayService {
                 number: userInfo.paymentNumber || userInfo.primaryPhone,
                 phone: userInfo.paymentNumber || userInfo.primaryPhone,
                 email: userInfo?.email || 'noemail@email.com',
-                name: userInfo?.firstName ? `${userInfo?.firstName} ${userInfo?.lastName}` : userInfo?.nickname ? userInfo?.nickname : userInfo?.username || userInfo.role,
+                name: userInfo?.firstName ? `${userInfo?.firstName} ${userInfo?.lastName}` : userInfo?.nickName ? userInfo?.nickName : userInfo?.username || userInfo.role,
                 reference: transRef
             };
 

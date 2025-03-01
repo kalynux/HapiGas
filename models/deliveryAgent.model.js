@@ -11,7 +11,7 @@ const deliveryAgentSchema = new mongoose.Schema(
             type: String,
             required: false,
         },
-        nickname: {
+        nickName: {
             type: String,
             required: false,
         },

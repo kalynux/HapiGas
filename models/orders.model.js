@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { COLLECTION, ORDER_STATUS, PAYMENT_METHODS } from "../constants/db.constant";
+import { COLLECTION, ORDER_STATUS, PAYMENT_METHODS } from "../constants/db.constant.js";
 
 
 const orderSchema = new mongoose.Schema({
@@ -17,7 +17,8 @@ const orderSchema = new mongoose.Schema({
     },
     agentId: {
         type: mongoose.Schema.Types.ObjectId, // Reference to the Agent model
-        required: true,
+        // required: true,
+        default: null,
         index: true,
         ref: COLLECTION.DELIVERY_AGENT
     },

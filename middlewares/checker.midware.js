@@ -12,16 +12,15 @@ const sanitiser = new Sanitizer();
 const common = new Common();
 
 export function checkUserLoginInfo(req, res, next) {
-    const { success, data, error } = validation.zIsValidLoginInput(req.body.params);
+    const { success, data, error } = validation.zIsValidLoginInput(req.body.params, req.body.params?.role);
 
-    // there should be atleast one params
-    const { primaryPhone, email } = req.body.params;
-    if (!primaryPhone && !email) {
-        return res.send(resp.getRes(resp.getError('request', 'emptyData')));
-    }
+    // // there should be atleast one params
+    // const { primaryPhone, email } = req.body.params;
+    // if (!primaryPhone && !email) {
+    //     return res.send(resp.getRes(resp.getError('auth', 'emptyData')));
+    // }
 
     if (success && !!data) {
-        console.log('moving to next');
         req['cleanLData'] = data;
         next();
     } else {
@@ -40,7 +39,7 @@ export function checkUserInfo(req, res, next) {
         req.body.params,
         req.body.params?.role
     );
-    const { success: l_success, data: l_data, error: l_error } = validation.zIsValidLoginInput(req.body.params);
+    const { success: l_success, data: l_data, error: l_error } = validation.zIsValidLoginInput(req.body.params, req.body.params?.role);
 
     if (success && l_success && !!data && !!l_data) {
         req['cleanData'] = data;
@@ -99,7 +98,10 @@ export function checkSocialUserInfo(req, res, next) {
     }
 }
 
+// BOTTLES
 export function checkBottleInfo(req, res, next) {
+    console.log("// BODY ///// BODY ///// BODY ////// BODY //")
+    console.log(req.body)
     const isNewBottle = req.body.backAction == "addBottles";
 
     req.body.size = req.body.size ? Number(req.body.size) : undefined;
@@ -109,11 +111,29 @@ export function checkBottleInfo(req, res, next) {
     req.body.sizeUnit = req.body.sizeUnit ? JSON.parse(req.body.sizeUnit) : isNewBottle ? {} : undefined;
     req.body.currency = req.body.currency ? JSON.parse(req.body.currency) : isNewBottle ? {} : undefined;
     req.body.images = req.body.images ? JSON.parse(req.body.images) : isNewBottle ? [] : undefined;
+    req.body.imagesToReplace = req.body.imagesToReplace ? JSON.parse(req.body.imagesToReplace) : isNewBottle ? [] : undefined;
+
 
     const { success, data, error } = validation[isNewBottle ? 'zIsValidNewBottleInput' : 'zIsValidUpdateBottleInput'](req.body);
 
     if (success && !!data) {
         req['cleanBottleData'] = data;
+        next();
+    } else {
+        res.send(
+            resp.setCustomRes({
+                response: resp.getError('request', 'badRequest'),
+                message: error.issues,
+                field: 'errors',
+            })
+        );
+    }
+}
+export function checkBottleIdInfo(req, res, next) {
+    const { success, data, error } = validation.zIsValidBottleIdInput(req.body.params);
+
+    if (success && !!data) {
+        req['cleanBottleIdData'] = data;
         next();
     } else {
         res.send(

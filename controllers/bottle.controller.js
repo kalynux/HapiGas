@@ -1,11 +1,10 @@
-import { COLLECTION, FEETYPE } from '../constants/db.constant.js';
+import { COLLECTION } from '../constants/db.constant.js';
 import successCode from '../constants/success.constant.js';
 import DBManager from '../managers/db.manager.js';
 import PermisionManager from '../managers/perm.manager.js';
 import { Common } from '../services/common.service.js';
 import { BottleService } from '../services/bottle.service.js';
 import { Resp } from '../services/response.service.js';
-import { getUserCredits } from './user.controller.js';
 
 const perm = new PermisionManager();
 const dbManager = new DBManager();
@@ -13,7 +12,14 @@ const resp = new Resp();
 const common = new Common();
 const restrictions = { __v: 0, userId: 0, user: 0 };
 
-export async function newBottleEnd(req, res, next) {
+export async function getBottleByIdEnd(req, res, next) {
+    const bottle = new BottleService();
+    bottle.getBottleById({ req, res }).then((response) => {
+        res.send(response);
+    });
+}
+
+export async function addBottlesEnd(req, res, next) {
     const bottle = new BottleService();
     bottle.addBottles({ req, res }).then((response) => {
         res.send(response);
@@ -112,40 +118,3 @@ export async function deleteStoreBottleEnd(req, res, next) {
     });
 }
 
-// ------------------------------------
-// ------------------------------------
-// ------------------------------------
-
-export async function changeBottleStateEnd(req, res, next) {
-    const action = req.body.backAction;
-    const bottle = new BottleService();
-    if (action === 'update_residence_active_state') {
-        bottle.updateActiveState({ req, res }).then((response) => {
-            res.send(response);
-        });
-    } else if (action === 'update_residence_publish_state') {
-        bottle.updatePublishState({ req, res }).then((response) => {
-            res.send(response);
-        });
-    }
-}
-
-// getters
-
-export async function viewBottlesEnd(req, res, next) {
-    const bottle = new BottleService();
-    bottle.getResidenceById({ req, res }).then((response) => {
-        res.send(response);
-    });
-}
-
-
-
-export async function countResidencesEnd(req, res, next) {
-    const bottle = new BottleService();
-    bottle.count({ req, res }).then((response) => {
-        res.send(response);
-    });
-}
-
-// checkers

@@ -56,10 +56,14 @@ const userSchema = new mongoose.Schema(
             type: String,
             required: false,
         },
-        bottles: {
-            type: [mongoose.Schema.Types.ObjectId],
+        // bottles: {
+        //     type: [mongoose.Schema.Types.ObjectId],
+        //     ref: COLLECTION.BOTTLES
+        // },
+        bottles: [{
+            type: mongoose.Schema.Types.ObjectId,
             ref: COLLECTION.BOTTLES
-        },
+        }],
         orders: {
             type: [mongoose.Schema.Types.ObjectId],
             ref: COLLECTION.ORDERS

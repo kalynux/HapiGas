@@ -12,6 +12,7 @@ import bcrypt from 'bcrypt';
 import successCode from '../constants/success.constant.js';
 import PermisionManager from '../managers/perm.manager.js';
 import { UploadService } from './upload.service.js';
+import FileManager from "../managers/file.manager.js";
 // import { RDB } from '../redis/redis.service.js';
 
 export class BottleService {
@@ -27,18 +28,25 @@ export class BottleService {
         this.users = new UserService();
         this.db = new DBManager();
         this.upload = new UploadService();
+        this.fileManager = new FileManager()
     }
 
     getBottleById({ req, res }) {
         return new Promise(async (resolve, reject) => {
+            const { role } = req.authInfo;
             const _id = req.params.bottleId || req.body.params.bottleId;
             const isInternal = req.body.params?.internal || false; // check if request is from end point or from function
-            console.log({ _id })
-            const { data, status } = await this.db[isInternal ? 'getOne' : 'getOneWithARef']({
+            const isAdmin = !!role && (role === ROLE.SUPER_ASSISTANT || role === ROLE.SUPER_ADMIN)
+
+            const { data, status } = await this.db[isInternal || !isAdmin ? 'getOne' : 'getOneWithARef']({
                 modelName: COLLECTION.BOTTLES,
                 filters: { _id },
                 restrictions: this.restrictions,
-                referenceField: "publisherData",
+                referenceField: {
+                    path: 'publisherData',
+                    // match: { status: "active" },
+                    ...(role === ROLE.SUPER_ASSISTANT ? { select: "name nickName lastName firstName email role storeId" } : {})
+                },
             });
 
             if (status === 'error' || !!!data) {
@@ -101,7 +109,7 @@ export class BottleService {
     updateBottles({ req, res }) {
         return new Promise(async (resolve, reject) => {
             const { role: userRole, userId } = req.authInfo;
-            const { _id, imagesToReplace, ...rest } = req.cleanBottleData;
+            const { bottleId, imagesToReplace, ...rest } = req.cleanBottleData;
             const publisherInfo = { updatePublisher: userId, updatePublisherRole: userRole };
 
             let newImageList = [];
@@ -111,12 +119,12 @@ export class BottleService {
                     // Save uploaded files and get their URLs
                     const { images: newImageUrls } = await req.saveFile({
                         fileFields: req.files,
-                        directory: `bottles/${_id}/`,
+                        directory: `bottles/${bottleId}/`,
                     });
 
 
                     req.body.params = req.body.params || {};
-                    req.body.params.bottleId = _id;
+                    req.body.params.bottleId = bottleId;
                     req.body.params.internal = true; // indicating to "getBottleById" that he is called by a function not on a request (endpoint)
                     const bottleData = await this.getBottleById({ req, res });
                     console.log({ bottleData })
@@ -126,7 +134,7 @@ export class BottleService {
                     }
 
                     const existingImages = bottleData.message.images.slice();
-
+                    console.log({ imagesToReplace })
                     if (imagesToReplace && imagesToReplace.length > 0) {
 
                         for (let i = 0; i < imagesToReplace.length; i++) {
@@ -134,6 +142,7 @@ export class BottleService {
 
                             if (index >= 0 && index < newImageUrls.length) {
                                 const indexToChange = existingImages.findIndex((image) => image === url);
+                                console.log({ indexToChange })
                                 if (indexToChange !== -1) { // Only update if the image exists
                                     existingImages[indexToChange] = newImageUrls[index];
                                     newImageUrls.splice(index, 1);
@@ -142,7 +151,7 @@ export class BottleService {
                         }
 
                         // Delete old files 
-                        const resp = await this.fileManager.deleteFiles({ fileUrls: imagesToReplace.map(obj => obj.url), path: `bottles/${_id}/` })
+                        const resp = await this.fileManager.deleteFiles({ fileUrls: imagesToReplace.map(obj => obj.url), path: `bottles/${bottleId}/` })
                         console.log({ DELETED_FILES: resp })
                     }
 
@@ -154,7 +163,7 @@ export class BottleService {
                 // Proceed to update the database
                 const { data, status } = await this.db.updateOne({
                     modelName: COLLECTION.BOTTLES,
-                    filters: { _id },
+                    filters: { _id: bottleId },
                     updateData: { ...rest, images: newImageList, ...publisherInfo },
                     restrictions: this.restrictions
                 });
@@ -199,7 +208,7 @@ export class BottleService {
 
     reAddBottles({ req, res }) {
         return new Promise(async (resolve, reject) => {
-            const { residencyId: _id } = req.body.params;
+            const { bottleId: _id } = req.body.params;
             const { role: userRole, userId } = req.authInfo;
             const publisherInfo = { updatePublisher: userId, updatePublisherRole: userRole };
 
@@ -217,7 +226,7 @@ export class BottleService {
             return resolve(
                 this.resp.setCustomRes({
                     response: this.resp.getRes(data),
-                    message: successCode.deactivated,
+                    message: successCode.activated,
                 })
             );
         });
@@ -225,10 +234,13 @@ export class BottleService {
 
     getBottles({ req, res }) {
         return new Promise(async (resolve, reject) => {
+            const { role } = req.authInfo;
+            const isAdmin = !!role && (role === ROLE.SUPER_ASSISTANT || role === ROLE.SUPER_ADMIN)
             const { conditions, ag } = req.body.params;
+
             const { data, status } = await this.db[`${ag ? 'getManyAg' : 'getMany'}`]({
                 modelName: COLLECTION.BOTTLES,
-                filters: { conditions, ag },
+                filters: { conditions, ag, ...(isAdmin ? {} : { active: true }) },
                 restrictions: this.restrictions,
             });
 
@@ -242,30 +254,18 @@ export class BottleService {
 
     getMyBottles({ req, res }) {
         return new Promise(async (resolve, reject) => {
-            const { userId: _id } = req.authInfo;
-            const { data, status } = await this.db.getManyAg({
+            const { userId } = req.authInfo;
+
+            const { data, status } = await this.db.getManyWithRefs({
                 modelName: COLLECTION.USERS,
-                filters: {
-                    ag: [
-                        { $match: { _id } }, // Match the user by ID
-                        {
-                            $lookup: { // Perform the lookup to find bottles
-                                from: COLLECTION.BOTTLES,
-                                localField: 'bottles',
-                                foreignField: '_id',
-                                as: 'bottlesInfo'
-                            }
-                        },
-                        {
-                            $unwind: { // Unwind to flatten the array of bottles
-                                path: '$bottlesInfo',
-                                preserveNullAndEmptyArrays: true // Keep the document if no bottles found
-                            }
-                        },
-                        { $replaceRoot: { newRoot: '$bottlesInfo' } } // Replace root to return only bottle details
-                    ]
-                },
-                restrictions: this.restrictions,
+                filters: { _id: userId },
+                restrictions: { bottles: 1 },
+                refs: [
+                    {
+                        path: 'bottles',
+                        select: 'type brand size sizeUnit price currency images'
+                    }
+                ],
             });
 
             if (status === 'error' || !!!data) {
@@ -276,18 +276,35 @@ export class BottleService {
         });
     }
 
+    getLikedResidence({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+            const { userId } = req.authInfo;
+            const { data, status } = await this.db.getManyByRefs({
+                modelName: COLLECTION.LIKED_RESIDENCES,
+                filters: { user: userId },
+                restrictions: this.restrictions,
+                refs: ['residences'],
+            });
+
+            if (status === 'error') {
+                return resolve(this.resp.getRes(this.resp.getError()));
+            }
+
+            return resolve(this.resp.getRes(data[0] || []));
+        });
+    }
+
     addUserBottle({ req, res }) {
         return new Promise(async (resolve, reject) => {
-
             const { userId } = req.authInfo;
-            const { bottleId } = req.body;
+            const { bottleId } = req.cleanBottleIdData;
 
             const { data, status } = await this.db.updateOne({
                 modelName: COLLECTION.USERS,
                 filters: { _id: userId },
                 updateData: { conditions: { bottles: { pushUnique: bottleId } } },
                 option: { upsert: true },
-                restrictions: this.restrictions,
+                restrictions: { bottles: 1 },
             });
 
             if (status === 'error' || !!!data) {
@@ -302,14 +319,14 @@ export class BottleService {
         return new Promise(async (resolve, reject) => {
 
             const { userId } = req.authInfo;
-            const { bottleId } = req.body;
+            const { bottleId } = req.cleanBottleIdData;
 
             const { data, status } = await this.db.updateOne({
                 modelName: COLLECTION.USERS,
                 filters: { _id: userId },
                 updateData: { conditions: { bottles: { remove: bottleId } } },
                 option: { upsert: true },
-                restrictions: this.restrictions,
+                restrictions: { bottles: 1 },
             });
 
             if (status === 'error' || !!!data) {
@@ -323,12 +340,18 @@ export class BottleService {
     getStoreBottles({ req, res }) {
         return new Promise(async (resolve, reject) => {
             const { userId, storeId, storeCode } = req.authInfo;
+            const { agencyId } = req.body.params;
+
+            if (!storeId && !agencyId) {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Invalid store ID provided')));
+            }
+
             const { data, status } = await this.db.getManyAg({
                 modelName: COLLECTION.AGENCE_STORES,
                 filters: {
                     ag: [
                         {
-                            $match: { _id: storeId } // Match the store by ID
+                            $match: { _id: storeId || agencyId } // Match the store by ID
                         },
                         {
                             $unwind: { // Unwind the bottles array
@@ -375,7 +398,7 @@ export class BottleService {
         return new Promise(async (resolve, reject) => {
 
             const { userId, storeId, storeCode } = req.authInfo;
-            const { bottleId, newQty } = req.body;
+            const { bottleId, newQty } = req.body.params;
 
             const { data, status } = await this.db.updateOne({
                 modelName: COLLECTION.AGENCE_STORE_BOTTLES,
@@ -475,22 +498,22 @@ export class BottleService {
     // ---------------------------------
 
 
-    count({ req, res }) {
-        return new Promise(async (resolve, reject) => {
-            const { conditions } = req.body.params;
-            const { data, status } = await this.db.count({
-                modelName: COLLECTION.RESIDENCES,
-                filters: { conditions },
-                restrictions: this.restrictions,
-            });
+    // count({ req, res }) {
+    //     return new Promise(async (resolve, reject) => {
+    //         const { conditions } = req.body.params;
+    //         const { data, status } = await this.db.count({
+    //             modelName: COLLECTION.RESIDENCES,
+    //             filters: { conditions },
+    //             restrictions: this.restrictions,
+    //         });
 
-            if (status === 'error' || !!!data) {
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
-            }
+    //         if (status === 'error' || !!!data) {
+    //             return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+    //         }
 
-            return resolve(this.resp.getRes(data));
-        });
-    }
+    //         return resolve(this.resp.getRes(data));
+    //     });
+    // }
 
     // cacheCount({ req, res }) {
     //     return new Promise(async (resolve, reject) => {

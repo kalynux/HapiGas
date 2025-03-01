@@ -398,16 +398,16 @@ export class OrderService {
                     restrictions: { __v: 0, published: 0, orderItems: 0, totalAmount: 0, paymentInfo: 0, deliveryAddress: 0 },
                 });
 
-                if (!existingOrder) {
+                if (existingOrder.status === "error" || !existingOrder.data) {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Order not found')));
                 }
 
-                const { status: currentStatus, userId: orderUserId, storeId: orderStoreId, userOrderCode: orderUserCode, storeOrderCode: orderStoreCode, agentCheckId } = existingOrder;
+                const { status: currentStatus, userId: orderUserId, storeId: orderStoreId, agentId: orderAgentId, userOrderCode: orderUserCode, storeOrderCode: orderStoreCode, agentCheckId } = existingOrder.data;
 
                 // Validate status change based on user role
                 let isValidStatusChange = false;
 
-                if (userRole === ROLE.USER) {
+                if (userRole === ROLE.USER && userId == orderUserId) {
                     // USER rules
                     if (newStatus === ORDER_STATUS.DELIVERED && (currentStatus === ORDER_STATUS.ON_RETURN || currentStatus === ORDER_STATUS.IN_TRANSIT)) {
                         isValidStatusChange = true;
@@ -416,7 +416,7 @@ export class OrderService {
                     } else {
                         return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Invalid Status Provided')));
                     }
-                } else if (userRole === ROLE.DELIVERY_AGENT) {
+                } else if (userRole === ROLE.DELIVERY_AGENT && userId == orderAgentId) {
                     // DELIVERY_AGENT rules
                     if (newStatus === ORDER_STATUS.AWAITING && currentStatus === ORDER_STATUS.PROCESSING) {
                         isValidStatusChange = true;
@@ -424,14 +424,14 @@ export class OrderService {
                         isValidStatusChange = true;
                     } else if ((newStatus === ORDER_STATUS.ON_RETURN || newStatus === ORDER_STATUS.CANCELLED) && userOrderCode && userOrderCode === orderUserCode) {
                         isValidStatusChange = true;
-                    } else if (newStatus === ORDER_STATUS.COMPLETED && storeOrderCode && storeOrderCode === orderStoreCode) {
+                    } else if (newStatus === ORDER_STATUS.COMPLETED && currentStatus === ORDER_STATUS.ON_RETURN && storeOrderCode && storeOrderCode === orderStoreCode) {
                         isValidStatusChange = true;
                     } else if (newStatus === ORDER_STATUS.CANCELLED && userOrderCode && userOrderCode === orderUserCode && (currentStatus === ORDER_STATUS.AWAITING || currentStatus === ORDER_STATUS.IN_TRANSIT)) {
                         isValidStatusChange = true;
                     } else {
                         return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Invalid Status Provided')));
                     }
-                } else if (userRole === ROLE.ASSISTANT || userRole === ROLE.ADMIN) {
+                } else if ((userRole === ROLE.ASSISTANT || userRole === ROLE.ADMIN) && storeId == orderStoreId) {
                     // ASSISTANT/ADMIN rules
                     if (newStatus === ORDER_STATUS.PENDING && currentStatus === ORDER_STATUS.PROCESSING) {
                         isValidStatusChange = true;
@@ -459,7 +459,7 @@ export class OrderService {
                 }
 
 
-                let dataToUpdate = { status: newStatus }
+                let dataToUpdate = { status: newStatus, ...(agentId ? { agentId } : {}) }
 
                 // If the status is updated to "AWAITING", cancel the reset job
                 if (newStatus !== ORDER_STATUS.PENDING && newStatus !== ORDER_STATUS.PROCESSING && agentCheckId) {
@@ -486,12 +486,14 @@ export class OrderService {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, updatedOrder)));
                 }
 
-                // update the agent and store cashoutable amount
-                const theUsers = {
-                    store: { amount: updatedOrder.totalServiceFee, role: ROLE.ADMIN, _id: updatedOrder.storeId },
-                    agent: { amount: updatedOrder.totalDeliveryFee, role: ROLE.DELIVERY_AGENT, _id: updatedOrder.agentId }
+                if (newStatus === ORDER_STATUS.COMPLETED) {
+                    // Update the cashoutable amount for the store and agent
+                    const theUsers = {
+                        store: { amount: updatedOrder.totalServiceFee, role: ROLE.ADMIN, _id: updatedOrder.storeId },
+                        agent: { amount: updatedOrder.totalDeliveryFee, role: ROLE.DELIVERY_AGENT, _id: updatedOrder.agentId }
+                    }
+                    await this.users.updateStoreAgentCashoutAmount(theUsers)
                 }
-                await this.users.updateStoreAgentCashoutAmount(theUsers)
 
                 // Log the status change
                 await this.logStatusChange({ orderId, userRole, userId, currentStatus, newStatus, storeId, userOrderCode, storeOrderCode, agentId });
@@ -507,7 +509,8 @@ export class OrderService {
 
     getTotalAmountForStore({ res, req }) {
         return new Promise(async (resolve, reject) => {
-            const { storeId } = req.authInfo
+            const { storeId } = req.authInfo;
+            const { startDate, endDate } = req.body.params;
             try {
                 const { data, status } = await this.db.getManyAg({
                     modelName: COLLECTION.ORDERS,
@@ -518,6 +521,7 @@ export class OrderService {
                                     storeId, // Filter by store ID
                                     'paymentInfo.paidStatus': true, // Only consider fully paid orders
                                     'paymentInfo.amountLeft': 0, // Ensure no amount is left to pay
+                                    ...(startDate || endDate ? { createdAt: { ...(startDate ? { $gte: new Date(startDate) } : {}), ...(endDate ? { $lte: new Date(endDate) } : {}) } } : {}),
                                 },
                             },
                             {
@@ -546,47 +550,11 @@ export class OrderService {
         })
     }
 
-    getTotalAmountForStoreInPeriod({ res, req }) {
-        return new Promise(async (resolve, reject) => {
-            const { agentId: storeId } = req.authInfo;
-            const { startDate, endDate } = req.body.params;
-            const { data, status } = await this.db.getManyAg({
-                modelName: COLLECTION.ORDERS,
-                filters: {
-                    ag: [
-                        {
-                            $match: {
-                                storeId,
-                                'paymentInfo.paidStatus': true,
-                                'paymentInfo.amountLeft': 0,
-                                createdAt: { $gte: new Date(startDate), $lte: new Date(endDate) }, // Date range
-                            },
-                        },
-                        {
-                            $unwind: '$orderItems',
-                        },
-                        {
-                            $group: {
-                                _id: null,
-                                totalAmount: { $sum: '$orderItems.service_fee' },
-                            },
-                        },
-                    ]
-                },
-            });
-
-            if (status === 'error' || !data) {
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
-            }
-
-            return resolve(this.resp.getRes(data.length > 0 ? data[0] : { totalAmount: 0 }))
-        })
-    }
-
-
     getTotalAmountForAgent({ res, req }) {
         return new Promise(async (resolve, reject) => {
-            const { userId: agentId } = req.authInfo
+            const { userId: agentId } = req.authInfo;
+            const { startDate, endDate } = req.body.params;
+
             try {
                 const { data, status } = await this.db.getManyAg({
                     modelName: COLLECTION.ORDERS,
@@ -597,6 +565,7 @@ export class OrderService {
                                     agentId, // Filter by store ID
                                     'paymentInfo.paidStatus': true, // Only consider fully paid orders
                                     'paymentInfo.amountLeft': 0, // Ensure no amount is left to pay
+                                    ...(startDate || endDate ? { createdAt: { ...(startDate ? { $gte: new Date(startDate) } : {}), ...(endDate ? { $lte: new Date(endDate) } : {}) } } : {}),
                                 },
                             },
                             {
@@ -625,43 +594,6 @@ export class OrderService {
         })
     }
 
-    getTotalAmountForAgentInPeriod({ res, req }) {
-        return new Promise(async (resolve, reject) => {
-            const { userId: agentId } = req.authInfo;
-            const { startDate, endDate } = req.body.params;
-            const { data, status } = await this.db.getManyAg({
-                modelName: COLLECTION.ORDERS,
-                filters: {
-                    ag: [
-                        {
-                            $match: {
-                                agentId,
-                                'paymentInfo.paidStatus': true,
-                                'paymentInfo.amountLeft': 0,
-                                createdAt: { $gte: new Date(startDate), $lte: new Date(endDate) }, // Date range
-                            },
-                        },
-                        {
-                            $unwind: '$orderItems',
-                        },
-                        {
-                            $group: {
-                                _id: null,
-                                totalAmount: { $sum: '$orderItems.delivery_fee' },
-                            },
-                        },
-                    ]
-                },
-            });
-
-            if (status === 'error' || !data) {
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
-            }
-
-            return resolve(this.resp.getRes(data.length > 0 ? data[0] : { totalAmount: 0 }))
-        })
-    }
-
     // Helper function to log status changes
     async logStatusChange(logInfo) {
         const { orderId, userRole, userId, oldStatus, newStatus } = logInfo;
@@ -680,7 +612,7 @@ export class OrderService {
     // ---------------------------------
 
 
-    getOrders({ req, res }) {
+    getAllOrders({ req, res }) {
         return new Promise(async (resolve, reject) => {
             const { conditions, ag } = req.body.params;
             const { data, status } = await this.db[`${ag ? 'getManyAg' : 'getMany'}`]({
@@ -697,12 +629,21 @@ export class OrderService {
         });
     }
 
-    count({ req, res }) {
+    countOrders({ req, res }) {
         return new Promise(async (resolve, reject) => {
+            const { userId, storeId, role } = req.authInfo;
             const { conditions } = req.body.params;
+            const filter = {
+                [ROLE.USER]: { userId },
+                [ROLE.ADMIN]: { storeId },
+                [ROLE.ASSISTANT]: { storeId },
+                [ROLE.DELIVERY_AGENT]: { agentId: userId },
+                [ROLE.SUPER_ASSISTANT]: {},
+                [ROLE.SUPER_ADMIN]: {},
+            }
             const { data, status } = await this.db.count({
-                modelName: COLLECTION.RESIDENCES,
-                filters: { conditions },
+                modelName: COLLECTION.ORDERS,
+                filters: { conditions, ...filter[role] },
                 restrictions: this.restrictions,
             });
 
