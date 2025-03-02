@@ -27,7 +27,7 @@ export class NotchPayService {
 
     processNotchPayment(paymentInfo) {
         return new Promise(async (resolve, reject) => {
-            const transRef = this.utils.generateRandomString({ type: 'character', length: 16 });
+            const transRef = this.utils.generateRandomString({ type: 'alphaNumeric', length: 16 });
 
             const test_data = {
                 amount: 15,
@@ -163,7 +163,7 @@ export class NotchPayService {
 
     processNotchPayCashOut({ userInfo, paymentInfo }) {
         return new Promise(async (resolve, reject) => {
-            const transRef = this.utils.generateRandomString({ type: 'character', length: 16 });
+            const transRef = this.utils.generateRandomString({ type: 'alphaNumeric', length: 16 });
 
 
             const publicKey = 'your_public_key'; // Replace with your actual public key

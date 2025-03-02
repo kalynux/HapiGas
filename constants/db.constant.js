@@ -17,6 +17,7 @@ export const COLLECTION = {
     RATING: 'Rating', // done
     ANALYSIS: 'Analysis', // done
     ORDER_LOGS: 'OrderLogs', // done
+    LOGS: 'Logs', // done
     // ARCHIVE_ORDERS: 'ArchiveOrders',
 };
 

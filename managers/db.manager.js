@@ -7,6 +7,7 @@ import AgenceStoreDeliveryAgent from "../models/agenceStoreDeliveryAgent.model.j
 import Analysis from "../models/analysis.model.js";
 import Bottles from "../models/bottles.model.js";
 import DeliveryAgent from "../models/deliveryAgent.model.js";
+import Logs from "../models/logs.model.js";
 import OrderLogs from "../models/orderLogs.model.js";
 import Orders from "../models/orders.model.js";
 import PaymentTransactions from "../models/payments.model.js";
@@ -37,6 +38,7 @@ export default class DBManager {
         this.Rating = Rating;
         this.Analysis = Analysis;
         this.OrderLogs = OrderLogs;
+        this.Logs = Logs;
         // this.Mongoose = mongoose;
 
         dbConnection.mongoose();

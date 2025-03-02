@@ -121,7 +121,7 @@ export class AuthService {
                         }
 
 
-                        const { _id: userId, role, email, primaryPhone, storeId, storeCode, firstName, lastName, nickName, userName } = data;
+                        const { _id: userId, role, email, primaryPhone, storeId, storeCode, firstName, lastName, nickName, userName, } = data;
 
                         // Prepare payload for token, including storeId and storeCode if they exist
                         const tokenPayload = {
@@ -134,6 +134,7 @@ export class AuthService {
                             ...(lastName ? { lastName } : {}),
                             ...(nickName ? { nickName } : {}),
                             ...(userName ? { userName } : {}),
+                            ...(isActive ? { isActive } : {}),
 
                         };
 
@@ -194,7 +195,7 @@ export class AuthService {
                     }
                 }
 
-                const { _id: userId, role, email, primaryPhone, storeId, storeCode, firstName, lastName, nickName, userName } = data;
+                const { _id: userId, role, email, primaryPhone, storeId, storeCode, firstName, lastName, nickName, userName, } = data;
 
                 // Prepare payload for token, including storeId and storeCode if they exist
                 const tokenPayload = {
@@ -207,6 +208,7 @@ export class AuthService {
                     ...(lastName ? { lastName } : {}),
                     ...(nickName ? { nickName } : {}),
                     ...(userName ? { userName } : {}),
+                    ...(isActive ? { isActive } : {}),
 
                 };
 
@@ -311,7 +313,7 @@ export class AuthService {
 
             if (status === 'error') return resolve(this.resp.getRes(this.resp.getError()));
 
-            const { _id: userId, role, email, primaryPhone, storeId, storeCode, firstName, lastName, nickName, userName } = data;
+            const { _id: userId, role, email, primaryPhone, storeId, storeCode, firstName, lastName, nickName, userName, } = data;
 
             // Prepare payload for token, including storeId and storeCode if they exist
             const tokenPayload = {
@@ -324,6 +326,7 @@ export class AuthService {
                 ...(lastName ? { lastName } : {}),
                 ...(nickName ? { nickName } : {}),
                 ...(userName ? { userName } : {}),
+                ...(isActive ? { isActive } : {}),
             };
 
             const token = enc.signToken(tokenPayload);

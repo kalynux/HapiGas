@@ -30,7 +30,7 @@ export class TicketService {
                     details.assignedRole = undefined;
                 }
 
-                const ticketCode = (this.utils.generateRandomString({ type: 'character', length: 9 })).toUpperCase();
+                const ticketCode = (this.utils.generateRandomString({ type: 'alphaNumeric', length: 9 })).toUpperCase();
 
                 // Save the ticket to the database
                 const { data: savedTicket, status: saveStatus } = await this.db.save({

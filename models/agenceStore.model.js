@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { COLLECTION, ROLE } from '../constants/db.constant.js';
+import { COLLECTION, PAYMENT_METHODS, ROLE } from '../constants/db.constant.js';
 
 const agenceStoreSchema = new mongoose.Schema({
     name: {
@@ -33,7 +33,10 @@ const agenceStoreSchema = new mongoose.Schema({
         },
     ],
     servicesOffered: [String],
-    paymentMethods: [String],
+    paymentMethods: {
+        type: [String],
+        default: Object.keys(PAYMENT_METHODS),
+    },
     owner: {
         type: mongoose.Schema.Types.ObjectId,
         ref: COLLECTION.AGENCE_ADMIN,
@@ -47,6 +50,10 @@ const agenceStoreSchema = new mongoose.Schema({
         default: 0,
     },
     ratings: Number,
+    isActive: {
+        type: Boolean,
+        default: true,
+    },
 }, { timestamps: true });
 
 const AgenceStore = mongoose.model(COLLECTION.AGENCE_STORES, agenceStoreSchema);

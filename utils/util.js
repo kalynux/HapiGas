@@ -262,14 +262,14 @@ export default class Utility {
             case 'symbol':
                 characters = symbolSet;
                 break;
-            case 'letterAndNumber':
+            case 'alphaNumeric':
                 characters = (letterSet + numberSet).substring(start, end + 1);
                 break;
             case 'character':
                 characters = letterSet + numberSet + symbolSet;
                 break;
             default:
-                throw new Error('Invalid type: Please choose one of the following - letter, number, symbol, letterAndNumber, character');
+                throw new Error('Invalid type: Please choose one of the following - letter, number, symbol, alphaNumeric, character');
         }
 
         let result = '';

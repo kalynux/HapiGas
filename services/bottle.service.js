@@ -276,24 +276,6 @@ export class BottleService {
         });
     }
 
-    getLikedResidence({ req, res }) {
-        return new Promise(async (resolve, reject) => {
-            const { userId } = req.authInfo;
-            const { data, status } = await this.db.getManyByRefs({
-                modelName: COLLECTION.LIKED_RESIDENCES,
-                filters: { user: userId },
-                restrictions: this.restrictions,
-                refs: ['residences'],
-            });
-
-            if (status === 'error') {
-                return resolve(this.resp.getRes(this.resp.getError()));
-            }
-
-            return resolve(this.resp.getRes(data[0] || []));
-        });
-    }
-
     addUserBottle({ req, res }) {
         return new Promise(async (resolve, reject) => {
             const { userId } = req.authInfo;

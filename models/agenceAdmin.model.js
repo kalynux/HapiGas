@@ -69,7 +69,7 @@ const agenceAdminSchema = new mongoose.Schema(
             type: String,
             required: true,
         },
-        active: {
+        isActive: {
             type: Boolean,
             default: true,
         },

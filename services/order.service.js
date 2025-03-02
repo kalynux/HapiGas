@@ -102,7 +102,7 @@ export class OrderService {
 
             const userOrderCode = Number(this.utils.generateRandomString({ type: 'number', length: 6 }))
             const storeOrderCode = Number(this.utils.generateRandomString({ type: 'number', length: 6 }))
-            const orderCode = (this.utils.generateRandomString({ type: 'character', length: 9 })).toUpperCase()
+            const orderCode = (this.utils.generateRandomString({ type: 'alphaNumeric', length: 9 })).toUpperCase()
 
             // check if the total is actually the total the user should pay for
             let totalServiceFee = 0;
