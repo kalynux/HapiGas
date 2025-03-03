@@ -22,10 +22,6 @@ const agenceStoreDeliveryAgentSchema = new mongoose.Schema({
         enum: ['DELIVERY_AGENT', 'ASSISTANT', 'ADMIN'],
         required: true,
     },
-    logInfo: {
-        type: String,
-        required: true,
-    }
 }, { timestamps: true });
 
 const AgenceStoreDeliveryAgent = mongoose.model(COLLECTION.AGENCE_STORE_DELIVERY_AGENT, agenceStoreDeliveryAgentSchema);

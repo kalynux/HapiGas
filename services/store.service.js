@@ -4,17 +4,20 @@ import FileManager from "../managers/file.manager.js";
 import PermisionManager from "../managers/perm.manager.js";
 import Utility from "../utils/util.js";
 import { Common } from "./common.service.js";
+import LogsService from "./logs.service.js";
 import { Resp } from "./response.service.js";
 import { UploadService } from "./upload.service.js";
 import { UserService } from "./user.service.js";
 
-export class StoreService {
+export class StoreService extends LogsService {
     constructor(req, res, next) {
+        super()
         this.req = req;
         this.res = res;
         this.next = next;
         this.utils = new Utility();
         this.restrictions = { __v: 0 };
+        this.storeRestrict = { storeCode: 0, owner: 0, totalCashin: 0, totalCashout: 0 };
         this.common = new Common();
         this.resp = new Resp();
         this.perm = new PermisionManager();
@@ -82,6 +85,10 @@ export class StoreService {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, storeUpdateData)));
                 }
 
+                // log the activity
+                req.body.backAction = req.body.backAction || 'createStore';
+                await super.logActivity({ data: { ownerData, storeData }, req })
+
                 // return resolve(this.resp.getRes(data));
                 return resolve(this.resp.setCustomRes({
                     response: this.resp.getRes({ storeInfo: data, bottles: savedBottleData.bottles, ownerInfo: savedOwnerData }),
@@ -95,12 +102,16 @@ export class StoreService {
         });
     }
 
-    updateStore({ req, res }) {
+    updateStoreProfile({ req, res }) {
         return new Promise(async (resolve, reject) => {
             try {
                 const { userId, role, storeId } = req.authInfo;
-                const updateData = req.cleanStoreData;
-                const { targetStoreId } = req.body.params || { targetStoreId: storeId };
+                const { storeId: pStoreId, ...updateData } = req.cleanStoreData;
+                const targetStoreId = storeId || pStoreId;
+
+                if (!role.includes('SUPER') && !storeId) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Unauthorized to update store profile")));
+                }
 
                 // Fetch the store to check ownership
                 const { data: storeData, status: fetchStatus } = await this.db.getOne({
@@ -114,7 +125,7 @@ export class StoreService {
                 }
 
                 // Define sensitive fields that only the owner can update
-                const SENSITIVE_FIELDS = ['storeCode', 'name', 'owner', 'location', 'contactPhone', 'email', 'logoUrl'];
+                const SENSITIVE_FIELDS = ['storeCode', 'name', 'owner', 'location', 'contactNumber', 'logo', 'address'];
 
                 // Filter update data based on user role
                 const allowedUpdates = {};
@@ -163,7 +174,15 @@ export class StoreService {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
                 }
 
-                return resolve(this.resp.getRes(data));
+                // log the activity
+                req.body.backAction = req.body.backAction || 'updateStoreProfile';
+                await super.logActivity({ data: req.cleanStoreData, req })
+
+                return resolve(this.resp.setCustomRes({
+                    response: this.resp.getRes(data),
+                    message: 'Store updated successfully',
+                    field: 'info',
+                }));
             } catch (error) {
                 error.message = `Error in updateStore: ${error.message}`;
                 throw error;
@@ -175,38 +194,72 @@ export class StoreService {
         return this.db.getOne({
             modelName: COLLECTION.AGENCE_STORES,
             filters: { _id: storeId },
-            restrictions: { ...this.restrictions, ...restrictions }
+            restrictions
         });
     }
 
-    getStoreDetailById({ req, res }) {
+    async fetchStoreBottles({ storeId, restrictions = {} }) {
+        return await this.db.getOneWithRefs({
+            modelName: COLLECTION.AGENCE_STORE_BOTTLES,
+            filters: { storeId },
+            restrictions,
+            refs: ['bottles.bottle']
+        });
+    }
+
+    getAllStores({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+            const { role } = req.authInfo
+            const { conditions, ag } = req.body.params;
+
+            const isAdmin = role.includes('SUPER_')
+
+            const { data, status } = await this.db[`${ag ? 'getManyAg' : 'getMany'}`]({
+                modelName: COLLECTION.AGENCE_STORES,
+                filters: { conditions, ag },
+                restrictions: { ...this.restrictions, ...(!isAdmin ? this.storeRestrict : {}) },
+            });
+
+            if (status === 'error' || !!!data) {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+            }
+
+            return resolve(this.resp.getRes(data));
+        });
+    }
+
+    getStoreInfo({ req, res }) { // use by non-store admins
         return new Promise(async (resolve, reject) => {
             try {
-                const { storeId: requestedStoreId } = req.body.params;
-                const { role, storeId: userStoreId } = req.authInfo;
+                const { storeId } = req.cleanStoreId;
 
-                if (!requestedStoreId) {
+                if (!storeId) {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Store ID is required")));
                 }
 
-                // Determine what information to expose based on role
-                let restrictions = { ...this.restrictions };
-
-                // Hide sensitive information for regular users or if requesting another store's info
-                if (role === ROLE.USER || (userStoreId && userStoreId.toString() !== requestedStoreId.toString())) {
-                    restrictions = { ...restrictions, storeCode: 0, owner: 0, totalCashin: 0, totalCashout: 0 };
-                }
-
-                const { data, status } = await this.fetchStoreInfo({
-                    storeId: requestedStoreId,
-                    restrictions
+                // Fetch store information with insensitive fields only
+                const { data: storeInfo, status: fetchInfoStatus } = await this.fetchStoreInfo({
+                    storeId,
+                    restrictions: { ...this.restrictions, ...this.storeRestrict },
                 });
 
-                if (status === 'error' || !data) {
-                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data || "Store not found")));
+                if (fetchInfoStatus === 'error' || !storeInfo) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, storeInfo || "Store not found")));
                 }
 
-                return resolve(this.resp.getRes(data));
+                // Fetch store bottles only
+                const { data: storeBottles, status: fetchBottlesStatus } = await this.fetchStoreBottles({ storeId, restrictions: { bottles: 1 } });
+
+                if (fetchBottlesStatus === 'error' || !storeBottles) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, storeBottles)));
+                }
+
+                // Return success response with store information
+                return resolve(this.resp.setCustomRes({
+                    response: this.resp.getRes({ ...storeInfo, bottles: storeBottles.bottles }),
+                    message: 'Store information fetched successfully',
+                    field: 'info',
+                }));
             } catch (error) {
                 error.message = `Error in getStoreDetailById: ${error.message}`;
                 throw error;
@@ -214,97 +267,130 @@ export class StoreService {
         });
     }
 
-    addBottleToStore({ req, res }) {
+    getStoreProfile({ req, res }) { // this return all the store data to admins and supers
         return new Promise(async (resolve, reject) => {
+            const { storeId, role } = req.authInfo; // Store ID from request parameters
+
             try {
-                const { userId, storeId, role } = req.authInfo;
-                const { bottleId, quantity } = req.body.params;
-
-                // Validate input
-                if (!bottleId || quantity === undefined || quantity < 0) {
-                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Valid bottle ID and quantity are required")));
+                // Validate input data
+                if (!storeId) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Invalid request. Please login again.")));
                 }
 
-                // Check if user can manage bottles (Admin, Store Owner, or Super user)
-                if (role !== ROLE.ADMIN && role !== ROLE.SUPER_ADMIN && role !== ROLE.SUPER_ASSISTANT) {
-                    const { data: storeData } = await this.fetchStoreInfo({ storeId });
-                    if (!storeData || storeData.owner.toString() !== userId.toString()) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Unauthorized to manage bottles")));
-                    }
+                const isAdmin = role === ROLE.ADMIN || role === ROLE.SUPER_ASSISTANT || role === ROLE.SUPER_ADMIN;
+
+                // Fetch all store data
+                const { data: storeData, status: fetchStatus } = await this.fetchStoreInfo({ storeId, ...(isAdmin ? {} : { restrictions: { ...this.restrictions, ...this.storeRestrict } }) });
+
+                if (fetchStatus === 'error' || !storeData) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, storeData)));
                 }
 
-                // Check if the bottle exists
-                const { data: bottleData, status: bottleStatus } = await this.db.getOne({
-                    modelName: COLLECTION.BOTTLES,
-                    filters: { _id: bottleId }
-                });
-
-                if (bottleStatus === 'error' || !bottleData) {
-                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Bottle not found")));
-                }
-
-                // Add bottle to store's inventory or update quantity if already exists
-                const { data: storeBottlesData, status: storeBottlesStatus } = await this.db.getOne({
-                    modelName: COLLECTION.AGENCE_STORE_BOTTLES,
-                    filters: { storeId }
-                });
-
-                if (storeBottlesStatus === 'error') {
-                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, storeBottlesData)));
-                }
-
-                let updateOperation;
-
-                if (!storeBottlesData) {
-                    // Create new store bottles document
-                    updateOperation = this.db.save({
-                        modelName: COLLECTION.AGENCE_STORE_BOTTLES,
-                        data: {
-                            storeId,
-                            bottles: [{ bottle: bottleId, number: quantity }]
-                        }
-                    });
-                } else {
-                    // Check if bottle already exists in store
-                    const existingBottleIndex = storeBottlesData.bottles.findIndex(
-                        b => b.bottle.toString() === bottleId.toString()
-                    );
-
-                    if (existingBottleIndex >= 0) {
-                        // Update existing bottle quantity
-                        updateOperation = this.db.updateOne({
-                            modelName: COLLECTION.AGENCE_STORE_BOTTLES,
-                            filters: { storeId, 'bottles.bottle': bottleId },
-                            updateData: { '$set': { 'bottles.$.number': quantity } }
-                        });
-                    } else {
-                        // Add new bottle to store
-                        updateOperation = this.db.updateOne({
-                            modelName: COLLECTION.AGENCE_STORE_BOTTLES,
-                            filters: { storeId },
-                            updateData: {
-                                conditions: {
-                                    bottles: {
-                                        pushUnique: { bottle: bottleId, number: quantity }
-                                    }
-                                }
-                            }
-                        });
-                    }
-                }
-
-                const { data, status } = await updateOperation;
-
-                if (status === 'error' || !data) {
-                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
-                }
-
-                return resolve(this.resp.getRes(data));
+                // Return success response with store profile data
+                return resolve(this.resp.setCustomRes({
+                    response: this.resp.getRes(storeData),
+                    message: 'Store profile fetched successfully',
+                    field: 'info',
+                }));
             } catch (error) {
-                error.message = `Error in addBottleToStore: ${error.message}`;
+                error.message = 'Error in getStoreProfile:', error.message
                 throw error;
             }
         });
+    }
+
+    addBottleToStore({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+
+            const { userId, storeId, storeCode } = req.authInfo;
+            const { bottleId, newQty } = req.body.params;
+
+            const { data, status } = await this.db.updateOne({
+                modelName: COLLECTION.AGENCE_STORE_BOTTLES,
+                filters: { storeId },
+                updateData: { conditions: { bottles: { pushUnique: { bottle: bottleId, number: newQty } } } },
+                option: { upsert: true },
+                restrictions: this.restrictions,
+            });
+
+            if (status === 'error' || !!!data) {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+            }
+
+            return resolve(this.resp.getRes(data));
+        });
+        // return new Promise(async (resolve, reject) => {
+        //     try {
+        //         const { userId, storeId, role } = req.authInfo;
+        //         const { bottleId, quantity } = req.body.params;
+
+        //         // Validate input
+        //         if (!bottleId || quantity === undefined || quantity < 0) {
+        //             return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Valid bottle ID and quantity are required")));
+        //         }
+
+        //         // Add bottle to store's inventory or update quantity if already exists
+        //         const { data: storeBottlesData, status: storeBottlesStatus } = await this.db.getOne({
+        //             modelName: COLLECTION.AGENCE_STORE_BOTTLES,
+        //             filters: { storeId }
+        //         });
+
+        //         if (storeBottlesStatus === 'error') {
+        //             return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, storeBottlesData)));
+        //         }
+
+        //         let updateOperation;
+
+        //         if (!storeBottlesData) {
+        //             // Create new store bottles document
+        //             updateOperation = this.db.save({
+        //                 modelName: COLLECTION.AGENCE_STORE_BOTTLES,
+        //                 data: {
+        //                     storeId,
+        //                     bottles: [{ bottle: bottleId, number: quantity }]
+        //                 }
+        //             });
+        //         } else {
+        //             // Check if bottle already exists in store
+        //             const existingBottleIndex = storeBottlesData.bottles.findIndex(
+        //                 b => b.bottle.toString() === bottleId.toString()
+        //             );
+
+        //             if (existingBottleIndex >= 0) {
+        //                 // Update existing bottle quantity
+        //                 updateOperation = this.db.updateOne({
+        //                     modelName: COLLECTION.AGENCE_STORE_BOTTLES,
+        //                     filters: { storeId, 'bottles.bottle': bottleId },
+        //                     updateData: { '$set': { 'bottles.$.number': quantity } }
+        //                 });
+        //             } else {
+        //                 // Add new bottle to store
+        //                 updateOperation = this.db.updateOne({
+        //                     modelName: COLLECTION.AGENCE_STORE_BOTTLES,
+        //                     filters: { storeId },
+        //                     updateData: {
+        //                         conditions: {
+        //                             bottles: {
+        //                                 pushUnique: { bottle: bottleId, number: quantity }
+        //                             }
+        //                         }
+        //                     }
+        //                 });
+        //             }
+        //         }
+
+        //         const { data, status } = await updateOperation;
+
+        //         if (status === 'error' || !data) {
+        //             return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+        //         }
+
+        //         return resolve(this.resp.getRes(data));
+        //     } catch (error) {
+        //         error.message = `Error in addBottleToStore: ${error.message}`;
+        //         throw error;
+        //     }
+        // });
     }
 
     updateBottleQuantity({ req, res }) {
@@ -318,19 +404,13 @@ export class StoreService {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Valid bottle ID and quantity are required")));
                 }
 
-                // Check if user can manage bottles
-                if (role !== ROLE.ADMIN && role !== ROLE.SUPER_ADMIN && role !== ROLE.SUPER_ASSISTANT) {
-                    const { data: storeData } = await this.fetchStoreInfo({ storeId });
-                    if (!storeData || storeData.owner.toString() !== userId.toString()) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Unauthorized to manage bottles")));
-                    }
-                }
-
                 // Update bottle quantity
                 const { data, status } = await this.db.updateOne({
                     modelName: COLLECTION.AGENCE_STORE_BOTTLES,
                     filters: { storeId, 'bottles.bottle': bottleId },
-                    updateData: { '$set': { 'bottles.$.number': newQty } }
+                    updateData: { '$set': { 'bottles.$.number': newQty } },
+                    option: { upsert: true },
+                    restrictions: this.restrictions,
                 });
 
                 if (status === 'error' || !data) {
@@ -345,7 +425,30 @@ export class StoreService {
         });
     }
 
-    removeBottleFromStore({ req, res }) {
+    updateAllBottles({ req, res }) {
+        return new Promise(async (resolve, reject) => {
+
+            const { userId, storeId, storeCode } = req.authInfo;
+            const { bottles } = req.body;
+
+            const { data, status } = await this.db.updateOne({
+                modelName: COLLECTION.AGENCE_STORE_BOTTLES,
+                filters: { storeId },
+                updateData: { bottles },
+                option: { upsert: true },
+                restrictions: this.restrictions,
+            });
+
+
+            if (status === 'error' || !!!data) {
+                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+            }
+
+            return resolve(this.resp.getRes(data));
+        });
+    }
+
+    deleteBottleFromStore({ req, res }) {
         return new Promise(async (resolve, reject) => {
             try {
                 const { userId, storeId, role } = req.authInfo;
@@ -354,14 +457,6 @@ export class StoreService {
                 // Validate input
                 if (!bottleId) {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Bottle ID is required")));
-                }
-
-                // Check if user can manage bottles
-                if (role !== ROLE.ADMIN && role !== ROLE.SUPER_ADMIN && role !== ROLE.SUPER_ASSISTANT) {
-                    const { data: storeData } = await this.fetchStoreInfo({ storeId });
-                    if (!storeData || storeData.owner.toString() !== userId.toString()) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Unauthorized to manage bottles")));
-                    }
                 }
 
                 // Remove bottle from store
@@ -394,54 +489,17 @@ export class StoreService {
         return new Promise(async (resolve, reject) => {
             try {
                 const { storeId } = req.authInfo;
-                const { targetStoreId } = req.body.params || { targetStoreId: storeId };
+                const { storeId: targetStoreId } = req.cleanStoreId || { storeId };
 
                 // Validate input
                 if (!targetStoreId) {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Store ID is required")));
                 }
 
-                // Get store bottles with detailed information
-                const { data, status } = await this.db.getManyAg({
-                    modelName: COLLECTION.AGENCE_STORE_BOTTLES,
-                    filters: {
-                        ag: [
-                            {
-                                $match: { storeId: targetStoreId }
-                            },
-                            {
-                                $unwind: {
-                                    path: '$bottles',
-                                    preserveNullAndEmptyArrays: true
-                                }
-                            },
-                            {
-                                $lookup: {
-                                    from: COLLECTION.BOTTLES,
-                                    localField: 'bottles.bottle',
-                                    foreignField: '_id',
-                                    as: 'bottleDetails'
-                                }
-                            },
-                            {
-                                $unwind: {
-                                    path: '$bottleDetails',
-                                    preserveNullAndEmptyArrays: true
-                                }
-                            },
-                            {
-                                $project: {
-                                    _id: 0,
-                                    number: '$bottles.number',
-                                    bottle: '$bottleDetails'
-                                }
-                            }
-                        ]
-                    },
-                    restrictions: this.restrictions
-                });
+                // Fetch store bottles only
+                const { data, status } = await this.fetchStoreBottles({ storeId: targetStoreId, restrictions: { bottles: 1 } });
 
-                if (status === 'error') {
+                if (status === 'error' || !data) {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
                 }
 
@@ -450,37 +508,61 @@ export class StoreService {
                 error.message = `Error in getStoreBottles: ${error.message}`;
                 throw error;
             }
+            // const { data, status } = await this.db.getManyAg({
+            //     modelName: COLLECTION.AGENCE_STORES,
+            //     filters: {
+            //         ag: [
+            //             {
+            //                 $match: { _id: storeId || agencyId } // Match the store by ID
+            //             },
+            //             {
+            //                 $unwind: { // Unwind the bottles array
+            //                     path: '$bottles',
+            //                     preserveNullAndEmptyArrays: true // Preserve the document if there are no bottles
+            //                 }
+            //             },
+            //             {
+            //                 $lookup: {
+            //                     from: COLLECTION.BOTTLES, // Joining with the bottles collection
+            //                     localField: 'bottles.bottle', // The field that contains the ObjectId reference
+            //                     foreignField: '_id', // The field in the bottles model that matches
+            //                     as: 'bottleDetails' // The resulting field that will hold matched bottle details
+            //                 }
+            //             },
+            //             {
+            //                 $unwind: { // Unwind to flatten bottleDetails array
+            //                     path: '$bottleDetails',
+            //                     preserveNullAndEmptyArrays: true // Keep the document if no details were found
+            //                 }
+            //             },
+            //             {
+            //                 // Project only the required fields: the number and the detailed information of the bottle
+            //                 $project: {
+            //                     _id: 0, // Exclude the store _id from the output, if desired
+            //                     number: '$bottles.number', // Include the original number from the bottles array
+            //                     bottle: '$bottleDetails' // Include the full details of the bottle
+            //                 }
+            //             }
+            //         ]
+            //     },
+            //     restrictions: this.restrictions,
+            // });
         });
     }
 
-    addAssistant({ req, res }) {
+    addAssistantToStore({ req, res }) {// use by admins
         return new Promise(async (resolve, reject) => {
             try {
-                const { userId, storeId, role } = req.authInfo;
+                const { userId, storeId, storeCode, role } = req.authInfo;
                 const assistantData = req.cleanData; // Validated assistant data from middleware
 
-                // Check if user can add assistants (store owner or super users)
-                if (role !== ROLE.SUPER_ADMIN && role !== ROLE.SUPER_ASSISTANT) {
-                    const { data: storeData } = await this.fetchStoreInfo({ storeId });
-                    if (!storeData || storeData.owner.toString() !== userId.toString()) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Unauthorized to add assistants")));
-                    }
-                }
-
                 // Auto-generate a password
-                assistantData.password = (this.utils.generateRandomString({ type: 'character', length: 8 })).toUpperCase();
+                assistantData.password = this.utils.generateRandomString({ type: 'character', length: 8 });
 
                 // Set role and store data
                 assistantData.role = ROLE.ASSISTANT;
-                assistantData.storeId = storeId;
-
-                // Generate store code if needed
-                if (!assistantData.storeCode) {
-                    const { data: storeData } = await this.fetchStoreInfo({ storeId });
-                    if (storeData) {
-                        assistantData.storeCode = storeData.storeCode;
-                    }
-                }
+                assistantData.storeId = storeId || assistantData.storeId;
+                assistantData.storeId = storeCode || assistantData.storeCode;
 
                 // Save the assistant to the database
                 const { data, status } = await this.db.save({
@@ -492,62 +574,63 @@ export class StoreService {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
                 }
 
-                // Create a copy without the password to return
-                const assistantResponse = { ...data.toObject() };
-                delete assistantResponse.password;
+                // log the activity
+                req.body.backAction = req.body.backAction || 'addAssistantToStore';
+                await super.logActivity({ data: req.cleanData, req })
 
-                return resolve(this.resp.getRes(assistantResponse));
+                return resolve(this.resp.getRes(data));
             } catch (error) {
-                error.message = `Error in addAssistant: ${error.message}`;
+                error.message = `Error in addAssistantToStore: ${error.message}`;
                 throw error;
             }
         });
     }
 
-    removeAssistant({ req, res }) {
+    deleteAssitantFromStore({ req, res }) {
         return new Promise(async (resolve, reject) => {
             try {
                 const { userId, storeId, role } = req.authInfo;
-                const { assistantId } = req.body.params;
+                const { userId: assistantId } = req.cleanUserId;
 
                 // Validate input
                 if (!assistantId) {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Assistant ID is required")));
                 }
 
-                // Check if user can remove assistants
-                if (role !== ROLE.SUPER_ADMIN && role !== ROLE.SUPER_ASSISTANT) {
-                    const { data: storeData } = await this.fetchStoreInfo({ storeId });
-                    if (!storeData || storeData.owner.toString() !== userId.toString()) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Unauthorized to remove assistants")));
-                    }
-                }
+                // // Check if assistant belongs to the store
+                // const { data: assistantData, status: assistantStatus } = await this.db.getOne({
+                //     modelName: COLLECTION.AGENCE_ADMIN,
+                //     filters: { _id: assistantId }
+                // });
 
-                // Check if assistant belongs to the store
-                const { data: assistantData, status: assistantStatus } = await this.db.getOne({
-                    modelName: COLLECTION.AGENCE_ADMIN,
-                    filters: { _id: assistantId }
-                });
+                // if (assistantStatus === 'error' || !assistantData) {
+                //     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Assistant not found")));
+                // }
 
-                if (assistantStatus === 'error' || !assistantData) {
-                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Assistant not found")));
-                }
-
-                if (assistantData.storeId.toString() !== storeId.toString()) {
-                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "This assistant does not belong to your store")));
-                }
+                // if (assistantData.storeId.toString() !== storeId.toString()) {
+                //     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "This assistant does not belong to your store")));
+                // }
 
                 // Delete the assistant
                 const { data, status } = await this.db.deleteOne({
                     modelName: COLLECTION.AGENCE_ADMIN,
-                    filters: { _id: assistantId }
+                    filters: { _id: assistantId, storeId }
                 });
 
                 if (status === 'error' || !data) {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
                 }
 
-                return resolve(this.resp.getRes(data));
+                // log the activity
+                req.body.backAction = req.body.backAction || 'deleteAssitantFromStore';
+                await super.logActivity({ data: req.cleanUserId, req })
+
+                // Return success response with store profile data
+                return resolve(this.resp.setCustomRes({
+                    response: this.resp.getRes(data),
+                    message: 'Assistant deleted',
+                    field: 'info',
+                }));
             } catch (error) {
                 error.message = `Error in removeAssistant: ${error.message}`;
                 throw error;
@@ -555,11 +638,11 @@ export class StoreService {
         });
     }
 
-    getStoreAssistants({ req, res }) {
+    getStoreAssistants({ req, res }) { // use by admins and supers
         return new Promise(async (resolve, reject) => {
             try {
                 const { storeId } = req.authInfo;
-                const { targetStoreId } = req.body.params || { targetStoreId: storeId };
+                const { storeId: targetStoreId } = req.cleanStoreId || { storeId };
 
                 // Validate input
                 if (!targetStoreId) {
@@ -575,8 +658,7 @@ export class StoreService {
                     },
                     restrictions: {
                         ...this.restrictions,
-                        password: 0,
-                        storeCode: 0
+                        password: 0
                     }
                 });
 
@@ -592,34 +674,19 @@ export class StoreService {
         });
     }
 
-    addDeliveryAgentToStore({ req, res }) {
+    requestAgentInStore({ req, res }) {
         return new Promise(async (resolve, reject) => {
             try {
                 const { userId, storeId, role } = req.authInfo;
-                const { agentId } = req.body.params;
+                const { storeId: agencyId, agentId } = req.body.params;
+                const isAgent = role === ROLE.DELIVERY_AGENT;
 
-                // Check if user has permission (Admin, owner or super users)
-                if (role !== ROLE.ADMIN && role !== ROLE.SUPER_ADMIN && role !== ROLE.SUPER_ASSISTANT) {
-                    const { data: storeData } = await this.fetchStoreInfo({ storeId });
-                    if (!storeData || storeData.owner.toString() !== userId.toString()) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Unauthorized to add delivery agents")));
-                    }
-                }
-
-                // Check if agent exists
-                const { data: agentData, status: agentStatus } = await this.db.getOne({
-                    modelName: COLLECTION.DELIVERY_AGENT,
-                    filters: { _id: agentId }
-                });
-
-                if (agentStatus === 'error' || !agentData) {
-                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Delivery agent not found")));
-                }
+                const requestPayload = isAgent ? { storeId: agencyId, agentId: userId } : { storeId, agentId };
 
                 // Check if agent is already linked to this store
                 const { data: existingLink, status: linkStatus } = await this.db.getOne({
                     modelName: COLLECTION.AGENCE_STORE_DELIVERY_AGENT,
-                    filters: { storeId, agentId }
+                    filters: requestPayload
                 });
 
                 if (linkStatus === 'error') {
@@ -630,22 +697,10 @@ export class StoreService {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Agent already added to this store")));
                 }
 
-                // Add agent to store
-                const logInfo = JSON.stringify({
-                    action: 'Direct Addition',
-                    userId,
-                    timestamp: new Date()
-                });
-
                 const { data, status } = await this.db.save({
                     modelName: COLLECTION.AGENCE_STORE_DELIVERY_AGENT,
-                    data: {
-                        storeId,
-                        agentId,
-                        status: AGENT_STATUS_IN_STORE.ACTIVE,
-                        roleRequesting: role,
-                        logInfo
-                    }
+                    data: { ...requestPayload, roleRequesting: role },
+                    restrictions: this.restrictions,
                 });
 
                 if (status === 'error' || !data) {
@@ -660,13 +715,14 @@ export class StoreService {
         });
     }
 
-    getStoreDeliveryAgents({ req, res }) {
+    getStoresAgentsLinks({ req, res }) {
         return new Promise(async (resolve, reject) => {
             try {
-                const { storeId } = req.authInfo;
-                const { status, targetStoreId } = req.body.params || {};
+                const { userId, storeId, role } = req.authInfo;
+                const { status, storeId: targetStoreId } = req.body.params;
 
-                const storeIdToUse = targetStoreId || storeId;
+                const storeIdToUse = storeId || targetStoreId;
+                const isAgent = role === ROLE.DELIVERY_AGENT;
 
                 // Validate input
                 if (!storeIdToUse) {
@@ -675,19 +731,24 @@ export class StoreService {
 
                 // Build filters
                 const filters = {
-                    storeId: storeIdToUse,
-                    ...(status ? { status } : {})
+                    ...(status ? { status } : {}),
+                    ...(isAgent ? { agentId: userId } : { storeId: storeIdToUse }),
                 };
+
+                const refs = isAgent ? [{
+                    path: 'storeId',
+                    select: '-storeCode -owner -totalCashin -totalCashout'
+                }] : [{
+                    path: 'agentId',
+                    select: '-agreeToTerms -paymentNumber -notchRecipientId -totalCashin -totalCashout'
+                }]
 
                 // Get store agents with agent details
                 const { data, status: fetchStatus } = await this.db.getManyWithRefs({
                     modelName: COLLECTION.AGENCE_STORE_DELIVERY_AGENT,
                     filters,
-                    restrictions: { ...this.restrictions, logInfo: 0 },
-                    refs: {
-                        path: 'agentId',
-                        select: 'name email phone profilePicture rating'
-                    }
+                    restrictions: this.restrictions,
+                    refs
                 });
 
                 if (fetchStatus === 'error') {
@@ -702,7 +763,7 @@ export class StoreService {
         });
     }
 
-    updateAgentStatus({ req, res }) {
+    changeAgentStatusInStore({ req, res }) {
         return new Promise(async (resolve, reject) => {
             try {
                 const { userId, role, storeId } = req.authInfo;
@@ -710,7 +771,7 @@ export class StoreService {
 
                 // Validate input
                 if (!agentLinkId || !newStatus || !Object.values(AGENT_STATUS_IN_STORE).includes(newStatus)) {
-                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Valid agent link ID and status are required")));
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Valid agent link ID and/or status are required")));
                 }
 
                 // Get the existing link
@@ -724,22 +785,18 @@ export class StoreService {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Agent link not found")));
                 }
 
-                // Check if user has permission to update status
-                if (role !== ROLE.SUPER_ADMIN && role !== ROLE.SUPER_ASSISTANT) {
-                    const isStoreOwner = await this.isStoreOwner(userId, linkData.storeId);
-                    if (!isStoreOwner && role !== ROLE.ADMIN) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Unauthorized to update agent status")));
-                    }
+                const isBlocking = newStatus === AGENT_STATUS_IN_STORE.BLOCKED;
+                const isAgentRequest = linkData.roleRequesting === ROLE.DELIVERY_AGENT;
+
+                const canUpdate = {
+                    [ROLE.ADMIN]: isBlocking ? true : isAgentRequest ? true : false,
+                    [ROLE.DELIVERY_AGENT]: isBlocking ? true : isAgentRequest ? false : true,
+                    [undefined]: false,
                 }
 
-                // Log the status change
-                const logInfo = JSON.stringify({
-                    action: 'Status Change',
-                    oldStatus: linkData.status,
-                    newStatus,
-                    userId,
-                    timestamp: new Date()
-                });
+                if (!canUpdate[role]) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'You are not authorized to update this agent status')));
+                }
 
                 // Update the status
                 const { data, status } = await this.db.updateOne({
@@ -748,14 +805,19 @@ export class StoreService {
                     updateData: {
                         status: newStatus,
                         logInfo
-                    }
+                    },
+                    restrictions: this.restrictions,
                 });
 
                 if (status === 'error' || !data) {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
                 }
 
-                return resolve(this.resp.getRes(data));
+                // log the activity
+                req.body.backAction = req.body.backAction || 'changeAgentStatusInStore';
+                await super.logActivity({ data: { agentLinkId, newStatus }, req })
+
+                return resolve(this.resp.getRes('Agent request status was successfully updated.'));
             } catch (error) {
                 error.message = `Error in updateAgentStatus: ${error.message}`;
                 throw error;

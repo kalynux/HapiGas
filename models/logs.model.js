@@ -10,6 +10,10 @@ const logsSchema = new mongoose.Schema({
     actionerRole: {
         type: String,
     },
+    actionerStore: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: COLLECTION.AGENCE_STORES
+    },
     action: {
         type: String,
     },
