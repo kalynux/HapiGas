@@ -170,6 +170,10 @@ export const agentSchema = z
             .regex(simplePassRegex),
         address: z.string(),
         cardId: z.string(),
+        delivery_fee: z.object({
+            starndard: z.number(),
+            express: z.number(),
+        })
     })
     .partial({
         nickName: true,

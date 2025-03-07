@@ -127,7 +127,5 @@ export class UserService {
                 restrictions: { _id: 1 },
             });
         })
-
-
     }
 }

@@ -1048,3 +1048,21 @@ Context: undefined
 Message: Cannot do exclusion on field __v in inclusion projection
 From: NO SOUREC WAS SET
 ----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-07T00:23:29.270Z - 
+Message: MongooseServerSelectionError: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+From: MongooseServerSelectionError: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+    at _handleConnectionErrors (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\connection.js:875:11)
+    at NativeConnection.openUri (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\connection.js:826:11)
+    at async MongoConnect.mongoose (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/config/dbConfigs/connect.mongo.js:15:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-07T00:40:11.491Z - 
+Message: MongooseServerSelectionError: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+From: MongooseServerSelectionError: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+    at _handleConnectionErrors (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\connection.js:875:11)
+    at NativeConnection.openUri (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\connection.js:826:11)
+    at async MongoConnect.mongoose (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/config/dbConfigs/connect.mongo.js:15:13)
+----------------------------------------------------------------------

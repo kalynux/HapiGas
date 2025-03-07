@@ -23,7 +23,7 @@ class MongoConnect {
             // console.log('Connected to MongoDB successfully!');
         } catch (error) {
             console.error('Error connecting to MongoDB:', error.message);
-            throw new Error(error)
+            throw error
         }
     }
 
@@ -51,3 +51,10 @@ class MongoConnect {
 const dbConnection = new MongoConnect()
 
 export default dbConnection
+
+/**
+ * To start the mongo db service,
+ * Press "Win" + "R", type "services.msc", and press "Enter".
+ * In the Services window, locate the "MongoDB service" (it might be named something like "MongoDB Server" or similar).
+ * Right-click on it and select Start.
+ */

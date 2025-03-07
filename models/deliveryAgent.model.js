@@ -60,6 +60,17 @@ const deliveryAgentSchema = new mongoose.Schema(
             type: String,
             required: true,
         },
+        delivery_fee: {
+            standard: {
+                type: Number,
+                default: 500,
+                min: 1
+            },
+            express: {
+                type: Number,
+                min: 1
+            },
+        },
         ratings: {
             type: Number,
             default: 0,

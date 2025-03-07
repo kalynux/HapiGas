@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
-import { COLLECTION } from "../constants/db.constant";
-import { Common } from "../services/common.service";
+import { COLLECTION } from "../constants/db.constant.js";
+import { Common } from "../services/common.service.js";
 
 
 const logsSchema = new mongoose.Schema({
