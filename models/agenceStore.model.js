@@ -12,8 +12,8 @@ const agenceStoreSchema = new mongoose.Schema({
         unique: true,
     },
     description: String,
-    logo: String,
-    banner: String,
+    logo: [String],
+    banner: [String],
     address: {
         type: String,
         required: true,

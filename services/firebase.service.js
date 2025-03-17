@@ -39,8 +39,8 @@ export default class FirebaseService extends GoogleService {
             const deCodedName = decodeURIComponent(fileName)
             return deCodedName;
         } catch (error) {
-            console.error("Invalid URL provided:", error);
-            throw new Error(`Error Getting filename: ${error.message}`);
+            error.message = `Error getFilePathFromUrl: ${error.message}`;
+            throw error;
         }
     }
 
@@ -63,8 +63,9 @@ export default class FirebaseService extends GoogleService {
             console.log('Got URL:', downloadUrl);
             return downloadUrl;
         } catch (error) {
-            console.log({ 'ERROR GETTING URL': error });
-            throw new Error(`Error storing file: ${error.message}`);
+
+            error.message = `Error storeFile: ${error.message}`;
+            throw error;
         }
     }
 
@@ -84,8 +85,6 @@ export default class FirebaseService extends GoogleService {
             const storageRefOld = ref(this.storageBucket, oldFilePath);
             await deleteObject(storageRefOld);
 
-            console.log(`Successfully deleted old file: ${oldFilePath}`);
-
             // Store the new file and construct new file name
             const timestamp = Date.now();
             const newFileName = `image_${timestamp}_${newFile.originalname}`;
@@ -103,12 +102,11 @@ export default class FirebaseService extends GoogleService {
             const snapShot = await uploadBytesResumable(newStorageRef, newFile.buffer, metadata);
             const downloadUrl = await this.getUrl(snapShot);
 
-            console.log('Got new URL:', downloadUrl);
             return downloadUrl;
 
         } catch (error) {
-            console.log({ 'ERROR UPDATING FILE': error });
-            throw new Error(`Error updating file: ${error.message}`);
+            error.message = `Error updateFile: ${error.message}`;
+            throw error;
         }
     }
 
@@ -125,8 +123,8 @@ export default class FirebaseService extends GoogleService {
             return { success: true, message: `Successfully deleted: ${filePath}` };
 
         } catch (error) {
-            console.log({ 'ERROR DELETING FILE': error });
-            throw new Error(`Error deleting file: ${error.message}`);
+            error.message = `Error deleteFile: ${error.message}`;
+            throw error;
         }
     }
 
@@ -144,10 +142,10 @@ export default class FirebaseService extends GoogleService {
             // Wait for all deletion promises to complete
             await Promise.all(deletePromises);
 
-            console.log(`Successfully deleted all files in folder: ${folderPath}`);
             return { success: true, message: `Successfully deleted: ${folderPath}` };
         } catch (error) {
-            console.error('Error deleting files:', error);
+            error.message = `Error deleteAllFilesInFolder: ${error.message}`;
+            throw error;
         }
     }
 }

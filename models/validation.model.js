@@ -20,6 +20,8 @@ const phoneValidationSchema = z.string()
         }
     }, 'Invalid phone number.');
 
+const objectIdValidationSchema = z.string().regex(/^[0-9a-fA-F]{24}$/, 'Invalid ObjectId format.');
+
 export const adminLoginSchema = z
     .object({
         primaryPhone: phoneValidationSchema,
@@ -239,7 +241,7 @@ export const agenceAdminSchema = z
         firstName: z.string().min(3).max(30),
         lastName: z.string().min(3).max(30),
         email: z.string().email(),
-        storeId: z.string(),
+        storeId: objectIdValidationSchema,
         storeCode: z.string(),
         primaryPhone: phoneValidationSchema,
         paymentNumber: phoneValidationSchema,
@@ -453,7 +455,7 @@ export const newBottleSchema = z
 
 export const updateBottleSchema = z
     .object({
-        bottleId: z.string(),
+        bottleId: objectIdValidationSchema,
         type: z.string(),
         brand: z.string(),
         size: z.number(),
@@ -488,15 +490,129 @@ export const updateBottleSchema = z
 
 export const bottleIdSchema = z
     .object({
-        bottleId: z.string(),
+        bottleId: objectIdValidationSchema,
+    });
+
+export const newStoreSchema = z
+    .object({
+        name: z.string().min(1, { message: "Name is required" }), // Required
+        storeCode: z.string().min(1, { message: "Store code is required" }), // Required
+        description: z.string().optional(), // Optional
+        logo: z.array(z.string()).optional(), // Optional
+        banner: z.array(z.string()).optional(), // Optional
+        address: z.string().min(1, { message: "Address is required" }), // Required
+        location: z.object({
+            longitude: z.number(),
+            latitude: z.number(),
+        }).optional(), // Optional
+        contactNumber: z.string().optional(), // Optional
+        website: z.string().optional(), // Optional
+        facebook: z.string().optional(), // Optional
+        openingHours: z.array(
+            z.object({
+                day: z.string(),
+                open: z.string(),
+                close: z.string(),
+            })
+        ).optional(), // Optional
+        servicesOffered: z.array(z.string()).optional(), // Optional
+        paymentMethods: z.array(z.string()).optional(), // Optional
+        owner: z.string().optional(), // Optional (assuming it's an ObjectId as a string)
+    })
+    .transform((data) => {
+        // Remove fields with `undefined` values
+        const cleanedData = Object.fromEntries(
+            Object.entries(data).filter(([_, value]) => value !== undefined)
+        );
+        return cleanedData;
+    });
+
+export const storeOwnerSchema = z
+    .object({
+        firstName: z.string().min(3).max(30),
+        lastName: z.string().min(3).max(30),
+        email: z.string().email(),
+        primaryPhone: phoneValidationSchema,
+        paymentNumber: phoneValidationSchema,
+        otherPhones: z.array(phoneValidationSchema),
+        whatsapp: phoneValidationSchema,
+        region: z.string(),
+        agreeToTerms: z.boolean().refine((value) => value === true, {
+            message: 'You must agree to our terms and conditions to proceed.',
+        }),
+        role: z.string().toUpperCase(),
+        password: z
+            .string()
+            .min(4)
+            .max(16)
+            .regex(complexPassRegex),
+        address: z.string(),
+        bio: z.string().min(3).max(200),
+        cardId: z.string(),
+    })
+    .partial({
+        email: true,
+        paymentNumber: true,
+        otherPhones: true,
+        whatsapp: true,
+        bio: true
+    });
+
+export const updateStoreSchema = z
+    .object({
+        storeId: objectIdValidationSchema,
+        name: z.string(),
+        storeCode: z.string(),
+        description: z.string(),
+        logo: z.array(z.string()),
+        banner: z.array(z.string()),
+        address: z.string(),
+        location: z.object({
+            longitude: z.number(),
+            latitude: z.number(),
+        }),
+        contactNumber: z.string(),
+        website: z.string(),
+        facebook: z.string(),
+        openingHours: z.array(
+            z.object({
+                day: z.string(),
+                open: z.string(),
+                close: z.string(),
+            })
+        ),
+        servicesOffered: z.array(z.string()),
+        paymentMethods: z.array(z.string()),
+        // imagesToReplace: z.array(
+        //     z.object({
+        //         index: z.number(),
+        //         url: z.string(),
+        //     })
+        // ),
+        replaceBanner: z.boolean(),
+        replaceLogo: z.boolean(),
+    })
+    .partial()
+    .merge(z.object({ storeId: objectIdValidationSchema }))
+    .transform((data) => {
+        // Remove fields with `undefined` and null values
+        const cleanedData = Object.fromEntries(
+            Object.entries(data).filter(([_, value]) => !!value)
+        );
+        return cleanedData;
+    });
+
+export const storeIdSchema = z
+    .object({
+        storeId: objectIdValidationSchema,
     });
 
 export const newOrderSchema = z
     .object({
-        storeId: z.string(),
-        agentId: z.string(),
+        storeId: objectIdValidationSchema,
+        agentId: objectIdValidationSchema,
         orderItems: z.array(z.object({
-            gasBottleId: z.string(),
+            gasBottleId: objectIdValidationSchema,
             quantity: z.number(),
             service_fee: z.number(),
             delivery_fee: z.number(),
@@ -511,11 +627,11 @@ export const newOrderSchema = z
 
 export const updateOrderSchema = z
     .object({
-        orderId: z.string(),
-        storeId: z.string(),
-        agentId: z.string(),
+        orderId: objectIdValidationSchema,
+        storeId: objectIdValidationSchema,
+        agentId: objectIdValidationSchema,
         orderItems: z.array(z.object({
-            gasBottleId: z.string(),
+            gasBottleId: objectIdValidationSchema,
             quantity: z.number(),
             service_fee: z.number(),
             delivery_fee: z.number(),
@@ -533,11 +649,11 @@ export const updateOrderSchema = z
 
 export const changeOrderStatusSchema = z
     .object({
-        orderId: z.string(),
+        orderId: objectIdValidationSchema,
         newStatus: z.string(),
         userOrderCode: z.number(),
         storeOrderCode: z.number(),
-        agentId: z.string(),
+        agentId: objectIdValidationSchema,
     })
     .partial({
         userOrderCode: true,
@@ -563,7 +679,7 @@ export const paymentSchema = z
 
 export const newTicketSchema = z
     .object({
-        agencyId: z.string(),
+        agencyId: objectIdValidationSchema,
         subject: z.string().min(3).max(50),
         description: z.string().min(50).max(360),
         status: z.string(),
@@ -580,7 +696,7 @@ export const newTicketSchema = z
 
 export const updateTicketSchema = z
     .object({
-        ticketId: z.string(),
+        ticketId: objectIdValidationSchema,
         subject: z.string().min(3).max(50),
         description: z.string().min(50).max(360),
         status: z.string(),

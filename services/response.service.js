@@ -1,7 +1,7 @@
 import errorHandler from '../managers/error.manager.js';
 
 export class Resp {
-    constructor() {}
+    constructor() { }
 
     getRes(message = 'how are you?') {
         const result = {
@@ -15,6 +15,7 @@ export class Resp {
     getError(from = 'unknown', ref = 'unknown', error) {
         !!error && errorHandler.logErrorsToFile(error);
         const result = errorHandler.getErrorByRef(from, ref);
+        if (typeof error === 'string') result.message = error;
         return result;
     }
 

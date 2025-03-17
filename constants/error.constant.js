@@ -561,6 +561,11 @@ const errors = {
             message: 'You are not allowed to add bottles, please contact our support team if this is not suppose to happen.',
             code: 'PERM133',
         },
+        addStore: {
+            status: 403,
+            message: 'You are not allowed to create a store, please contact our support team if this is not suppose to happen.',
+            code: 'PERM134',
+        },
     },
     orderStatus: {
         pending: {

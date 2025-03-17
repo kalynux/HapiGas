@@ -3,23 +3,23 @@ import dotenv from 'dotenv';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import helmet from 'helmet';
-import { authRoute } from './routes/auth.route.js';
 import fs from 'fs';
 import https from 'https';
 import path from 'path';
 // import bodyParser from 'body-parser';
 import Limiter from './middlewares/limiter.midware.js';
-import { MongoSanitizer, Sanitizer } from './middlewares/sanitisers.midware.js';
 import errorHandler from './managers/error.manager.js';
-import { paymentRoute } from './routes/payment.route.js';
 import exRate from './managers/currency.manager.js';
+import { MongoSanitizer, Sanitizer } from './middlewares/sanitisers.midware.js';
+import { authRoute } from './routes/auth.route.js';
+import { paymentRoute } from './routes/payment.route.js';
 import { userRoute } from './routes/user.route.js';
-import MidErrorHandler from "./middlewares/error.midware.js";
 import { bottleRoute } from "./routes/bottle.route.js";
 import { orderRoute } from "./routes/order.route.js";
 import { requestRoute } from "./routes/request.route.js";
 import { ticketRoute } from "./routes/ticket.route.js";
-// import { storeRoute } from "./routes/store.route.js";
+import { storeRoute } from "./routes/store.route.js";
+import midErrorHandler from "./middlewares/error.midware.js";
 
 dotenv.config();
 
@@ -28,6 +28,23 @@ const PORT = process.env.PORT || 8900;
 const version = process.env.version || 'v1'
 const allSource = '0.0.0.0';
 const allowedOrigins = [process.env.CLIENT_URL, 'https://localhost'];
+
+
+// HANDLE ERROR // HANDLE ERROR // HANDLE ERROR
+// handle uncaught async exceptions
+process.on('unhandledRejection', (err) => {
+    console.log('REJECTION_ERROR : ' + err.message);
+    errorHandler.logErrorsToFile(err);
+});
+
+// handle uncaught sync exceptions
+process.on('uncaughtException', (err) => {
+    console.log('EXCEPTION_ERROR : ' + err.message);
+    errorHandler.logErrorsToFile(err);
+    // server.close(() => {
+    //     process.exit(1);
+    // });
+});
 
 app.use(cookieParser());
 // app.use(helmet());
@@ -81,13 +98,14 @@ app.use((req, res, next) => {
     next();
 });
 
+
 // endPoints :::: V1 API
 app.use('/api/v1', authRoute);
 app.use('/api/v1', bottleRoute);
 app.use('/api/v1', orderRoute);
 app.use('/api/v1', paymentRoute);
 app.use('/api/v1', requestRoute);
-// app.use('/api/v1', storeRoute);
+app.use('/api/v1', storeRoute);
 app.use('/api/v1', ticketRoute);
 app.use('/api/v1', userRoute);
 // app.use('/api/v1', preferenceRoute);
@@ -112,18 +130,25 @@ app.use('/isup', (req, res) => {
 //     cronManager.everyDay(exRate.getCredits(5000, "XAF"))
 // })
 
-// start server
-const server = app.listen(PORT, allSource, () => {
+
+
+
+// handle thrown errors 
+app.use(midErrorHandler);
+
+// START SERVER // START SERVER // START SERVER
+app.listen(PORT, allSource, () => {
     console.log(`Server is running at http://localhost:${PORT}`);
 });
 
-// SSL options settings
+
+// START SSL SERVER // START SSL SERVER // START SSL SERVER
+// ssl options settings
 // const options = {
 //     key: fs.readFileSync('./ssl/cert.key'),
 //     cert: fs.readFileSync('./ssl/cert.crt'),
 // };
 
-// start secure server
 // const server = https.createServer(options, app).listen(PORT, () => {
 //     console.log(`🔒 Server 🗝️ is running at https://localhost:${PORT}`);
 // });
@@ -141,26 +166,3 @@ const server = app.listen(PORT, allSource, () => {
 //     console.log('MEMERY DIAGONATION END');
 //     console.log('MEMERY DIAGONATION END');
 // }, 10000); // Log every 10 seconds
-
-// handle uncaught async exceptions
-process.on('unhandledRejection', (err) => {
-    console.log('ERROR : ' + err.message);
-    console.log('shutting the server for handling uncaught rejection');
-    errorHandler.logErrorsToFile(err);
-    server.close(() => {
-        process.exit(1);
-    });
-});
-
-// handle uncaught sync exceptions
-process.on('uncaughtException', (err) => {
-    console.log('ERROR : ' + err.message);
-    console.log('shutting the server for handling uncaught exception');
-    errorHandler.logErrorsToFile(err);
-    server.close(() => {
-        process.exit(1);
-    });
-});
-
-// handle thrown errors 
-app.use(MidErrorHandler);

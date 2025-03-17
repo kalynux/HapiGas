@@ -16,6 +16,8 @@ export async function addOrdersEnd(req, res, next) {
     const order = new OrderService();
     order.addOrders({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 
@@ -23,6 +25,8 @@ export async function updateOrdersEnd(req, res, next) {
     const order = new OrderService();
     order.updateOrders({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 
@@ -30,6 +34,8 @@ export async function deleteOrdersEnd(req, res, next) {
     const order = new OrderService();
     order.deleteOrders({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 
@@ -38,6 +44,8 @@ export async function getMyOrdersEnd(req, res, next) {
     const order = new OrderService();
     order.getMyOrders({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 
@@ -46,6 +54,8 @@ export async function getMyOrderHistoryEnd(req, res, next) {
     const order = new OrderService();
     order.getMyOrderHistory({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 
@@ -54,6 +64,8 @@ export async function getStoreOrdersEnd(req, res, next) {
     const order = new OrderService();
     order.getStoreOrders({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 
@@ -62,6 +74,8 @@ export async function getStoreOrderHistoryEnd(req, res, next) {
     const order = new OrderService();
     order.getStoreOrderHistory({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 
@@ -70,6 +84,8 @@ export async function getAgentOrdersEnd(req, res, next) {
     const order = new OrderService();
     order.getAgentOrders({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 
@@ -78,6 +94,8 @@ export async function getAgentOrderHistoryEnd(req, res, next) {
     const order = new OrderService();
     order.getAgentOrderHistory({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 
@@ -85,6 +103,8 @@ export async function changeOrderStatusEnd(req, res, next) {
     const order = new OrderService();
     order.changeOrderStatus({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 
@@ -92,6 +112,8 @@ export async function getTotalAmountForStoreEnd(req, res, next) {
     const order = new OrderService();
     order.getTotalAmountForStore({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 
@@ -99,6 +121,8 @@ export async function getTotalAmountForAgentEnd(req, res, next) {
     const order = new OrderService();
     order.getTotalAmountForAgent({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 
@@ -106,6 +130,8 @@ export async function getAllOrdersEnd(req, res, next) {
     const order = new OrderService();
     order.getAllOrders({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 };
 
@@ -113,6 +139,8 @@ export async function countOrdersEnd(req, res, next) {
     const order = new OrderService();
     order.countOrders({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 };
 
@@ -124,5 +152,7 @@ export async function reAssignOrderEnd(req, res, next) {
     const order = new OrderService();
     order.reAssignOrder({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 };

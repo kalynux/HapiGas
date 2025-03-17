@@ -18,6 +18,8 @@ export async function registerEnd(req, res, next) {
         if (res.local) res.set(res.local.name, res.local.token);
         if (res.access) res.cookie(res.access.name, res.access.token, res.access.props);
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 
@@ -27,6 +29,8 @@ export async function loginEnd(req, res) {
         if (res.local) res.set(res.local.name, res.local.token);
         if (res.access) res.cookie(res.access.name, res.access.token, res.access.props);
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 
@@ -36,6 +40,8 @@ export async function authEnd(req, res) {
         if (res.local) res.set(res.local.name, res.local.token);
         if (res.access) res.cookie(res.access.name, res.access.token, res.access.props);
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 

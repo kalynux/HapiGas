@@ -31,8 +31,8 @@ export function checkUserLoginInfo(req, res, next) {
                 field: 'errors',
             })
         );
-    }
-}
+    };
+};
 
 export function checkUserInfo(req, res, next) {
     const { success, data, error } = validation.zIsValidRegistrationInput(
@@ -53,8 +53,8 @@ export function checkUserInfo(req, res, next) {
                 field: 'errors',
             })
         );
-    }
-}
+    };
+};
 
 export function checkUserUpdateInfo(req, res, next) {
     const { success, data, error } = validation.zIsValidUserUpdateInput(
@@ -73,8 +73,8 @@ export function checkUserUpdateInfo(req, res, next) {
                 field: 'errors',
             })
         );
-    }
-}
+    };
+};
 
 export function checkSocialUserInfo(req, res, next) {
     const { success, data, error } = validation.zIsValidRegistrationInput(
@@ -96,12 +96,10 @@ export function checkSocialUserInfo(req, res, next) {
             })
         );
     }
-}
+};
 
 // BOTTLES
 export function checkBottleInfo(req, res, next) {
-    console.log("// BODY ///// BODY ///// BODY ////// BODY //")
-    console.log(req.body)
     const isNewBottle = req.body.backAction == "addBottles";
 
     req.body.size = req.body.size ? Number(req.body.size) : undefined;
@@ -127,8 +125,9 @@ export function checkBottleInfo(req, res, next) {
                 field: 'errors',
             })
         );
-    }
-}
+    };
+};
+
 export function checkBottleIdInfo(req, res, next) {
     const { success, data, error } = validation.zIsValidBottleIdInput(req.body.params);
 
@@ -143,9 +142,85 @@ export function checkBottleIdInfo(req, res, next) {
                 field: 'errors',
             })
         );
-    }
-}
+    };
+};
 
+// STORES
+export function checkStoreInfo(req, res, next) {
+
+    const isNewStore = req.body.backAction === "addStore";
+
+    // Parse and clean store data
+    req.body.params = req.body.params ? JSON.parse(req.body.params) : isNewStore ? {} : undefined;
+    req.body.location = req.body.location ? JSON.parse(req.body.location) : isNewStore ? {} : undefined;
+    req.body.paymentMethods = req.body.paymentMethods ? JSON.parse(req.body.paymentMethods) : isNewStore ? [] : undefined;
+    req.body.openingHours = req.body.openingHours ? JSON.parse(req.body.openingHours) : isNewStore ? [] : undefined;
+    req.body.servicesOffered = req.body.servicesOffered ? JSON.parse(req.body.servicesOffered) : isNewStore ? [] : undefined;
+    // req.body.imagesToReplace = req.body.imagesToReplace ? JSON.parse(req.body.imagesToReplace) : isNewStore ? [] : undefined;
+    req.body.replaceBanner = req.body.replaceBanner ? utils.stringToBoolean(req.body.replaceBanner) : false;
+    req.body.replaceLogo = req.body.replaceLogo ? utils.stringToBoolean(req.body.replaceLogo) : false;
+
+
+    // Validate owner data (only for new store creation)
+    if (isNewStore) {
+        const { success: ownerSuccess, data: ownerData, error: ownerError } = validation.zIsValidStoreOwnerRegistrationInput(
+            req.body.params,
+            req.body.params?.role
+        );
+
+        if (!ownerSuccess) {
+            return res.send(
+                resp.setCustomRes({
+                    response: resp.getError('request', 'badRequest'),
+                    message: ownerError.issues,
+                    field: 'errors',
+                })
+            );
+        }
+        req['cleanOwnerData'] = ownerData; // Set cleanOwnerData if validation succeeds
+    };
+
+    // Validate store data
+    const { success: storeSuccess, data: storeData, error: storeError } = validation[
+        isNewStore ? 'zIsValidNewStoreInput' : 'zIsValidUpdateStoreInput'
+    ](req.body);
+
+    console.log("// BODY ///// BODY ///// BODY ////// BODY //");
+    console.log({ storeData });
+
+    if (storeSuccess) {
+        req['cleanStoreData'] = storeData; // Set cleanStoreData if validation succeeds
+        next();
+    } else {
+        res.send(
+            resp.setCustomRes({
+                response: resp.getError('request', 'badRequest'),
+                message: storeError.issues,
+                field: 'errors',
+            })
+        );
+    };
+};
+
+export function checkStoreIdInfo(req, res, next) {
+    const { success, data, error } = validation.zIsValidStoreIdInput(req.body.params);
+
+    if (success && !!data) {
+        req['cleanStoreIdData'] = data;
+        next();
+    } else {
+        res.send(
+            resp.setCustomRes({
+                response: resp.getError('request', 'badRequest'),
+                message: error.issues,
+                field: 'errors',
+            })
+        );
+    }
+};
+
+
+// ORDERS
 export function checkOrderInfo(req, res, next) {
     const isNewOrder = req.body.backAction == "addOrder";
 
@@ -163,7 +238,7 @@ export function checkOrderInfo(req, res, next) {
             })
         );
     }
-}
+};
 
 export function checkChangeOrderStatusInfo(req, res, next) {
     const { success, data, error } = validation.zIsValidChangeOrderStatusInput(req.body);
@@ -180,7 +255,7 @@ export function checkChangeOrderStatusInfo(req, res, next) {
             })
         );
     }
-}
+};
 
 // export function checkPaymentInfo(req, res, next) {
 //     const { success, data, error } = validation.zIsValidPaymentInput(req.body);
@@ -216,12 +291,12 @@ export function checkTicketInfo(req, res, next) {
                 field: 'errors',
             })
         );
-    }
-}
+    };
+};
 
 export function checkSearchInfo(req, res, next) {
     const searchText = req.params.text || req.body.params.text || req.query.text;
     if (!searchText) return res.send(resp.getRes(resp.getError('request', 'noData')));
     req.searchText = sanitiser.XSani(searchText);
     next();
-}
+};

@@ -122,6 +122,8 @@ export async function likeResidenceEnd(req, res, next) {
     const resi = new ResiService();
     resi.likeResidence({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 
@@ -129,6 +131,8 @@ export async function disLikeResidenceEnd(req, res, next) {
     const resi = new ResiService();
     resi.disLikeResidence({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 
@@ -136,6 +140,8 @@ export async function getLikedResiIdsEnd(req, res, next) {
     const resi = new ResiService();
     resi.getLikedResiIds({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 
@@ -143,6 +149,8 @@ export async function getLikedResidenceEnd(req, res, next) {
     const resi = new ResiService();
     resi.getLikedResidence({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 
@@ -150,6 +158,8 @@ export async function countLikedResidenceEnd(req, res, next) {
     const resi = new ResiService();
     resi.countLikedResidence({ req, res }).then((response) => {
         res.send(response);
+    }).catch((err) => {
+        next(err);
     });
 }
 

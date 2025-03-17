@@ -1,4 +1,4 @@
-import { COLLECTION, ROLE } from "../constants/db.constant.js";
+import { COLLECTION, ORDER_STATUS, ROLE } from "../constants/db.constant.js";
 import DBManager from "../managers/db.manager.js";
 import FileManager from "../managers/file.manager.js";
 import PermisionManager from "../managers/perm.manager.js";
@@ -27,7 +27,7 @@ export class StoreService extends LogsService {
         this.fileManager = new FileManager();
     }
 
-    createStore({ req, res }) {
+    addStore({ req, res }) {
         return new Promise(async (resolve, reject) => {
             try {
                 const { userId, role, isActive } = req.authInfo;
@@ -64,21 +64,40 @@ export class StoreService extends LogsService {
                 }
 
                 // Create an admin (the owner)
+                // Hash password if provided
+                const userPass = ownerData.password ? await bcrypt.hash(ownerData.password, 12) : null;
+
                 const { data: savedOwnerData, status: savedOwnerStatus } = await this.db.save({
                     modelName: COLLECTION.AGENCE_ADMIN,
-                    data: { ...ownerData, storeId: data._id, storeCode: data.storeCode }
+                    data: { ...ownerData, storeId: data._id, storeCode: data.storeCode, password: userPass }
                 });
 
                 if (savedOwnerStatus === 'error' || !savedOwnerData) {
+                    // delete the store if unable to create the owner
+                    await this.db.deleteOne({
+                        modelName: COLLECTION.AGENCE_STORES,
+                        filters: { _id: data._id }
+                    });
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, savedOwnerData)));
+                }
+
+                // save the LOGO and BANNER of the store
+                let urls = { logo: [], banner: [] };
+                if (req.files) {
+                    urls = await req.saveFile({
+                        fileFields: req.files,
+                        directory: `stores/${data._id}/`,
+                    });
+
+                    console.log(urls);
                 }
 
                 // update the store with the Id of the owner
                 const { data: storeUpdateData, status: storeUpdateStatus } = await this.db.updateOne({
                     modelName: COLLECTION.AGENCE_STORES,
                     filters: { _id: data._id },
-                    updateData: { owner: savedOwnerData._id },
-                    restrictions: { _id: 1 }
+                    updateData: { owner: savedOwnerData._id, ...urls },
+                    restrictions: this.restrictions
                 })
 
                 if (storeUpdateStatus === 'error' || !storeUpdateData) {
@@ -86,12 +105,12 @@ export class StoreService extends LogsService {
                 }
 
                 // log the activity
-                req.body.backAction = req.body.backAction || 'createStore';
+                req.body.backAction = req.body.backAction || 'addStore';
                 await super.logActivity({ data: { ownerData, storeData }, req })
 
                 // return resolve(this.resp.getRes(data));
                 return resolve(this.resp.setCustomRes({
-                    response: this.resp.getRes({ storeInfo: data, bottles: savedBottleData.bottles, ownerInfo: savedOwnerData }),
+                    response: this.resp.getRes({ storeInfo: storeUpdateData, bottles: savedBottleData.bottles, ownerInfo: savedOwnerData }),
                     message: 'Store created successfully',
                     field: 'info',
                 }));
@@ -107,6 +126,8 @@ export class StoreService extends LogsService {
             try {
                 const { userId, role, storeId } = req.authInfo;
                 const { storeId: pStoreId, ...updateData } = req.cleanStoreData;
+                const replaceBanner = updateData.replaceBanner;
+                const replaceLogo = updateData.replaceLogo;
                 const targetStoreId = storeId || pStoreId;
 
                 if (!role.includes('SUPER') && !storeId) {
@@ -125,7 +146,7 @@ export class StoreService extends LogsService {
                 }
 
                 // Define sensitive fields that only the owner can update
-                const SENSITIVE_FIELDS = ['storeCode', 'name', 'owner', 'location', 'contactNumber', 'logo', 'address'];
+                const SENSITIVE_FIELDS = ['storeCode', 'name', 'owner', 'replaceLogo', 'location', 'contactNumber', 'logo', 'address'];
 
                 // Filter update data based on user role
                 const allowedUpdates = {};
@@ -148,18 +169,47 @@ export class StoreService extends LogsService {
                 }
 
                 // Check if any fields were attempted to be updated without permission
-                const disallowedFields = Object.keys(updateData).filter(
+                let disallowedFields = Object.keys(updateData).filter(
                     key => !Object.keys(allowedUpdates).includes(key)
                 );
 
                 if (disallowedFields.length > 0) {
-                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined,
-                        `You do not have permission to update the following fields: ${disallowedFields.join(', ')}`)));
+                    disallowedFields = disallowedFields.map((item) => item === "replaceLogo" ? "logo" : item === "replaceBanner" ? "banner" : item);
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `You do not have permission to update the following fields: ${disallowedFields.join(', ')}`)));
                 }
 
                 // If no allowed fields are provided, return an error
                 if (Object.keys(allowedUpdates).length === 0) {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'No valid fields provided for update')));
+                }
+
+                // check if we need to update the logo or the image
+                if (req.files && (replaceLogo || replaceBanner)) {
+                    console.log("START FILES SWAPPING")
+                    console.log({ "req.file": req.files })
+                    const filesToUpload = {
+                        ...(!!replaceLogo ? { logo: req.files.logo } : {}),
+                        ...(!!replaceBanner ? { banner: req.files.banner } : {})
+                    }
+
+                    const urls = await req.saveFile({
+                        fileFields: filesToUpload,
+                        directory: `stores/${targetStoreId}/`,
+                    });
+
+                    if (replaceLogo && urls.logo) allowedUpdates.logo = urls.logo;
+                    if (replaceBanner && urls.banner) allowedUpdates.banner = urls.banner;
+
+                    // Delete old files
+
+                    const filesToDelete = [
+                        ...(storeData.logo.length && replaceLogo ? [storeData.logo] : []),
+                        ...(storeData.banner.length && replaceBanner ? [storeData.banner] : []),
+                    ]
+                    if (filesToDelete.length) {
+                        const resp = await this.fileManager.deleteFiles({ fileUrls: filesToDelete, path: `stores/${targetStoreId}/` });
+                        console.log({ DELETED_FILES: resp })
+                    }
                 }
 
                 // Update the store
@@ -185,7 +235,7 @@ export class StoreService extends LogsService {
                 }));
             } catch (error) {
                 error.message = `Error in updateStore: ${error.message}`;
-                throw error;
+                reject(error);
             }
         });
     }
@@ -212,7 +262,7 @@ export class StoreService extends LogsService {
             const { role } = req.authInfo
             const { conditions, ag } = req.body.params;
 
-            const isAdmin = role.includes('SUPER_')
+            const isAdmin = role && role.includes('SUPER_')
 
             const { data, status } = await this.db[`${ag ? 'getManyAg' : 'getMany'}`]({
                 modelName: COLLECTION.AGENCE_STORES,
@@ -787,6 +837,24 @@ export class StoreService extends LogsService {
 
                 const isBlocking = newStatus === AGENT_STATUS_IN_STORE.BLOCKED;
                 const isAgentRequest = linkData.roleRequesting === ROLE.DELIVERY_AGENT;
+
+                // if is blocking, check if agent has a pending order with the store
+                if (isBlocking) {
+                    const { data: pendingOrders, status: orderStatus } = await this.db.getMany({
+                        modelName: COLLECTION.ORDERS,
+                        filters: { storeId: linkData.storeId, agentId: linkData.agentId, status: { $ne: ORDER_STATUS.COMPLETED } },
+                        restrictions: { _id: 1 }
+                    });
+
+                    if (orderStatus === 'error') {
+                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, pendingOrders)));
+                    };
+
+                    if (pendingOrders && pendingOrders.length > 0) {
+                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Agent has pending orders with the store")));
+                    };
+                }
+
 
                 const canUpdate = {
                     [ROLE.ADMIN]: isBlocking ? true : isAgentRequest ? true : false,

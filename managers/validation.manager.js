@@ -22,6 +22,10 @@ import {
     updateTicketSchema,
     bottleIdSchema,
     adminLoginSchema,
+    storeIdSchema,
+    updateStoreSchema,
+    newStoreSchema,
+    storeOwnerSchema,
 } from '../models/validation.model.js';
 // import Joi from 'joi';
 
@@ -135,6 +139,14 @@ class Validation {
         }
     }
 
+    zIsValidStoreOwnerRegistrationInput(input, role = '') {
+        if (role === ROLE.ADMIN) {
+            return storeOwnerSchema.safeParse(input);
+        } else {
+            return agenceAdminSchema.safeParse(input);
+        }
+    }
+
     zIsValidUserUpdateInput(input, role = '') {
         if (role === ROLE.DELIVERY_AGENT) {
             return agentUpdateSchema.safeParse(input);
@@ -161,6 +173,18 @@ class Validation {
 
     zIsValidBottleIdInput(input) {
         return bottleIdSchema.safeParse(input);
+    }
+
+    zIsValidNewStoreInput(input) {
+        return newStoreSchema.safeParse(input);
+    }
+
+    zIsValidUpdateStoreInput(input) {
+        return updateStoreSchema.safeParse(input);
+    }
+
+    zIsValidStoreIdInput(input) {
+        return storeIdSchema.safeParse(input);
     }
 
     zIsValidNewOrderInput(input) {

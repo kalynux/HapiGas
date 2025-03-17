@@ -2,7 +2,8 @@ import dotenv from 'dotenv';
 import errorHandler from "../managers/error.manager.js";
 dotenv.config();
 
-const MidErrorHandler = (err, req, res, next) => {
+const midErrorHandler = (err, req, res, next) => {
+    console.log("CAUGHT ERROR")
     // Log the error details for debugging (more verbose in development)
     if (process.env.NODE_ENV === 'development') {
         console.error(err.stack); // Log stack trace if in development mode
@@ -22,8 +23,7 @@ const MidErrorHandler = (err, req, res, next) => {
             message: err.message
         }),
     };
-
     res.status(statusCode).json(response);
 };
 
-export default MidErrorHandler
+export default midErrorHandler

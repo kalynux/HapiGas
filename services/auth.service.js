@@ -73,7 +73,7 @@ export class AuthService {
                     console.log('Registration has STARTED');
 
                     // Registration starts
-                    const { agreeToTerms, password, role: userRole, primaryPhone, storeCode, storeId } = req.cleanData;
+                    const { agreeToTerms, password, role: userRole, primaryPhone, storeCode: p_storeCode, storeId: p_storeId } = req.cleanData;
                     const userInput = req.cleanData;
                     const modelName = this.common.getCollectionForRole[userRole];
 
@@ -97,7 +97,7 @@ export class AuthService {
 
                         // Validate store information if required
                         if (requiresStore) {
-                            if (!storeCode || !storeId)
+                            if (!p_storeCode || !p_storeId)
                                 return resolve(this.resp.getRes(this.resp.getError('userDetails', 'storeInfo')));
                         }
 
@@ -113,15 +113,24 @@ export class AuthService {
                         // Handle save errors
                         if (status === 'error') {
                             if (data.includes('11000')) {
-                                return resolve(
-                                    this.resp.getRes(this.resp.getError('auth', 'alreadyExist'))
-                                );
+                                const match = data.match(/\{[^}]+\}/);
+                                if (match) {
+                                    return resolve(this.resp.setCustomRes({
+                                        response: this.resp.getRes(this.resp.getError('auth', 'alreadyExist')),
+                                        message: `Duplicate key error: ${match[0]}`,
+                                        field: 'info',
+                                    }));
+                                } else {
+                                    return resolve(
+                                        this.resp.getRes(this.resp.getError('auth', 'alreadyExist'))
+                                    );
+                                };
                             }
-                            return resolve(this.resp.getRes(this.resp.getError()));
+                            return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
                         }
 
 
-                        const { _id: userId, role, email, primaryPhone, storeId, storeCode, firstName, lastName, nickName, userName, } = data;
+                        const { _id: userId, role, email, primaryPhone, storeId, storeCode, firstName, lastName, nickName, userName, isActive } = data;
 
                         // Prepare payload for token, including storeId and storeCode if they exist
                         const tokenPayload = {
@@ -195,7 +204,7 @@ export class AuthService {
                     }
                 }
 
-                const { _id: userId, role, email, primaryPhone, storeId, storeCode, firstName, lastName, nickName, userName, } = data;
+                const { _id: userId, role, email, primaryPhone, storeId, storeCode, firstName, lastName, nickName, userName, isActive } = data;
 
                 // Prepare payload for token, including storeId and storeCode if they exist
                 const tokenPayload = {
@@ -313,7 +322,7 @@ export class AuthService {
 
             if (status === 'error') return resolve(this.resp.getRes(this.resp.getError()));
 
-            const { _id: userId, role, email, primaryPhone, storeId, storeCode, firstName, lastName, nickName, userName, } = data;
+            const { _id: userId, role, email, primaryPhone, storeId, storeCode, firstName, lastName, nickName, userName, isActive } = data;
 
             // Prepare payload for token, including storeId and storeCode if they exist
             const tokenPayload = {
