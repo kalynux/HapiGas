@@ -167,7 +167,7 @@ export class UploadService extends FileManager {
             // Check if files is defined and is an array
             if (files && Array.isArray(files)) {
                 const uploadPromises = files.map(async (file) => {
-                    console.log('In upload', file.fieldname);
+                    console.log('In storeFiles', file.fieldname);
                     try {
                         const url = await super.saveFile({
                             file,

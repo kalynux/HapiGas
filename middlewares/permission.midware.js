@@ -13,8 +13,8 @@ export function checkPermissions(req, res, next) {
             if (hasPermission) {
                 return next();
             } else {
-                const errorMessage = resp.getRes(resp.getError('permission', backAction));
-                if (errorMessage) return res.send(errorMessage);
+                const errorMessage = resp.getError('permission', backAction);
+                if (errorMessage) return res.send(resp.getRes(errorMessage));
                 return res.send(resp.getRes(resp.getError('permission', 'badAction')));
             }
         } else {

@@ -35,11 +35,16 @@ export function checkUserLoginInfo(req, res, next) {
 };
 
 export function checkUserInfo(req, res, next) {
+    const isAssistant = req.body?.backAction && req.body?.backAction.toLowerCase().includes('assistant')
+    const isAgent = req.body?.backAction && req.body?.backAction.toLowerCase().includes('agent')
+    const preDefRole = isAssistant ? ROLE.ASSISTANT : isAgent ? ROLE.DELIVERY_AGENT : req.body.params?.role;
+    req.body.params = { ...req.body.params, ...(req.body.params?.role ? { role: preDefRole } : req.body.params?.role) }
+    
     const { success, data, error } = validation.zIsValidRegistrationInput(
         req.body.params,
-        req.body.params?.role
+        preDefRole
     );
-    const { success: l_success, data: l_data, error: l_error } = validation.zIsValidLoginInput(req.body.params, req.body.params?.role);
+    const { success: l_success, data: l_data, error: l_error } = validation.zIsValidLoginInput(req.body.params, preDefRole);
 
     if (success && l_success && !!data && !!l_data) {
         req['cleanData'] = data;
@@ -86,6 +91,24 @@ export function checkSocialUserInfo(req, res, next) {
 
     if (success && !!data) {
         req['cleanData'] = data;
+        next();
+    } else {
+        res.send(
+            resp.setCustomRes({
+                response: resp.getError('request', 'badRequest'),
+                message: error.issues,
+                field: 'errors',
+            })
+        );
+    }
+};
+
+
+export function checkUserIdInfo(req, res, next) {
+    const { success, data, error } = validation.zIsValidUserIdInput(req.body.params);
+
+    if (success && !!data) {
+        req['cleanUserIdData'] = data;
         next();
     } else {
         res.send(
@@ -219,6 +242,28 @@ export function checkStoreIdInfo(req, res, next) {
     }
 };
 
+
+
+export function checkStoreBottleInfo(req, res, next) {
+    const isBulkUpdate = req.body.backAction === "updateAllBottles";
+
+    const { success, data, error } = validation[
+        isBulkUpdate ? 'zIsValidStoreBottlesInput' : 'zIsValidStoreSingleBottleInput'
+    ](req.body.params);
+
+    if (success && !!data) {
+        req['cleanStoreBottleData'] = data;
+        next();
+    } else {
+        res.send(
+            resp.setCustomRes({
+                response: resp.getError('request', 'badRequest'),
+                message: error.issues,
+                field: 'errors',
+            })
+        );
+    }
+};
 
 // ORDERS
 export function checkOrderInfo(req, res, next) {

@@ -92,6 +92,9 @@ export async function getStoreBottlesEnd(req, res, next) {
 
 export async function addAssistantToStoreEnd(req, res, next) {
     const store = new StoreService();
+    console.log({ BACK_ACTION: req.body.backAction });
+    console.log({ ASSISTANT_DATA: req.cleanData });
+    // return res.send({ ASSISTANT_DATA: req.cleanData, ASSISTANT_DATA: req.cleanData })
     store.addAssistantToStore({ req, res }).then((response) => {
         res.send(response);
     }).catch((err) => {
@@ -129,6 +132,15 @@ export async function requestAgentInStoreEnd(req, res, next) {
 export async function getStoresAgentsLinksEnd(req, res, next) {
     const store = new StoreService();
     store.getStoresAgentsLinks({ req, res }).then((response) => {
+        res.send(response);
+    }).catch((err) => {
+        next(err);
+    });
+}
+
+export async function getStoresAdminsEnd(req, res, next) {
+    const store = new StoreService();
+    store.getStoresAdmins({ req, res }).then((response) => {
         res.send(response);
     }).catch((err) => {
         next(err);

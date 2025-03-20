@@ -18,93 +18,75 @@ export async function updateMyProfileEnd(req, res, next) {
     });
 }
 
-export async function getAllStoresEnd(req, res, next) {
-    const user = new UserService(req, res);
-    return user.getAllStores({ req, res }).then((response) => {
-        res.send(response);
-    }).catch((err) => {
-        next(err);
-    });
-}
+// export async function getAllStoresEnd(req, res, next) {
+//     const user = new UserService(req, res);
+//     return user.getAllStores({ req, res }).then((response) => {
+//         res.send(response);
+//     }).catch((err) => {
+//         next(err);
+//     });
+// }
 
-export async function getStoreInfoEnd(req, res, next) {
-    const user = new UserService(req, res);
-    return user.getStoreInfo({ req, res }).then((response) => {
-        res.send(response);
-    }).catch((err) => {
-        next(err);
-    });
-}
+// export async function getStoreInfoEnd(req, res, next) {
+//     const user = new UserService(req, res);
+//     return user.getStoreInfo({ req, res }).then((response) => {
+//         res.send(response);
+//     }).catch((err) => {
+//         next(err);
+//     });
+// }
 
-export async function getStoreProfileEnd(req, res, next) {
-    const user = new UserService(req, res);
-    return user.getStoreProfile({ req, res }).then((response) => {
-        res.send(response);
-    }).catch((err) => {
-        next(err);
-    });
-}
+// export async function getStoreProfileEnd(req, res, next) {
+//     const user = new UserService(req, res);
+//     return user.getStoreProfile({ req, res }).then((response) => {
+//         res.send(response);
+//     }).catch((err) => {
+//         next(err);
+//     });
+// }
 
-export async function updateStoreProfileEnd(req, res, next) {
-    const user = new UserService(req, res);
-    return user.updateStoreProfile({ req, res }).then((response) => {
-        res.send(response);
-    }).catch((err) => {
-        next(err);
-    });
-}
+// export async function updateStoreProfileEnd(req, res, next) {
+//     const user = new UserService(req, res);
+//     return user.updateStoreProfile({ req, res }).then((response) => {
+//         res.send(response);
+//     }).catch((err) => {
+//         next(err);
+//     });
+// }
 
-export async function getStoreAssistantsEnd(req, res, next) {
-    const user = new UserService(req, res);
-    return user.getStoreAssistants({ req, res }).then((response) => {
-        res.send(response);
-    }).catch((err) => {
-        next(err);
-    });
-}
+// export async function getStoreAssistantsEnd(req, res, next) {
+//     const user = new UserService(req, res);
+//     return user.getStoreAssistants({ req, res }).then((response) => {
+//         res.send(response);
+//     }).catch((err) => {
+//         next(err);
+//     });
+// }
 
-export async function addAssistantToStoreEnd(req, res, next) {
-    const user = new UserService(req, res);
-    return user.addAssistantToStore({ req, res }).then((response) => {
-        res.send(response);
-    }).catch((err) => {
-        next(err);
-    });
-}
+// export async function getStoreAgentsEnd(req, res, next) {
+//     const user = new UserService(req, res);
+//     return user.getStoreAgents({ req, res }).then((response) => {
+//         res.send(response);
+//     }).catch((err) => {
+//         next(err);
+//     });
+// }
 
-export async function deleteAssitantFromStoreEnd(req, res, next) {
-    const user = new UserService(req, res);
-    return user.deleteAssitantFromStore({ req, res }).then((response) => {
-        res.send(response);
-    }).catch((err) => {
-        next(err);
-    });
-}
+// export async function requestAddAgentToStoreEnd(req, res, next) {
+//     const user = new UserService(req, res);
+//     return user.requestAddAgentToStore({ req, res }).then((response) => {
+//         res.send(response);
+//     }).catch((err) => {
+//         next(err);
+//     });
+// }
 
-export async function getStoreAgentsEnd(req, res, next) {
-    const user = new UserService(req, res);
-    return user.getStoreAgents({ req, res }).then((response) => {
-        res.send(response);
-    }).catch((err) => {
-        next(err);
-    });
-}
-
-export async function requestAddAgentToStoreEnd(req, res, next) {
-    const user = new UserService(req, res);
-    return user.requestAddAgentToStore({ req, res }).then((response) => {
-        res.send(response);
-    }).catch((err) => {
-        next(err);
-    });
-}
-
-export async function changeAgentStatusInStoreEnd(req, res, next) {
-    const user = new UserService(req, res);
-    return user.changeAgentStatusInStore({ req, res }).then((response) => {
-        res.send(response);
-    }).catch((err) => {
-        next(err);
-    });
-}
+// export async function changeAgentStatusInStoreEnd(req, res, next) {
+//     const user = new UserService(req, res);
+//     return user.changeAgentStatusInStore({ req, res }).then((response) => {
+//         res.send(response);
+//     }).catch((err) => {
+//         next(err);
+//     });
+// }
 

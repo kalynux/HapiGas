@@ -10,7 +10,7 @@ export default class Utility {
             throw new Error("the 'ag' object must be an array");
         }
 
-        const newFilter = { ...(ag && { ag }) };
+        const newFilter = { ...(ag && { ag }), ...rest };
 
         // processConditions(newFilter);
 
@@ -35,7 +35,6 @@ export default class Utility {
         // Format the rest of the field structure of the new filter
         if (filter.conditions) {
             for (const fieldName in filter.conditions) {
-                console.log("test", newFilter)
                 if (fieldName === 'lookFor') {
                     newFilter['$text'] = {
                         ...newFilter['$text'],
@@ -249,7 +248,27 @@ export default class Utility {
 
         // Determine the range for letters and numbers
         let start = range && range.start !== undefined ? range.start : 0;
-        let end = range && range.end !== undefined ? range.end : (type === 'letter' ? 25 : (type === 'number' ? 9 : 35));
+        let end;
+
+        // Calculate the end value based on the type
+        switch (type) {
+            case 'number':
+                end = range && range.end !== undefined ? range.end : 9; // 0-9
+                break;
+            case 'letter':
+                end = range && range.end !== undefined ? range.end : 51; // 0-51 (52 letters)
+                break;
+            case 'alphaNumeric':
+                end = range && range.end !== undefined ? range.end : 61; // 0-61 (52 letters + 10 numbers)
+                break;
+            case 'symbol':
+            case 'character':
+            default:
+                end = range && range.end !== undefined ? range.end : (type === 'symbol' ? symbolSet.length - 1 : (letterSet + numberSet + symbolSet).length - 1);
+                break;
+        }
+
+        console.log({ start, end });
 
         // Build the character set based on the type
         switch (type) {

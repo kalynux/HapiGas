@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { ROLE } from "../constants/db.constant.js";
 
 
-const simplePassRegex = /^[A-Za-z0-9]{4,16}$/;
+const simplePassRegex = /^[A-Za-z0-9!@#$%^&*()_+{}|:"<>?`~\-=\[\]\\;',.\/\s]{4,16}$/;
 
 // const complexPassRegex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{4,16}$/;
 const complexPassRegex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!?@#$%^&*]).{8,}$/;
@@ -31,7 +31,7 @@ export const adminLoginSchema = z
         password: z
             .string()
             .min(4)
-            .max(16)
+            .max(22)
         // .regex(complexPassRegex),
     })
     .partial({
@@ -44,23 +44,46 @@ export const adminLoginSchema = z
         {
             message: 'You must provide at least one of: primaryPhone, email, or username.',
         }
-    ).refine(
-        (data) => {
-            if (data.role !== ROLE.DELIVERY_AGENT) {
-                // Use complexPassRegex for roles other than DELIVERY_AGENT
-                return complexPassRegex.test(data.password);
-            } else {
-                // Use simplePassRegex for DELIVERY_AGENT
-                return simplePassRegex.test(data.password);
+    )
+    .superRefine((data, ctx) => {
+        if (data.role !== ROLE.DELIVERY_AGENT) {
+            // Use complexPassRegex for roles other than DELIVERY_AGENT
+            if (!complexPassRegex.test(data.password)) {
+                ctx.addIssue({
+                    code: z.ZodIssueCode.custom,
+                    message: 'Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character.',
+                    path: ['password'], // Associate the error with the 'password' field
+                });
             }
-        },
-        {
-            message: data =>
-                data.role !== ROLE.DELIVERY_AGENT
-                    ? 'Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character.'
-                    : 'Password must be between 4 and 16 characters.',
+        } else {
+            // Use simplePassRegex for DELIVERY_AGENT
+            if (!simplePassRegex.test(data.password)) {
+                ctx.addIssue({
+                    code: z.ZodIssueCode.custom,
+                    message: 'Password must be between 4 and 16 characters.',
+                    path: ['password'], // Associate the error with the 'password' field
+                });
+            }
         }
-    );
+    });
+// .refine(
+//     (data) => {
+//         if (data.role !== ROLE.DELIVERY_AGENT) {
+//             // Use complexPassRegex for roles other than DELIVERY_AGENT
+//             return complexPassRegex.test(data.password);
+//         } else {
+//             console.log('dimepl');
+//             // Use simplePassRegex for DELIVERY_AGENT
+//             return simplePassRegex.test(data.password);
+//         }
+//     },
+//     {
+//         message: data =>
+//             data.role !== ROLE.DELIVERY_AGENT
+//                 ? 'Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character.'
+//                 : 'Password must be between 4 and 22 characters.',
+//     }
+// );
 
 export const userLoginSchema = z
     .object({
@@ -83,7 +106,7 @@ export const userLoginSchema = z
     .refine(
         (data) => data.primaryPhone || data.email || data.username,
         {
-            message: 'You must provide at least one of: primaryPhone, email, or username.',
+            message: 'You must provide at least a primary phone, email, or username.',
         }
     );
 
@@ -134,7 +157,17 @@ export const userUpdateSchema = z
             .string()
             .min(4)
             .max(16)
-            .regex(complexPassRegex)
+            .regex(simplePassRegex),
+        oldPassword: z
+            .string()
+            .min(4)
+            .max(16)
+            .regex(simplePassRegex),
+        newPassword: z
+            .string()
+            .min(4)
+            .max(16)
+            .regex(simplePassRegex),
     })
     .partial({
         username: true,
@@ -154,6 +187,8 @@ export const agentSchema = z
         firstName: z.string().min(3).max(30),
         lastName: z.string().min(3).max(30),
         nickName: z.string().min(3).max(20),
+        username: z.string().min(3).max(30),
+        email: z.string().email(),
         region: z.string(),
         agreeToTerms: z.boolean().refine((value) => value === true, {
             message: 'You must agree to our terms and conditions to proceed.',
@@ -173,12 +208,15 @@ export const agentSchema = z
         address: z.string(),
         cardId: z.string(),
         delivery_fee: z.object({
-            starndard: z.number(),
+            standard: z.number(),
             express: z.number(),
         })
     })
     .partial({
+        username: true,
+        email: true,
         nickName: true,
+        avatar: true,
         bio: true,
         paymentNumber: true,
         otherPhones: true,
@@ -190,6 +228,8 @@ export const agentUpdateSchema = z
         firstName: z.string().min(3).max(30),
         lastName: z.string().min(3).max(30),
         nickName: z.string().min(3).max(20),
+        username: z.string().min(3).max(30),
+        email: z.string().email(),
         region: z.string(),
         avatar: z.string(),
         bio: z.string().min(3).max(200),
@@ -214,11 +254,17 @@ export const agentUpdateSchema = z
             .regex(simplePassRegex),
         address: z.string(),
         cardId: z.string(),
+        delivery_fee: z.object({
+            standard: z.number(),
+            express: z.number(),
+        })
     })
     .partial({
         firstName: true,
         lastname: true,
         nickName: true,
+        username: true,
+        email: true,
         region: true,
         avatar: true,
         bio: true,
@@ -234,12 +280,14 @@ export const agentUpdateSchema = z
         newPassword: true,
         address: true,
         cardId: true,
+        delivery_fee: true
     });
 
 export const agenceAdminSchema = z
     .object({
         firstName: z.string().min(3).max(30),
         lastName: z.string().min(3).max(30),
+        username: z.string().min(3).max(30),
         email: z.string().email(),
         storeId: objectIdValidationSchema,
         storeCode: z.string(),
@@ -255,13 +303,14 @@ export const agenceAdminSchema = z
         password: z
             .string()
             .min(4)
-            .max(16)
+            .max(22)
             .regex(complexPassRegex),
         address: z.string(),
         bio: z.string().min(3).max(200),
         cardId: z.string(),
     })
     .partial({
+        username: true,
         email: true,
         paymentNumber: true,
         otherPhones: true,
@@ -273,6 +322,7 @@ export const agenceAdminUpdateSchema = z
     .object({
         firstName: z.string().min(3).max(30),
         lastName: z.string().min(3).max(30),
+        username: z.string().min(3).max(30),
         email: z.string().email(),
         primaryPhone: phoneValidationSchema,
         paymentNumber: phoneValidationSchema,
@@ -282,17 +332,17 @@ export const agenceAdminUpdateSchema = z
         password: z
             .string()
             .min(4)
-            .max(16)
+            .max(22)
             .regex(complexPassRegex),
         oldPassword: z
             .string()
             .min(4)
-            .max(16)
+            .max(22)
             .regex(complexPassRegex),
         newPassword: z
             .string()
             .min(4)
-            .max(16)
+            .max(22)
             .regex(complexPassRegex),
         address: z.string(),
         bio: z.string().min(3).max(200),
@@ -301,6 +351,7 @@ export const agenceAdminUpdateSchema = z
     .partial({
         firstName: true,
         lastName: true,
+        username: true,
         email: true,
         primaryPhone: true,
         paymentNumber: true,
@@ -371,7 +422,7 @@ export const adminSchema = z
         password: z
             .string()
             .min(8, 'Atleast 8 characters')
-            .max(16, 'Maximum is 16 characters')
+            .max(22, 'Maximum is 22 characters')
             .regex(complexPassRegex, 'Invalid password. Must contain - an uppercase, a lowercase letter, a number and atleast one of the following symbols: !,?,@,#,$,%,^,&,*'),
         address: z.string(),
         bio: z.string().min(3).max(200),
@@ -396,17 +447,17 @@ export const adminUpdateSchema = z
         password: z
             .string()
             .min(4)
-            .max(16)
+            .max(22)
             .regex(complexPassRegex),
         oldPassword: z
             .string()
             .min(4)
-            .max(16)
+            .max(22)
             .regex(complexPassRegex),
         newPassword: z
             .string()
             .min(4)
-            .max(16)
+            .max(22)
             .regex(complexPassRegex),
         address: z.string(),
         bio: z.string().min(3).max(200),
@@ -427,6 +478,11 @@ export const adminUpdateSchema = z
         address: true,
         bio: true,
         cardId: true
+    });
+
+export const userIdSchema = z
+    .object({
+        userId: objectIdValidationSchema,
     });
 
 export const newBottleSchema = z
@@ -544,7 +600,7 @@ export const storeOwnerSchema = z
         password: z
             .string()
             .min(4)
-            .max(16)
+            .max(22)
             .regex(complexPassRegex),
         address: z.string(),
         bio: z.string().min(3).max(200),
@@ -605,6 +661,21 @@ export const updateStoreSchema = z
 export const storeIdSchema = z
     .object({
         storeId: objectIdValidationSchema,
+    }).partial();
+
+
+export const storeSingleBottleSchema = z
+    .object({
+        bottleId: objectIdValidationSchema,
+        quantity: z.number().int().min(0),
+    });
+
+export const storeBottlesSchema = z
+    .object({
+        bottles: z.array(z.object({
+            bottle: objectIdValidationSchema,
+            number: z.number().int().min(0),
+        })),
     });
 
 export const newOrderSchema = z
@@ -614,8 +685,8 @@ export const newOrderSchema = z
         orderItems: z.array(z.object({
             gasBottleId: objectIdValidationSchema,
             quantity: z.number(),
-            service_fee: z.number(),
-            delivery_fee: z.number(),
+            service_fee: z.number().int().min(0),
+            delivery_fee: z.number().int().min(0),
         })),
         totalAmount: z.number(),
         status: z.string(),
@@ -633,8 +704,8 @@ export const updateOrderSchema = z
         orderItems: z.array(z.object({
             gasBottleId: objectIdValidationSchema,
             quantity: z.number(),
-            service_fee: z.number(),
-            delivery_fee: z.number(),
+            service_fee: z.number().int().min(0),
+            delivery_fee: z.number().int().min(0),
         })),
         totalAmount: z.number(),
         deliveryAddress: z.string(),

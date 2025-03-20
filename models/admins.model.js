@@ -11,9 +11,17 @@ const adminSchema = new mongoose.Schema(
             type: String,
             required: false,
         },
+        username: {
+            type: String,
+            required: false,
+            unique: true,
+            sparse: true,
+        },
         email: {
             type: String,
             required: false,
+            unique: true,
+            sparse: true,
         },
         primaryPhone: {
             type: String,

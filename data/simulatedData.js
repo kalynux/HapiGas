@@ -50,7 +50,7 @@ let filter = {
             lte: 20,
             eq: 20,
         },
-        row: {
+        row: { // not considered when there is not "ag" params
             from: 10,
             to: 60,
             get: 40,
@@ -66,6 +66,7 @@ let filter = {
             caseSensitive: true,
         },
     },
+    ag: []
 };
 
 // when doing aggregate query, always add "ag" props in the body.params

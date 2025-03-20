@@ -11,9 +11,17 @@ const agenceAdminSchema = new mongoose.Schema(
             type: String,
             required: false,
         },
+        username: {
+            type: String,
+            required: false,
+            unique: true,
+            sparse: true,
+        },
         email: {
             type: String,
             required: false,
+            unique: true,
+            sparse: true,
         },
         storeId: {
             type: mongoose.Schema.Types.ObjectId,
@@ -33,6 +41,7 @@ const agenceAdminSchema = new mongoose.Schema(
             type: String,
             required: false,
             unique: true,
+            sparse: true,
         },
         otherPhones: {
             type: [String],

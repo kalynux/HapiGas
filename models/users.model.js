@@ -6,6 +6,8 @@ const userSchema = new mongoose.Schema(
         username: {
             type: String,
             required: false,
+            unique: true,
+            sparse: true,
         },
         firstName: {
             type: String,
@@ -17,7 +19,9 @@ const userSchema = new mongoose.Schema(
         },
         email: {
             type: String,
-            unique: false,
+            required: false,
+            unique: true,
+            sparse: true,
         },
         primaryPhone: {
             type: String,

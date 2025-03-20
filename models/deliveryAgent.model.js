@@ -15,6 +15,18 @@ const deliveryAgentSchema = new mongoose.Schema(
             type: String,
             required: false,
         },
+        username: {
+            type: String,
+            required: false,
+            unique: true,
+            sparse: true,
+        },
+        email: {
+            type: String,
+            required: false,
+            unique: true,
+            sparse: true,
+        },
         region: {
             type: String,
         },
@@ -39,6 +51,7 @@ const deliveryAgentSchema = new mongoose.Schema(
             type: String,
             required: false,
             unique: true,
+            sparse: true,
         },
         otherPhones: {
             type: [String],

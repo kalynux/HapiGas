@@ -26,6 +26,9 @@ import {
     updateStoreSchema,
     newStoreSchema,
     storeOwnerSchema,
+    storeBottlesSchema,
+    storeSingleBottleSchema,
+    userIdSchema,
 } from '../models/validation.model.js';
 // import Joi from 'joi';
 
@@ -163,6 +166,10 @@ class Validation {
         return userSocialLoginSchema.safeParse(input);
     }
 
+    zIsValidUserIdInput(input) {
+        return userIdSchema.safeParse(input);
+    }
+
     zIsValidNewBottleInput(input) {
         return newBottleSchema.safeParse(input);
     }
@@ -185,6 +192,14 @@ class Validation {
 
     zIsValidStoreIdInput(input) {
         return storeIdSchema.safeParse(input);
+    }
+
+    zIsValidStoreSingleBottleInput(input) {
+        return storeSingleBottleSchema.safeParse(input);
+    }
+
+    zIsValidStoreBottlesInput(input) {
+        return storeBottlesSchema.safeParse(input);
     }
 
     zIsValidNewOrderInput(input) {

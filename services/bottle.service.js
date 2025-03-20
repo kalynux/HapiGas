@@ -236,11 +236,11 @@ export class BottleService {
         return new Promise(async (resolve, reject) => {
             const { role } = req.authInfo;
             const isAdmin = !!role && (role === ROLE.SUPER_ASSISTANT || role === ROLE.SUPER_ADMIN)
-            const { conditions, ag } = req.body.params;
+            const { conditions, ag, ...rest } = req.body.params;
 
             const { data, status } = await this.db[`${ag ? 'getManyAg' : 'getMany'}`]({
                 modelName: COLLECTION.BOTTLES,
-                filters: { conditions, ag, ...(isAdmin ? {} : { active: true }) },
+                filters: { conditions, ag, ...rest, ...(isAdmin ? {} : { active: true }) },
                 restrictions: this.restrictions,
             });
 

@@ -543,3 +543,4101 @@ From: addLogs
 Message: Logs saved
 From: addLogs
 ----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-17T10:07:41.582Z - 
+Message: You are not allowed to create a store, please contact our support team if this is not suppose to happen. 
+Code Status: 403 
+Back-Office Code: PERM134 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-17T10:18:00.362Z - 
+Message: MongoServerError: The positional operator did not find the match needed from the query.
+From: MongoServerError: The positional operator did not find the match needed from the query.
+    at UpdateOneOperation.execute (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\update.js:73:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+    at async model.Query.exec (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\query.js:4330:63)
+    at async DBManager.updateOne (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:255:29)
+    at async file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:438:42
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-17T10:18:00.362Z - 
+Message: The positional operator did not find the match needed from the query.
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-17T10:18:00.362Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-17T11:29:46.551Z - 
+Message: The resource you are trying to access is not available. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-17T11:31:49.244Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-17T11:33:43.109Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-17T11:33:43.109Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-17T11:34:43.437Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-17T11:36:36.055Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-17T11:40:23.041Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-17T11:40:23.041Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-17T11:40:25.592Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-17T11:41:08.064Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-17T11:42:00.787Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-17T11:42:36.265Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-17T11:53:35.230Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-17T11:53:53.612Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-17T11:53:53.612Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-17T11:54:02.319Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-17T12:04:18.180Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-17T12:11:29.733Z - 
+Message: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: primaryPhone_1 dup key: { primaryPhone: "+14155892991" }
+From: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: primaryPhone_1 dup key: { primaryPhone: "+14155892991" }
+    at InsertOneOperation.execute (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-17T12:11:29.734Z - 
+Message: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: primaryPhone_1 dup key: { primaryPhone: "+14155892991" }
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-17T12:11:29.735Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:03:42.095Z - 
+Message: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: primaryPhone_1 dup key: { primaryPhone: "+14155892991" }
+From: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: primaryPhone_1 dup key: { primaryPhone: "+14155892991" }
+    at InsertOneOperation.execute (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:03:42.096Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:03:42.096Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:04:07.846Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:04:07.846Z - 
+Message: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: paymentNumber_1 dup key: { paymentNumber: null }
+From: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: paymentNumber_1 dup key: { paymentNumber: null }
+    at InsertOneOperation.execute (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:11:51.868Z - 
+Message: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: paymentNumber_1 dup key: { paymentNumber: null }
+From: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: paymentNumber_1 dup key: { paymentNumber: null }
+    at InsertOneOperation.execute (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:11:51.869Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:12:42.777Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:13:30.412Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:14:18.741Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:14:28.624Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:16:12.351Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:16:21.569Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:16:25.800Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:16:27.990Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:17:34.772Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:19:30.875Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:20:06.687Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:22:10.894Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:24:55.506Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:24:55.506Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:25:45.221Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:24:55.506Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:25:45.221Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:25:47.915Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:24:55.506Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:25:45.221Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:25:47.915Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:20.921Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:28:21.272Z - 
+Message: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: primaryPhone_1 dup key: { primaryPhone: "+14155552991" }
+From: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: primaryPhone_1 dup key: { primaryPhone: "+14155552991" }
+    at InsertOneOperation.execute (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:24:55.506Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:25:45.221Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:25:47.915Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:20.921Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:21.272Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:24:55.506Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:25:45.221Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:25:47.915Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:20.921Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:21.272Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:30.095Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:28:30.441Z - 
+Message: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: paymentNumber_1 dup key: { paymentNumber: "+33123556788" }
+From: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: paymentNumber_1 dup key: { paymentNumber: "+33123556788" }
+    at InsertOneOperation.execute (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:24:55.506Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:25:45.221Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:25:47.915Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:20.921Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:21.272Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:30.095Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:30.441Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:24:55.506Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:25:45.221Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:25:47.915Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:20.921Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:21.272Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:30.095Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:30.441Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:45.915Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:28:45.915Z - 
+Message: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: primaryPhone_1 dup key: { primaryPhone: "+14155552991" }
+From: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: primaryPhone_1 dup key: { primaryPhone: "+14155552991" }
+    at InsertOneOperation.execute (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:53.919Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:29:04.815Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:29:08.124Z - 
+Message: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: primaryPhone_1 dup key: { primaryPhone: "+14155552881" }
+From: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: primaryPhone_1 dup key: { primaryPhone: "+14155552881" }
+    at InsertOneOperation.execute (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:24:55.506Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:25:45.221Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:25:47.915Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:20.921Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:21.272Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:30.095Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:30.441Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:28:45.915Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:29:08.124Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:38:23.593Z - 
+Message: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: primaryPhone_1 dup key: { primaryPhone: "+14155552981" }
+From: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: primaryPhone_1 dup key: { primaryPhone: "+14155552981" }
+    at InsertOneOperation.execute (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:38:23.593Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:38:29.694Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:39:29.547Z - 
+Message: TypeError: user.deleteAssitantFromStore is not a function
+From: TypeError: user.deleteAssitantFromStore is not a function
+    at deleteAssitantFromStoreEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/user.controller.js:77:17)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/permission.midware.js:14:24)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authStrictToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:23:5)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at Route.dispatch (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:114:3)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:44:27.612Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T09:47:04.724Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:53:29.333Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:56:11.561Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:57:15.868Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T09:58:52.787Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T10:03:18.690Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T10:05:48.334Z - 
+Message: ReferenceError: Error in addAssistantToStore: bcrypt is not defined
+From: ReferenceError: Error in addAssistantToStore: bcrypt is not defined
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:654:50
+    at new Promise (<anonymous>)
+    at StoreService.addAssistantToStore (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:646:16)
+    at addAssistantToStoreEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/store.controller.js:98:11)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkUserInfo (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/checker.midware.js:51:9)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/permission.midware.js:14:24)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T10:13:11.681Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T10:13:11.681Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T10:13:37.023Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T10:13:11.681Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T10:13:37.023Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T10:13:57.705Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T10:13:11.681Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T10:13:37.023Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T10:13:57.705Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T10:13:59.433Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T10:15:41.157Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T10:21:11.217Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T10:21:57.179Z - 
+Message: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: primaryPhone_1 dup key: { primaryPhone: "+14155558981" }
+From: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: primaryPhone_1 dup key: { primaryPhone: "+14155558981" }
+    at InsertOneOperation.execute (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T10:21:57.180Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T10:23:24.552Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T10:24:05.421Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T10:25:40.917Z - 
+Message: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: email_1 dup key: { email: "johnde@example.com" }
+From: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: email_1 dup key: { email: "johnde@example.com" }
+    at InsertOneOperation.execute (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T10:25:40.918Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T10:25:51.311Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T10:28:34.508Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T10:29:39.440Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T10:30:36.730Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T10:30:51.422Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T11:11:22.361Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T11:15:29.162Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T11:15:32.873Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T11:42:34.108Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T11:46:54.379Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T11:50:48.735Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T23:38:18.269Z - 
+Message: ValidationError: agentId: Path `agentId` is required.
+From: ValidationError: AgenceStoreDeliveryAgent validation failed: agentId: Path `agentId` is required.
+    at Document.invalidate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\document.js:3285:32)
+    at C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\document.js:3046:17
+    at C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\schemaType.js:1388:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:77:11)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:38:18.271Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T23:38:18.270Z - 
+Message: AgenceStoreDeliveryAgent validation failed: agentId: Path `agentId` is required.
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:38:58.064Z - 
+Message: You are not authorized to update this agent status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:38:18.271Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:38:58.064Z - 
+Message: AgenceStoreDeliveryAgent validation failed: agentId: Path `agentId` is required. 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T23:39:34.839Z - 
+Message: ReferenceError: Error in updateAgentStatus: logInfo is not defined
+From: ReferenceError: Error in updateAgentStatus: logInfo is not defined
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:930:25
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:45:35.995Z - 
+Message: ReferenceError: Error in changeAgentStatusInStore: logInfo is not defined
+From: ReferenceError: Error in changeAgentStatusInStore: logInfo is not defined
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:930:25
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:46:04.803Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:46:35.909Z - 
+Message: Valid agent link ID and/or status are required
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:46:35.909Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T23:46:41.291Z - 
+Message: You are not authorized to update this agent status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:46:35.909Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:46:41.291Z - 
+Message: Valid agent link ID and/or status are required 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T23:49:42.430Z - 
+Message: You are not authorized to update this agent status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:46:35.909Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:46:41.291Z - 
+Message: Valid agent link ID and/or status are required 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:49:42.430Z - 
+Message: You are not authorized to update this agent status 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T23:46:35.909Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:46:41.291Z - 
+Message: Valid agent link ID and/or status are required 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:49:42.430Z - 
+Message: You are not authorized to update this agent status 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:49:44.590Z - 
+Message: You are not authorized to update this agent status 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T23:49:44.590Z - 
+Message: You are not authorized to update this agent status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:50:15.170Z - 
+Message: You are not authorized to update this agent status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:50:15.170Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T23:50:53.819Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:51:23.280Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:54:46.850Z - 
+Message: The agent request has been blocked since Wed Mar 19 2025 00:51:23 GMT+0100 (West Africa Standard Time)
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:54:46.851Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T23:56:04.000Z - 
+Message: The agent request has been blocked since 2025-03-18T23:51:23.271Z
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:56:04.001Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T23:56:23.313Z - 
+Message: The agent request has been blocked since Tue, 18 Mar 2025 23:51:23 GMT
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:56:23.314Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T23:57:03.887Z - 
+Message: The agent request has been blocked since Tue, 18 Mar 2025 23:51:23 GMT
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:57:03.887Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T23:57:44.335Z - 
+Message: The agent request has been blocked since Tue, 18 Mar 2025 23:51:23 GMT
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:57:44.335Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-18T23:58:32.186Z - 
+Message: The agent request has been blocked since Tue, 18 Mar 2025 23:51:23 GMT
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-18T23:58:32.187Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T00:00:07.997Z - 
+Message: Agent already added to this store
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:00:07.997Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T00:02:25.217Z - 
+Message: Agent already added to this store
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:02:25.217Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T00:03:08.150Z - 
+Message: Agent already added to this store
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:03:08.150Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T00:04:40.532Z - 
+Message: Agent already added to this store
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:04:40.533Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T00:05:36.019Z - 
+Message: The agent request has been BLOCKED since Tue, 18 Mar 2025 23:51:23 GMT
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:04:40.533Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:05:36.019Z - 
+Message: Agent already added to this store 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T00:04:40.533Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:05:36.019Z - 
+Message: Agent already added to this store 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:05:49.655Z - 
+Message: The agent request has been BLOCKED since Tue, 18 Mar 2025 23:51:23 GMT 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T00:05:49.655Z - 
+Message: You are not authorized to update this agent status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:06:04.470Z - 
+Message: You are not authorized to update this agent status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:04:40.533Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:05:36.019Z - 
+Message: Agent already added to this store 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:05:49.655Z - 
+Message: The agent request has been BLOCKED since Tue, 18 Mar 2025 23:51:23 GMT 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:06:04.470Z - 
+Message: You are not authorized to update this agent status 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T00:06:16.008Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:06:32.072Z - 
+Message: The agent request has been BLOCKED since Wed, 19 Mar 2025 00:06:15 GMT
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:04:40.533Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:05:36.019Z - 
+Message: Agent already added to this store 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:05:49.655Z - 
+Message: The agent request has been BLOCKED since Tue, 18 Mar 2025 23:51:23 GMT 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:06:04.470Z - 
+Message: You are not authorized to update this agent status 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:06:32.072Z - 
+Message: You are not authorized to update this agent status 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T00:06:55.365Z - 
+Message: You are not authorized to update this agent status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:04:40.533Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:05:36.019Z - 
+Message: Agent already added to this store 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:05:49.655Z - 
+Message: The agent request has been BLOCKED since Tue, 18 Mar 2025 23:51:23 GMT 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:06:04.470Z - 
+Message: You are not authorized to update this agent status 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:06:32.072Z - 
+Message: You are not authorized to update this agent status 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:06:55.365Z - 
+Message: The agent request has been BLOCKED since Wed, 19 Mar 2025 00:06:15 GMT 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T00:08:11.566Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:13:32.982Z - 
+Message: ValidationError: agentId: Path `agentId` is required.
+From: ValidationError: AgenceStoreDeliveryAgent validation failed: agentId: Path `agentId` is required.
+    at Document.invalidate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\document.js:3285:32)
+    at C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\document.js:3046:17
+    at C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\schemaType.js:1388:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:77:11)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:04:40.533Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:05:36.019Z - 
+Message: Agent already added to this store 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:05:49.655Z - 
+Message: The agent request has been BLOCKED since Tue, 18 Mar 2025 23:51:23 GMT 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:06:04.470Z - 
+Message: You are not authorized to update this agent status 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:06:32.072Z - 
+Message: You are not authorized to update this agent status 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:06:55.365Z - 
+Message: The agent request has been BLOCKED since Wed, 19 Mar 2025 00:06:15 GMT 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:13:32.983Z - 
+Message: You are not authorized to update this agent status 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T00:13:32.983Z - 
+Message: AgenceStoreDeliveryAgent validation failed: agentId: Path `agentId` is required.
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:13:55.480Z - 
+Message: Agent already added to this store
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:04:40.533Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:05:36.019Z - 
+Message: Agent already added to this store 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:05:49.655Z - 
+Message: The agent request has been BLOCKED since Tue, 18 Mar 2025 23:51:23 GMT 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:06:04.470Z - 
+Message: You are not authorized to update this agent status 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:06:32.072Z - 
+Message: You are not authorized to update this agent status 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:06:55.365Z - 
+Message: The agent request has been BLOCKED since Wed, 19 Mar 2025 00:06:15 GMT 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:13:32.983Z - 
+Message: You are not authorized to update this agent status 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T00:13:55.480Z - 
+Message: AgenceStoreDeliveryAgent validation failed: agentId: Path `agentId` is required. 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T08:47:21.677Z - 
+Message: Agent already added to this store
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:47:21.677Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T08:49:09.789Z - 
+Message: Agent already added to this store
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:47:21.677Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:49:09.789Z - 
+Message: Agent already added to this store 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T08:54:19.569Z - 
+Message: This Agent's Request has been BLOCKED
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:54:19.570Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T08:55:51.012Z - 
+Message: TypeError: Error in requestAgentInStore: Cannot read properties of null (reading 'requestStatus')
+From: TypeError: Error in requestAgentInStore: Cannot read properties of null (reading 'requestStatus')
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:795:48
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:56:53.215Z - 
+Message: ValidationError: storeId: Path `storeId` is required.
+From: ValidationError: AgenceStoreDeliveryAgent validation failed: storeId: Path `storeId` is required.
+    at Document.invalidate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\document.js:3285:32)
+    at C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\document.js:3046:17
+    at C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\schemaType.js:1388:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:77:11)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:56:53.215Z - 
+Message: AgenceStoreDeliveryAgent validation failed: storeId: Path `storeId` is required.
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:56:53.216Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T08:58:30.347Z - 
+Message: Agent link not found
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:56:53.216Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:58:30.348Z - 
+Message: AgenceStoreDeliveryAgent validation failed: storeId: Path `storeId` is required. 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T08:58:48.172Z - 
+Message: This Agent's Request has been BLOCKED
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:56:53.216Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:58:30.348Z - 
+Message: AgenceStoreDeliveryAgent validation failed: storeId: Path `storeId` is required. 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:58:48.172Z - 
+Message: Agent link not found 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T08:59:07.609Z - 
+Message: This Agent's Request has been BLOCKED
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:56:53.216Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:58:30.348Z - 
+Message: AgenceStoreDeliveryAgent validation failed: storeId: Path `storeId` is required. 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:58:48.172Z - 
+Message: Agent link not found 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:59:07.609Z - 
+Message: This Agent's Request has been BLOCKED 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T08:59:33.758Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:59:49.617Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T09:00:22.144Z - 
+Message: AgenceStoreDeliveryAgent validation failed: agentId: Path `agentId` is required.
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T09:00:22.144Z - 
+Message: ValidationError: agentId: Path `agentId` is required.
+From: ValidationError: AgenceStoreDeliveryAgent validation failed: agentId: Path `agentId` is required.
+    at Document.invalidate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\document.js:3285:32)
+    at C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\document.js:3046:17
+    at C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\schemaType.js:1388:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:77:11)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:56:53.216Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:58:30.348Z - 
+Message: AgenceStoreDeliveryAgent validation failed: storeId: Path `storeId` is required. 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:58:48.172Z - 
+Message: Agent link not found 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:59:07.609Z - 
+Message: This Agent's Request has been BLOCKED 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T09:00:22.144Z - 
+Message: This Agent's Request has been BLOCKED 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T09:00:58.025Z - 
+Message: This Agent's Request has been BLOCKED
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:56:53.216Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:58:30.348Z - 
+Message: AgenceStoreDeliveryAgent validation failed: storeId: Path `storeId` is required. 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:58:48.172Z - 
+Message: Agent link not found 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:59:07.609Z - 
+Message: This Agent's Request has been BLOCKED 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T09:00:22.144Z - 
+Message: This Agent's Request has been BLOCKED 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T09:00:58.025Z - 
+Message: AgenceStoreDeliveryAgent validation failed: agentId: Path `agentId` is required. 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T08:56:53.216Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:58:30.348Z - 
+Message: AgenceStoreDeliveryAgent validation failed: storeId: Path `storeId` is required. 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:58:48.172Z - 
+Message: Agent link not found 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T08:59:07.609Z - 
+Message: This Agent's Request has been BLOCKED 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T09:00:22.144Z - 
+Message: This Agent's Request has been BLOCKED 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T09:00:58.025Z - 
+Message: AgenceStoreDeliveryAgent validation failed: agentId: Path `agentId` is required. 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T09:04:38.121Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T09:14:31.717Z - 
+Message: You are not allowed to create a store, please contact our support team if this is not suppose to happen. 
+Code Status: 403 
+Back-Office Code: PERM134 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T09:14:31.717Z - 
+Message: You are not allowed to create a store, please contact our support team if this is not suppose to happen. 
+Code Status: 403 
+Back-Office Code: PERM134 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T09:15:59.848Z - 
+Message: You are not allowed to create a store, please contact our support team if this is not suppose to happen. 
+Code Status: 403 
+Back-Office Code: PERM134 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T09:14:31.717Z - 
+Message: You are not allowed to create a store, please contact our support team if this is not suppose to happen. 
+Code Status: 403 
+Back-Office Code: PERM134 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T09:15:59.848Z - 
+Message: You are not allowed to create a store, please contact our support team if this is not suppose to happen. 
+Code Status: 403 
+Back-Office Code: PERM134 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T09:16:39.457Z - 
+Message: You are not allowed to create a store, please contact our support team if this is not suppose to happen. 
+Code Status: 403 
+Back-Office Code: PERM134 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T09:14:31.717Z - 
+Message: You are not allowed to create a store, please contact our support team if this is not suppose to happen. 
+Code Status: 403 
+Back-Office Code: PERM134 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T09:15:59.848Z - 
+Message: You are not allowed to create a store, please contact our support team if this is not suppose to happen. 
+Code Status: 403 
+Back-Office Code: PERM134 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T09:16:39.457Z - 
+Message: You are not allowed to create a store, please contact our support team if this is not suppose to happen. 
+Code Status: 403 
+Back-Office Code: PERM134 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T09:17:21.385Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T10:15:18.473Z - 
+Message: MongoServerError: unknown top level operator: $sort. If you have a field name that starts with a '$' symbol, consider using $getField or $setField.
+From: MongoServerError: unknown top level operator: $sort. If you have a field name that starts with a '$' symbol, consider using $getField or $setField.
+    at Connection.sendCommand (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:281:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Connection.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cmap\connection.js:304:26)
+    at async Server.command (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\sdam\server.js:169:24)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+    at async FindCursor._initialize (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\find_cursor.js:55:26)
+    at async [kInit] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:454:27)
+    at async next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:514:13)
+    at async [Symbol.asyncIterator] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:160:34)
+    at async FindCursor.toArray (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\cursor\abstract_cursor.js:273:26)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T10:15:18.476Z - 
+Message: unknown top level operator: $sort. If you have a field name that starts with a '$' symbol, consider using $getField or $setField.
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-19T10:15:18.476Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-19T10:44:17.765Z - 
+Message: SyntaxError: Expected double-quoted property name in JSON at position 337
+From: SyntaxError: Expected double-quoted property name in JSON at position 337
+    at JSON.parse (<anonymous>)
+    at parse (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\node_modules\body-parser\lib\types\json.js:89:19)
+    at C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\node_modules\body-parser\lib\read.js:128:18
+    at AsyncResource.runInAsyncScope (node:async_hooks:206:9)
+    at invokeCallback (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\node_modules\raw-body\index.js:231:16)
+    at done (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\node_modules\raw-body\index.js:220:7)
+    at IncomingMessage.onEnd (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\node_modules\raw-body\index.js:280:7)
+    at IncomingMessage.emit (node:events:518:28)
+    at endReadableNT (node:internal/streams/readable:1696:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T14:55:14.821Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T14:55:14.821Z - 
+Message: Your session has expired. Please log in again to continue. 
+Code Status: 401 
+Back-Office Code: AU406 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:03:48.674Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:09:42.906Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:09:42.906Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:08.899Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:09:42.906Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:08.899Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:10.979Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:09:42.906Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:08.899Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:10.979Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:11:28.989Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:15:29.623Z - 
+Message: TypeError: Cannot read properties of undefined (reading 'findOne')
+From: TypeError: Cannot read properties of undefined (reading 'findOne')
+    at DBManager.getOne (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:82:50)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/auth.service.js:185:52
+    at new Promise (<anonymous>)
+    at AuthService.login (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/auth.service.js:182:16)
+    at ipAddr (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/auth.service.js:377:24)
+    at new Promise (<anonymous>)
+    at AuthService.checkLoginAttemp (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/auth.service.js:376:16)
+    at loginEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/auth.controller.js:28:10)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:09:42.906Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:08.899Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:10.979Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:11:28.989Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:15:29.623Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:09:42.906Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:08.899Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:10.979Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:11:28.989Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:15:29.623Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:15.189Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:09:42.906Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:08.899Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:10.979Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:11:28.989Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:15:29.623Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:15.189Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:24.925Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:09:42.906Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:08.899Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:10.979Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:11:28.989Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:15:29.623Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:15.189Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:24.925Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:31.540Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:09:42.906Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:08.899Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:10.979Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:11:28.989Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:15:29.623Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:15.189Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:24.925Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:31.540Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:59.723Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:09:42.906Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:08.899Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:10.979Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:11:28.989Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:15:29.623Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:15.189Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:24.925Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:31.540Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:59.723Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:17:06.117Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:09:42.906Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:08.899Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:10.979Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:11:28.989Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:15:29.623Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:15.189Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:24.925Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:31.540Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:59.723Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:17:06.117Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:17:13.065Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:18:19.098Z - 
+Message: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: primaryPhone_1 dup key: { primaryPhone: "+14155559981" }
+From: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: primaryPhone_1 dup key: { primaryPhone: "+14155559981" }
+    at InsertOneOperation.execute (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:09:42.906Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:08.899Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:10.979Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:11:28.989Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:15:29.623Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:15.189Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:24.925Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:31.540Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:59.723Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:17:06.117Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:17:13.065Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:18:19.098Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:18:43.953Z - 
+Message: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: email_1 dup key: { email: "johnde@example.com" }
+From: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.agenceadmins index: email_1 dup key: { email: "johnde@example.com" }
+    at InsertOneOperation.execute (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:09:42.906Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:08.899Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:10.979Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:11:28.989Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:15:29.623Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:15.189Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:24.925Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:31.540Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:59.723Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:17:06.117Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:17:13.065Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:18:19.098Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:18:43.953Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:19:32.301Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:09:42.906Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:08.899Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:10.979Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:11:28.989Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:15:29.623Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:15.189Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:24.925Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:31.540Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:59.723Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:17:06.117Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:17:13.065Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:18:19.098Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:18:43.953Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:19:48.875Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:09:42.906Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:08.899Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:10.979Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:11:28.989Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:15:29.623Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:15.189Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:24.925Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:31.540Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:59.723Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:17:06.117Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:17:13.065Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:18:19.098Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:18:43.953Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:19:48.875Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:20:13.534Z - 
+Message: Please provide your password to proceed. 
+Code Status: 401 
+Back-Office Code: AU411 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:09:42.906Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:08.899Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:10.979Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:11:28.989Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:15:29.623Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:15.189Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:24.925Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:31.540Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:59.723Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:17:06.117Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:17:13.065Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:18:19.098Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:18:43.953Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:19:48.875Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:20:13.534Z - 
+Message: Please provide your password to proceed. 
+Code Status: 401 
+Back-Office Code: AU411 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:23:03.833Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:09:42.906Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:08.899Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:10:10.979Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:11:28.989Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:15:29.623Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:15.189Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:24.925Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:31.540Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:16:59.723Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:17:06.117Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:17:13.065Z - 
+Message: The password you have entered is incorrect. 
+Code Status: 401 
+Back-Office Code: AU405 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:18:19.098Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:18:43.953Z - 
+Message: This account already exists 
+Code Status: 401 
+Back-Office Code: AU413 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:19:48.875Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:20:13.534Z - 
+Message: Please provide your password to proceed. 
+Code Status: 401 
+Back-Office Code: AU411 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:23:03.833Z - 
+Message: The server does not support the resource requested. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM101 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:23:29.064Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:24:00.530Z - 
+Message: TypeError: Error in getStoreDetailById: Cannot destructure property 'storeId' of 'req.cleanStoreId' as it is undefined.
+From: TypeError: Error in getStoreDetailById: Cannot destructure property 'storeId' of 'req.cleanStoreId' as it is undefined.
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:297:25
+    at new Promise (<anonymous>)
+    at StoreService.getStoreInfo (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:295:16)
+    at getStoreInfoEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/store.controller.js:32:11)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/permission.midware.js:14:24)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authStrictToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:23:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:25:05.532Z - 
+Message: TypeError: Error in getStoreDetailById: Cannot destructure property 'storeId' of 'req.cleanStoreId' as it is undefined.
+From: TypeError: Error in getStoreDetailById: Cannot destructure property 'storeId' of 'req.cleanStoreId' as it is undefined.
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:297:25
+    at new Promise (<anonymous>)
+    at StoreService.getStoreInfo (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:295:16)
+    at getStoreInfoEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/store.controller.js:32:11)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/permission.midware.js:14:24)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authStrictToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:23:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:27:11.011Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:28:26.563Z - 
+Message: Store not found
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:28:26.564Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:28:26.564Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:31:03.769Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:38:46.424Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:38:46.424Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:39:13.153Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:39:13.153Z - 
+Message: Store ID is required
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:38:46.424Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:39:13.153Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:39:29.776Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:41:54.930Z - 
+Message: Invalid request. Please login again.
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:41:54.931Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:43:43.958Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:43:43.958Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:43:58.972Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:43:58.972Z - 
+Message: Invalid request, Store Id not found
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:44:35.620Z - 
+Message: Invalid request, Store Id not found
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:44:35.620Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:45:08.421Z - 
+Message: Invalid request, Store Id not found
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:45:08.422Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:48:39.639Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:49:02.210Z - 
+Message: TypeError: Error in getStoreBottles: Cannot destructure property 'storeId' of 'req.cleanStoreIdData' as it is undefined.
+From: TypeError: Error in getStoreBottles: Cannot destructure property 'storeId' of 'req.cleanStoreIdData' as it is undefined.
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:587:34
+    at new Promise (<anonymous>)
+    at StoreService.getStoreBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:584:16)
+    at getStoreBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/store.controller.js:86:11)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/permission.midware.js:14:24)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authStrictToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:23:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:49:51.192Z - 
+Message: TypeError: Error in getStoreBottles: Cannot destructure property 'storeId' of 'req.cleanStoreIdData' as it is undefined.
+From: TypeError: Error in getStoreBottles: Cannot destructure property 'storeId' of 'req.cleanStoreIdData' as it is undefined.
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:587:34
+    at new Promise (<anonymous>)
+    at StoreService.getStoreBottles (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:584:16)
+    at getStoreBottlesEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/store.controller.js:86:11)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/permission.midware.js:14:24)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authStrictToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:23:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:51:16.176Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T15:52:38.014Z - 
+Message: Logs saved
+From: addLogs
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:53:31.507Z - 
+Message: TypeError: Error in getStoreAssistants: Cannot destructure property 'storeId' of 'req.cleanStoreIdData' as it is undefined.
+From: TypeError: Error in getStoreAssistants: Cannot destructure property 'storeId' of 'req.cleanStoreIdData' as it is undefined.
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:751:34
+    at new Promise (<anonymous>)
+    at StoreService.getStoreAssistants (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:748:16)
+    at getStoreAssistantsEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/store.controller.js:116:11)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/permission.midware.js:14:24)
+    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
+    at authStrictToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:23:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:54:26.434Z - 
+Message: Store ID is required
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T15:54:26.434Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T16:13:59.024Z - 
+Message: Store ID is required
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T16:13:59.025Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T16:16:23.767Z - 
+Message: Store ID is required
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T16:13:59.025Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T16:16:23.767Z - 
+Message: Store ID is required 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T16:22:16.395Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T16:22:16.394Z - 
+Message: Store ID is required
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T16:22:32.984Z - 
+Message: SyntaxError: Expected double-quoted property name in JSON at position 81
+From: SyntaxError: Expected double-quoted property name in JSON at position 81
+    at JSON.parse (<anonymous>)
+    at parse (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\node_modules\body-parser\lib\types\json.js:89:19)
+    at C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\node_modules\body-parser\lib\read.js:128:18
+    at AsyncResource.runInAsyncScope (node:async_hooks:206:9)
+    at invokeCallback (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\node_modules\raw-body\index.js:231:16)
+    at done (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\node_modules\raw-body\index.js:220:7)
+    at IncomingMessage.onEnd (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\node_modules\raw-body\index.js:280:7)
+    at IncomingMessage.emit (node:events:518:28)
+    at endReadableNT (node:internal/streams/readable:1696:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T16:36:05.737Z - 
+Message: Invalid request, Store ID or Agent ID is required
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T16:36:05.738Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T17:01:59.887Z - 
+Message: Store ID is required
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T17:01:59.888Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T17:01:59.888Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T17:02:42.862Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T17:03:34.112Z - 
+Message: Store ID is required
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T17:03:34.112Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T17:05:41.714Z - 
+Message: TypeError: Error in getStoresAdmins: Cannot read properties of undefined (reading 'toString')
+From: TypeError: Error in getStoresAdmins: Cannot read properties of undefined (reading 'toString')
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:774:47
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T17:06:21.641Z - 
+Message: TypeError: Error in getStoresAdmins: Cannot read properties of undefined (reading 'toString')
+From: TypeError: Error in getStoresAdmins: Cannot read properties of undefined (reading 'toString')
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:774:47
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T17:06:50.653Z - 
+Message: TypeError: Error in getStoresAdmins: Cannot read properties of undefined (reading 'toString')
+From: TypeError: Error in getStoresAdmins: Cannot read properties of undefined (reading 'toString')
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:775:47
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T17:08:40.222Z - 
+Message: TypeError: Error in getStoresAdmins: Cannot read properties of undefined (reading 'toString')
+From: TypeError: Error in getStoresAdmins: Cannot read properties of undefined (reading 'toString')
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/store.service.js:775:47
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T17:10:11.368Z - 
+Message: Unauthorized: Only super users and store owners can view admins
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T17:10:11.368Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T17:11:19.522Z - 
+Message: Unauthorized: Only super users and store owners can view admins
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-20T17:11:19.522Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-20T17:17:24.225Z - 
+Message: Sorry, we couldn't find your account. Please make sure you've entered the correct information 
+Code Status: 404 
+Back-Office Code: AU404 
+Context: undefined 
