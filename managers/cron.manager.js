@@ -4,7 +4,9 @@ import Queue from "bull";
 dotenv.config()
 
 export class CronManager {
-    constructor() { }
+    constructor() {
+        this.processors = {};
+    }
 
     everyDay(load = () => { console.log('No function set for Every Day') }) {
         if (typeof load !== "function") return null
@@ -56,14 +58,34 @@ export class CronManager {
         });
     }
 
-    doJob({ queueName = "newJobs", job = () => { console.log('No function set for Every New Year') }, wait = 60 }) {
-        if (typeof job !== "function" || typeof wait !== "number") return null
-        const queues = new Queue(queueName, 'redis://127.0.0.1:6379')
-        const newJob = queues.add(
-            { job },
-            { delay: wait * 1000 }
-        );
-        return newJob;
+    // async doJob({ queueName = "newJobs", job = () => { console.log('No function set for Every New Year') }, wait = 60 }) {
+    //     if (typeof job !== "function" || typeof wait !== "number") return null
+    //     const queues = new Queue(queueName, 'redis://127.0.0.1:6379')
+    //     const newJob = await queues.add(
+    //         { job },
+    //         { delay: wait * 1000 }
+    //     );
+    //     return newJob;
+    // }
+
+    // In your Job class
+    async setJob({ queueName = "newJobQueue", data = {}, wait = 60 }) {
+        try {
+            if (typeof wait !== "number") throw new Error("Wait time must be a number");
+            if (typeof data !== "object") throw new Error("Data must be an object");
+
+            const queues = new Queue(queueName, 'redis://127.0.0.1:6379')
+
+            // add the job to the queue
+            const newJob = await queues.add(
+                { ...data },
+                { delay: wait * 1000 }
+            );
+
+            return newJob;
+        } catch (error) {
+            throw error;
+        }
     }
 
     findJobById({ queueName = "newJobs", jobId }) {

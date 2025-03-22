@@ -1,6 +1,6 @@
 import express from 'express';
 // import { loginEnd, registerEnd } from '../controllers/auth.controller.js'
-import { checkOrderInfo } from '../middlewares/checker.midware.js';
+import { checkChangeOrderStatusInfo, checkOrderInfo } from '../middlewares/checker.midware.js';
 import {
     getMyOrdersEnd,
     getStoreOrdersEnd,
@@ -19,6 +19,7 @@ import {
 import { authStrictToken, authToken } from '../middlewares/auth.midware.js';
 import { checkChangeStatusPermission, checkPermissions } from '../middlewares/permission.midware.js';
 import { UploadService } from '../services/upload.service.js';
+import { resetAgentProcessor } from "../middlewares/processes.midware.js";
 
 const router = express.Router();
 
@@ -33,12 +34,13 @@ router.post(
 );
 router.patch(
     '/order/update',
+    resetAgentProcessor,
     authStrictToken,
     checkPermissions,
     checkOrderInfo,
     updateOrdersEnd
 );
-router.patch('/order/status', authStrictToken, checkPermissions, checkChangeStatusPermission, changeOrderStatusEnd);
+router.patch('/order/status', authStrictToken, checkPermissions, checkChangeStatusPermission, checkChangeOrderStatusInfo, changeOrderStatusEnd);
 // router.delete('/order/delete', authStrictToken, checkPermissions, deleteOrdersEnd);
 
 // user

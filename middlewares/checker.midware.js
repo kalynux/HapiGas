@@ -179,6 +179,7 @@ export function checkStoreInfo(req, res, next) {
     req.body.paymentMethods = req.body.paymentMethods ? JSON.parse(req.body.paymentMethods) : isNewStore ? [] : undefined;
     req.body.openingHours = req.body.openingHours ? JSON.parse(req.body.openingHours) : isNewStore ? [] : undefined;
     req.body.servicesOffered = req.body.servicesOffered ? JSON.parse(req.body.servicesOffered) : isNewStore ? [] : undefined;
+    req.body.serviceFee = req.body.serviceFee ? Number(req.body.serviceFee) : isNewStore ? [] : undefined;
     // req.body.imagesToReplace = req.body.imagesToReplace ? JSON.parse(req.body.imagesToReplace) : isNewStore ? [] : undefined;
     req.body.replaceBanner = req.body.replaceBanner ? utils.stringToBoolean(req.body.replaceBanner) : false;
     req.body.replaceLogo = req.body.replaceLogo ? utils.stringToBoolean(req.body.replaceLogo) : false;
@@ -267,9 +268,9 @@ export function checkStoreBottleInfo(req, res, next) {
 
 // ORDERS
 export function checkOrderInfo(req, res, next) {
-    const isNewOrder = req.body.backAction == "addOrder";
+    const isNewOrder = req.body.backAction == "addOrders";
 
-    const { success, data, error } = validation[isNewOrder ? 'zIsValidNewOrderInput' : 'zIsValidUpdateOrderInput'](req.body);
+    const { success, data, error } = validation[isNewOrder ? 'zIsValidNewOrderInput' : 'zIsValidUpdateOrderInput'](req.body.params);
 
     if (success && !!data) {
         req['cleanOrderData'] = data;
@@ -289,7 +290,7 @@ export function checkChangeOrderStatusInfo(req, res, next) {
     const { success, data, error } = validation.zIsValidChangeOrderStatusInput(req.body);
 
     if (success && !!data) {
-        req['cleanOrderData'] = data;
+        req['cleanChangeOrderStatusData'] = data;
         next();
     } else {
         res.send(

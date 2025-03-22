@@ -34,9 +34,9 @@ export function checkChangeStatusPermission(req, res, next) {
             if (hasPermission) {
                 return next();
             } else {
-                const errorMessage = resp.getRes(resp.getError('orderStatus', newStatus));
-                if (errorMessage) return res.send(errorMessage);
-                return res.send(resp.getRes(resp.getError('permission', 'badAction')));
+                const errorMessage = resp.getError('orderStatus', newStatus);
+                if (errorMessage) return res.send(resp.getRes(errorMessage));
+                return res.send(resp.getRes(resp.getError('orderStatus', 'badAction')));
             }
         } else {
             return res.send(resp.getRes(resp.getError('permission', 'unknownUser')));

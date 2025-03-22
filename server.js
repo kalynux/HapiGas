@@ -77,7 +77,7 @@ app.use(
 // app.use(bodyParser.urlencoded({ limit: "20mb", extended: true }));
 app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true }));
-app.use(Limiter);
+// app.use(Limiter);
 
 // sanitise the inputs
 app.use(MongoSanitizer());

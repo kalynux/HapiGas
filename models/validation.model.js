@@ -368,8 +368,8 @@ export const agenceAdminUpdateSchema = z
 
 export const agenceStoreSchema = z
     .object({
-        name: z.string().min(3).max(50, "Name must be at most 50 characters long").min(2, "Name must be at least 2 characters long"),
-        storeCode: z.string().min(3).max(7, "Store-Code must be at most 7 characters long").min(5, "Store-Code must be at least 5 characters long"),
+        name: z.string().max(30, "Name must be at most 30 characters long").min(3, "Name must be at least 3 characters long"),
+        storeCode: z.string().max(10, "Store-Code must be at most 10 characters long").min(5, "Store-Code must be at least 5 characters long"),
         description: z.string(),
         logo: z.string().url("Logo must be a valid URL"),
         banner: z.string().url("Banner must be a valid URL"),
@@ -389,6 +389,7 @@ export const agenceStoreSchema = z
             })
         ),
         servicesOffered: z.array(z.string()),
+        serviceFee: z.number().int().min(1),
         paymentMethods: z.array(z.string()),
         bottles: z.array(z.object({
             number: z.number(), // the number of the bottle in stock
@@ -572,6 +573,7 @@ export const newStoreSchema = z
             })
         ).optional(), // Optional
         servicesOffered: z.array(z.string()).optional(), // Optional
+        serviceFee: z.number().int().min(1),
         paymentMethods: z.array(z.string()).optional(), // Optional
         owner: z.string().optional(), // Optional (assuming it's an ObjectId as a string)
     })
@@ -638,6 +640,7 @@ export const updateStoreSchema = z
             })
         ),
         servicesOffered: z.array(z.string()),
+        serviceFee: z.number().int().min(1),
         paymentMethods: z.array(z.string()),
         // imagesToReplace: z.array(
         //     z.object({
@@ -680,20 +683,22 @@ export const storeBottlesSchema = z
 
 export const newOrderSchema = z
     .object({
+        userId: objectIdValidationSchema,
         storeId: objectIdValidationSchema,
         agentId: objectIdValidationSchema,
         orderItems: z.array(z.object({
             gasBottleId: objectIdValidationSchema,
-            quantity: z.number(),
-            service_fee: z.number().int().min(0),
-            delivery_fee: z.number().int().min(0),
+            quantity: z.number()
         })),
-        totalAmount: z.number(),
-        status: z.string(),
+        paymentInfo: z.object({
+            paymentMethod: z.string().toUpperCase(),
+        }),
+        totalAmount: z.number().int().min(1),
         deliveryAddress: z.string(),
     })
     .partial({
-        status: true,
+        userId: true,
+        agentId: true,
     });
 
 export const updateOrderSchema = z
@@ -704,18 +709,24 @@ export const updateOrderSchema = z
         orderItems: z.array(z.object({
             gasBottleId: objectIdValidationSchema,
             quantity: z.number(),
-            service_fee: z.number().int().min(0),
-            delivery_fee: z.number().int().min(0),
         })),
+        paymentInfo: z.object({
+            paymentMethod: z.string().toUpperCase(),
+        }),
         totalAmount: z.number(),
         deliveryAddress: z.string(),
+        deliveryChargeFee: z.number().int().min(1),
+        deliveryPercentFee: z.number().int().min(1),
     })
     .partial({
         storeId: true,
         agentId: true,
         orderItems: true,
+        paymentInfo: true,
         totalAmount: true,
         deliveryAddress: true,
+        deliveryChargeFee: true,
+        deliveryPercentFee: true,
     });
 
 export const changeOrderStatusSchema = z

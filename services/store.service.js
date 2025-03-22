@@ -28,6 +28,28 @@ export class StoreService extends LogsService {
         this.fileManager = new FileManager();
     }
 
+
+    async getStoreServiceFee(storeId) {
+        try {
+            if (!storeId) throw new Error("Store ID is required");
+
+            const { data, status } = await this.db.getOne({
+                modelName: COLLECTION.AGENCE_STORES,
+                filters: { _id: storeId },
+                restrictions: { serviceFee: 1 },
+            });
+
+            if (status === 'error' || !!!data) {
+                return this.resp.getError(undefined, undefined, data);
+            }
+            console.log({ data, status })
+            return data;
+        } catch (error) {
+            error.message = `Error getStoreServiceFee: ${error.message}`;
+            return error;
+        }
+    };
+
     addStore({ req, res }) {
         return new Promise(async (resolve, reject) => {
             try {

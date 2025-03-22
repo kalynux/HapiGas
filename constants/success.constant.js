@@ -116,6 +116,16 @@ const successCode = {
         message: 'Bottle updated successfully',
         code: 'SU360',
     },
+    updatedOrder: {
+        status: 200,
+        message: 'Order updated successfully',
+        code: 'SU360',
+    },
+    updatedOrderStatus: {
+        status: 200,
+        message: 'Order Status updated successfully',
+        code: 'SU360',
+    },
     addedNewBottle: {
         status: 201,
         message: 'New bottle added successfully',

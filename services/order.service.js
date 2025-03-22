@@ -13,6 +13,8 @@ import successCode from '../constants/success.constant.js';
 import PermisionManager from '../managers/perm.manager.js';
 import { UploadService } from './upload.service.js';
 import { CronManager } from "../managers/cron.manager.js";
+import { BottleService } from "./bottle.service.js";
+import { StoreService } from "./store.service.js";
 // import { RDB } from '../redis/redis.service.js';
 
 export class OrderService {
@@ -29,8 +31,11 @@ export class OrderService {
         this.db = new DBManager();
         this.upload = new UploadService();
         this.jobs = new CronManager();
+        this.store = new StoreService()
+        this.bottle = new BottleService()
         this.userOldOrderStatus = [ORDER_STATUS.ON_RETURN, ORDER_STATUS.DELIVERED, ORDER_STATUS.COMPLETED, ORDER_STATUS.CANCELLED]
         this.storeOldOrderStatus = [ORDER_STATUS.COMPLETED, ORDER_STATUS.CANCELLED]
+        this.userRestrictions = { deliveryPercentFee: 0, deliveryChargeFee: 0, totalServiceFee: 0, totalDeliveryFee: 0, 'paymentInfo.paymentTransactionId': 0, storeOrderCode: 0 }
     }
 
     getOrderById({ req, res }) {
@@ -95,38 +100,93 @@ export class OrderService {
         });
     }
 
+    async calculateOrderAmount(details) {
+
+        // Get the store service fee
+        const storeData = await this.store.getStoreServiceFee(details.storeId);
+        if (storeData instanceof Error) {
+            throw new Error(`Failed to get service fee for Store ID ${details.storeId}`);
+        }
+
+        // Initialize totals
+        let totalItemsCost = 0;
+        let totalFee = 0;
+
+        const bottlePricePromises = details.orderItems.map(async item => {
+            const price = await this.bottle.getBottlePrice(item.gasBottleId);
+            if (price instanceof Error) {
+                throw new Error(`Failed to get price for bottle ID ${item.gasBottleId}`);
+            }
+            return {
+                bottleId: item.gasBottleId,
+                price: price,
+                quantity: item.quantity
+            };
+        });
+
+        const bottlePrices = await Promise.all(bottlePricePromises);
+
+        // Calculate totals
+        bottlePrices.forEach(item => {
+            const itemTotal = item.price * item.quantity;
+            totalItemsCost += itemTotal;
+        });
+
+        // Calculate service fee (proportional to total items cost divided by 10000)
+        totalFee = Math.floor((totalItemsCost / 10000) * storeData.serviceFee);
+
+        // Update order details with calculated values
+        const orderItems = details.orderItems.map(item => {
+            const bottleInfo = bottlePrices.find(b => b.bottleId.toString() === item.gasBottleId.toString());
+            return {
+                ...item,
+                unitPrice: bottleInfo.price,
+                totalPrice: bottleInfo.price * item.quantity
+            };
+        });
+
+        return {
+            totalFee,
+            totalItemsCost,
+            orderItems
+        }
+    }
+
     addOrders({ req, res }) {
         return new Promise(async (resolve, reject) => {
-            const details = req.cleanOrderData;
-            const { userId } = req.authInfo;
+            try {
+                const details = req.cleanOrderData;
+                const { userId, role } = req.authInfo;
 
-            const userOrderCode = Number(this.utils.generateRandomString({ type: 'number', length: 6 }))
-            const storeOrderCode = Number(this.utils.generateRandomString({ type: 'number', length: 6 }))
-            const orderCode = (this.utils.generateRandomString({ type: 'alphaNumeric', length: 9 })).toUpperCase()
+                if (role !== ROLE.USER && !details.userId) throw new Error("User ID is required for this operation");
+                const targetUserId = details.userId || userId;
 
-            // check if the total is actually the total the user should pay for
-            let totalServiceFee = 0;
-            let totalDeliveryFee = 0;
 
-            details.orderItems.forEach(item => {
-                totalServiceFee += item.service_fee * item.quantity;
-                totalDeliveryFee += item.delivery_fee * item.quantity;
-            });
+                const userOrderCode = Number(this.utils.generateRandomString({ type: 'number', length: 6 }))
+                const storeOrderCode = Number(this.utils.generateRandomString({ type: 'number', length: 6 }))
+                const orderCode = (this.utils.generateRandomString({ type: 'alphaNumeric', length: 9 })).toUpperCase()
 
-            details["totalServiceFee"] = totalServiceFee;
-            details["totalDeliveryFee"] = totalDeliveryFee;
-            details["totalAmount"] = totalServiceFee + totalDeliveryFee;
+                const { totalFee, totalItemsCost, orderItems } = await this.calculateOrderAmount(details);
 
-            const { data, status } = await this.db.save({
-                modelName: COLLECTION.ORDERS,
-                data: { ...details, userId, userOrderCode, storeOrderCode, orderCode },
-            });
+                // Set the totals in the order details
+                details.totalFee = totalFee;
+                details.totalAmount = totalItemsCost + totalFee;
+                details.orderItems = orderItems;
 
-            if (status === 'error' || !!!data) {
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+                const { data, status } = await this.db.save({
+                    modelName: COLLECTION.ORDERS,
+                    data: { ...details, userId: targetUserId, userOrderCode, storeOrderCode, orderCode },
+                });
+
+                if (status === 'error' || !!!data) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+                }
+
+                return resolve(this.resp.getRes(data));
+            } catch (error) {
+                error.message = `Error in addOrders: ${error.message}`;
+                reject(error);
             }
-
-            return resolve(this.resp.getRes(data));
         });
     }
 
@@ -137,13 +197,13 @@ export class OrderService {
 
             try {
                 // Fetch the existing order to check its current status and fields
-                const existingOrder = await this.db.getOne({
+                const { data: existingOrder, status: existingOrderStatus } = await this.db.getOne({
                     modelName: COLLECTION.ORDERS,
                     filters: { _id: orderId },
                     restrictions: this.restrictions
                 });
 
-                if (!existingOrder) {
+                if (existingOrderStatus === 'error' || !existingOrder) {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Order not found')));
                 }
 
@@ -153,7 +213,12 @@ export class OrderService {
                 let allowedUpdates = {};
 
                 if (userRole === ROLE.USER) {
-                    // USER can only update storeId, orderItems, and deliveryAddress under specific conditions
+                    // Ensure the user is updating their own order
+                    if (orderUserId.toString() !== userId.toString()) {
+                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Unauthorized to update this order')));
+                    }
+
+                    // USER can only update storeId, orderItems, payment method and deliveryAddress under specific conditions
                     if (rest.storeId && (currentStatus === ORDER_STATUS.PENDING || currentStatus === ORDER_STATUS.PROCESSING || currentStatus === ORDER_STATUS.CANCELLED)) {
                         allowedUpdates.storeId = rest.storeId;
 
@@ -164,53 +229,58 @@ export class OrderService {
                     }
 
                     if (rest.orderItems && currentStatus === ORDER_STATUS.PENDING) {
-                        allowedUpdates.orderItems = rest.orderItems;
+                        const { totalFee, totalItemsCost, orderItems } = await this.calculateOrderAmount({ ...rest, storeId: orderStoreId, });
+
+                        // Set the totals in the order details
+                        allowedUpdates.totalFee = totalFee;
+                        allowedUpdates.totalAmount = totalItemsCost + totalFee;
+                        allowedUpdates.orderItems = orderItems;
+
+                        if (!allowedUpdates.$set) allowedUpdates.$set = {};
+
+                        allowedUpdates.$set['paymentInfo.paidStatus'] = existingOrder.paymentInfo.amountPaid >= allowedUpdates.totalAmount;
+                    }
+
+                    if (rest.paymentInfo?.paymentMethod && currentStatus === ORDER_STATUS.PENDING) {
+
+                        if (!allowedUpdates.$set) allowedUpdates.$set = {};
+
+                        allowedUpdates.$set['paymentInfo.paymentMethod'] = rest.paymentInfo.paymentMethod;
                     }
 
                     if (rest.deliveryAddress && (currentStatus === ORDER_STATUS.PENDING || currentStatus === ORDER_STATUS.PROCESSING)) {
                         allowedUpdates.deliveryAddress = rest.deliveryAddress;
                     }
-
-                    // Ensure the user is updating their own order
-                    if (orderUserId.toString() !== userId.toString()) {
+                } else if (userRole === ROLE.ASSISTANT || userRole === ROLE.ADMIN) {
+                    // Ensure the admin/assistant is updating an order from their corresponding store
+                    if (orderStoreId.toString() !== storeId.toString()) {
                         return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Unauthorized to update this order')));
                     }
-                } else if (userRole === ROLE.ASSISTANT || userRole === ROLE.ADMIN) {
+
                     // ASSISTANT and ADMIN can only update agentId under specific conditions
-                    if (rest.agentId && (currentStatus === ORDER_STATUS.PENDING || currentStatus === ORDER_STATUS.PROCESSING || currentStatus === ORDER_STATUS.AWAITING)) {
+                    if (rest.agentId && (rest.deliveryChargeFee || rest.deliveryPercentFee) && (currentStatus === ORDER_STATUS.PENDING || currentStatus === ORDER_STATUS.PROCESSING || currentStatus === ORDER_STATUS.AWAITING)) {
+                        // make sure the agentId is different
+                        // if (rest.agentId.toString() === existingOrder.agentId.toString()) {
+                        //     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'The agent provided is already assigned to this order')));
+                        // }
+
                         allowedUpdates.agentId = rest.agentId;
                         allowedUpdates.agentAssignedAt = new Date();
 
+                        // calculate the delivery and service fee
+                        const totalFee = existingOrder.totalFee
+                        const totalDeliveryFee = rest.deliveryChargeFee || Math.floor((rest.deliveryPercentFee / 100) * totalFee);
+                        if (totalDeliveryFee < 0 || totalDeliveryFee >= totalFee) throw new Error("Invalid delivery fee");
+                        allowedUpdates.totalDeliveryFee = totalDeliveryFee;
+                        allowedUpdates.totalServiceFee = totalFee - totalDeliveryFee;
+                        allowedUpdates.deliveryChargeFee = rest.deliveryChargeFee || 0;
+                        allowedUpdates.deliveryPercentFee = rest.deliveryPercentFee || 0;
+
                         // Schedule a job to reset the agentId after 1 hour
-                        const job = this.jobs.doJob({
-                            queueName: "resetAgent",
-                            job: async () => {
-                                const { data, status } = await this.db.getOne({
-                                    modelName: COLLECTION.ORDERS,
-                                    filters: { _id: orderId },
-                                    restrictions: this.restrictions,
-                                });
-
-                                if (status === 'error' || !data) {
-                                    console.error('Failed to fetch order:', data);
-                                    return;
-                                }
-
-                                if (data && ['PENDING', 'PROCESSING'].includes(data.status)) {
-                                    // Reset the agentId and agentAssignedAt
-                                    data.agentId = null;
-                                    data.agentAssignedAt = null;
-
-                                    await this.db.updateOne({
-                                        modelName: COLLECTION.ORDERS,
-                                        filters: { _id: orderId },
-                                        updateData: data,
-                                    });
-
-                                    console.log(`Agent ID reset for order ${orderId} because status was not updated after 1 hour`);
-                                }
-                            },
-                            wait: 60 * 60, // 1 hour in seconds
+                        const job = await this.jobs.setJob({
+                            queueName: `resetAgent`,
+                            data: { orderId },
+                            wait: 30, // delay for 1 hour (60*60)
                         });
 
                         // Store the job ID in the order document as agent checked Id
@@ -220,11 +290,6 @@ export class OrderService {
                         if (currentStatus === ORDER_STATUS.AWAITING) {
                             allowedUpdates.status = ORDER_STATUS.PROCESSING;
                         }
-                    }
-
-                    // Ensure the admin/assistant is updating an order from their corresponding store
-                    if (orderStoreId.toString() !== storeId.toString()) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Unauthorized to update this order')));
                     }
                 } else {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Unauthorized role')));
@@ -253,8 +318,8 @@ export class OrderService {
                 return resolve(this.resp.setCustomRes({ response: this.resp.getRes(data), message: successCode.updatedOrder.message, field: 'info' }));
 
             } catch (error) {
-                console.log(`Error updating order: ${error.message}`);
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, error.message)));
+                error.message = `Error updating order: ${error.message}`;
+                reject(error);
             }
         });
     }
@@ -289,7 +354,7 @@ export class OrderService {
             const { data, status } = await this.db.getMany({
                 modelName: COLLECTION.ORDERS,
                 filters: { userId, conditions: { status: { exclude: this.userOldOrderStatus } } },
-                restrictions: { ...this.restrictions, storeOrderCode: 0 },
+                restrictions: { ...this.restrictions, ...this.userRestrictions },
             });
 
             if (status === 'error' || !!!data) {
@@ -306,7 +371,7 @@ export class OrderService {
             const { data, status } = await this.db.getMany({
                 modelName: COLLECTION.ORDERS,
                 filters: { userId, conditions: { status: { include: this.userOldOrderStatus } } },
-                restrictions: { ...this.restrictions, storeOrderCode: 0 },
+                restrictions: { ...this.restrictions, ...this.userRestrictions },
             });
 
             if (status === 'error' || !!!data) {
@@ -322,8 +387,8 @@ export class OrderService {
             const { storeId } = req.authInfo;
             const { data, status } = await this.db.getMany({
                 modelName: COLLECTION.ORDERS,
-                filters: { storeId, published: true, conditions: { status: { exclude: this.storeOldOrderStatus } } },
-                restrictions: { ...this.restrictions, userOrderCode: 0 },
+                filters: { storeId, conditions: { status: { exclude: this.storeOldOrderStatus } } },
+                restrictions: { ...this.restrictions, userOrderCode: 0, totalServiceFee: 0 },
             });
 
             if (status === 'error' || !!!data) {
@@ -339,8 +404,8 @@ export class OrderService {
             const { storeId } = req.authInfo;
             const { data, status } = await this.db.getMany({
                 modelName: COLLECTION.ORDERS,
-                filters: { storeId, published: true, conditions: { status: { include: this.storeOldOrderStatus } } },
-                restrictions: { ...this.restrictions, userOrderCode: 0 },
+                filters: { storeId, conditions: { status: { include: this.storeOldOrderStatus } } },
+                restrictions: { ...this.restrictions, userOrderCode: 0, totalServiceFee: 0 },
             });
 
             if (status === 'error' || !!!data) {
@@ -356,7 +421,7 @@ export class OrderService {
             const { userId } = req.authInfo;
             const { data, status } = await this.db.getMany({
                 modelName: COLLECTION.ORDERS,
-                filters: { agentId: userId, published: true, conditions: { status: { exclude: this.storeOldOrderStatus } } },
+                filters: { agentId: userId, conditions: { status: { exclude: this.storeOldOrderStatus } } },
                 restrictions: { ...this.restrictions, storeOrderCode: 0, userOrderCode: 0 },
             });
 
@@ -373,7 +438,7 @@ export class OrderService {
             const { userId } = req.authInfo;
             const { data, status } = await this.db.getMany({
                 modelName: COLLECTION.ORDERS,
-                filters: { agentId: userId, published: true, conditions: { status: { include: this.storeOldOrderStatus } } },
+                filters: { agentId: userId, conditions: { status: { include: this.storeOldOrderStatus } } },
                 restrictions: { ...this.restrictions, storeOrderCode: 0, userOrderCode: 0 },
             });
 
@@ -404,19 +469,23 @@ export class OrderService {
 
                 const { status: currentStatus, userId: orderUserId, storeId: orderStoreId, agentId: orderAgentId, userOrderCode: orderUserCode, storeOrderCode: orderStoreCode, agentCheckId } = existingOrder.data;
 
+                if (newStatus === currentStatus) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Order is already in the requested status')));
+                }
+
                 // Validate status change based on user role
                 let isValidStatusChange = false;
 
-                if (userRole === ROLE.USER && userId == orderUserId) {
+                if (userRole === ROLE.USER && userId.toString() == orderUserId.toString()) {
                     // USER rules
                     if (newStatus === ORDER_STATUS.DELIVERED && (currentStatus === ORDER_STATUS.ON_RETURN || currentStatus === ORDER_STATUS.IN_TRANSIT)) {
                         isValidStatusChange = true;
                     } else if (newStatus === ORDER_STATUS.CANCELLED && (currentStatus === ORDER_STATUS.PENDING || currentStatus === ORDER_STATUS.PROCESSING)) {
                         isValidStatusChange = true;
                     } else {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Invalid Status Provided')));
+                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Invalid or too early or too late status provided')));
                     }
-                } else if (userRole === ROLE.DELIVERY_AGENT && userId == orderAgentId) {
+                } else if (userRole === ROLE.DELIVERY_AGENT && userId.toString() == orderAgentId.toString()) {
                     // DELIVERY_AGENT rules
                     if (newStatus === ORDER_STATUS.AWAITING && currentStatus === ORDER_STATUS.PROCESSING) {
                         isValidStatusChange = true;
@@ -429,9 +498,9 @@ export class OrderService {
                     } else if (newStatus === ORDER_STATUS.CANCELLED && userOrderCode && userOrderCode === orderUserCode && (currentStatus === ORDER_STATUS.AWAITING || currentStatus === ORDER_STATUS.IN_TRANSIT)) {
                         isValidStatusChange = true;
                     } else {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Invalid Status Provided')));
+                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Invalid or too early or too late status provided')));
                     }
-                } else if ((userRole === ROLE.ASSISTANT || userRole === ROLE.ADMIN) && storeId == orderStoreId) {
+                } else if ((userRole === ROLE.ASSISTANT || userRole === ROLE.ADMIN) && storeId.toString() == orderStoreId.toString()) {
                     // ASSISTANT/ADMIN rules
                     if (newStatus === ORDER_STATUS.PENDING && currentStatus === ORDER_STATUS.PROCESSING) {
                         isValidStatusChange = true;
@@ -448,10 +517,10 @@ export class OrderService {
                     } else if (newStatus === ORDER_STATUS.CANCELLED && (currentStatus === ORDER_STATUS.PROCESSING || currentStatus === ORDER_STATUS.PENDING || currentStatus === ORDER_STATUS.AWAITING || currentStatus === ORDER_STATUS.IN_TRANSIT)) {
                         isValidStatusChange = true;
                     } else {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Invalid Status Provided')));
+                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Invalid or too early or too late status provided')));
                     }
                 } else {
-                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Unauthorized role')));
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'You are not authorized to change the status of this order')));
                 }
 
                 if (!isValidStatusChange) {
@@ -461,17 +530,30 @@ export class OrderService {
 
                 let dataToUpdate = { status: newStatus, ...(agentId ? { agentId } : {}) }
 
+                // if the status is updated from "PENDING" (blocking further update on the order), recalculate the fees
+                if (currentStatus === ORDER_STATUS.PENDING) {
+                    const totalFee = existingOrder.data.totalFee
+                    const totalDeliveryFee = existingOrder.data.deliveryChargeFee || Math.round((existingOrder.data.deliveryPercentFee / 100) * totalFee);
+                    if (totalDeliveryFee < 0 || totalDeliveryFee >= totalFee) throw new Error("Invalid delivery fee");
+                    dataToUpdate.totalDeliveryFee = totalDeliveryFee;
+                    dataToUpdate.totalServiceFee = totalFee - totalDeliveryFee;
+
+                    if (dataToUpdate.totalServiceFee !== existingOrder.data.totalServiceFee || dataToUpdate.totalDeliveryFee !== existingOrder.data.totalDeliveryFee) {
+                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'The Fees has been updated, Please update the order again')));
+                    }
+                }
+
                 // If the status is updated to "AWAITING", cancel the reset job
                 if (newStatus !== ORDER_STATUS.PENDING && newStatus !== ORDER_STATUS.PROCESSING && agentCheckId) {
                     const job = await this.jobs.findJobById({
-                        queueName: "resetAgent",
+                        queueName: `resetAgent`,
                         jobId: agentCheckId,
                     });
 
                     if (job) await job.remove();
 
                     dataToUpdate = { ...dataToUpdate, agentCheckId: null }
-                    console.log(`Reset job canceled for order ${orderId}`);
+                    console.log(`An agent was successfully assigned to the orderId: ${orderId}`);
                 }
 
                 // Update the order status
@@ -511,42 +593,6 @@ export class OrderService {
         return new Promise(async (resolve, reject) => {
             const { storeId } = req.authInfo;
             const { startDate, endDate } = req.body.params;
-            try {
-                const { data, status } = await this.db.getManyAg({
-                    modelName: COLLECTION.ORDERS,
-                    filters: {
-                        ag: [
-                            {
-                                $match: {
-                                    storeId, // Filter by store ID
-                                    'paymentInfo.paidStatus': true, // Only consider fully paid orders
-                                    'paymentInfo.amountLeft': 0, // Ensure no amount is left to pay
-                                    ...(startDate || endDate ? { createdAt: { ...(startDate ? { $gte: new Date(startDate) } : {}), ...(endDate ? { $lte: new Date(endDate) } : {}) } } : {}),
-                                },
-                            },
-                            {
-                                $unwind: '$orderItems', // Unwind the orderItems array
-                            },
-                            {
-                                $group: {
-                                    _id: null, // Group all orders
-                                    totalAmount: { $sum: '$orderItems.service_fee' }, // Sum the service_fee
-                                },
-                            },
-                        ]
-                    },
-                });
-
-                if (status === 'error' || !data) {
-                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
-                }
-
-                // If no orders are found, return 0
-                return resolve(this.resp.getRes(data.length > 0 ? data[0] : { totalAmount: 0 }));
-            } catch (error) {
-                console.log(`Error getting total amount for store: ${error.message}`);
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, error.message)));
-            }
         })
     }
 

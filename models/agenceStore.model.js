@@ -33,6 +33,12 @@ const agenceStoreSchema = new mongoose.Schema({
         },
     ],
     servicesOffered: [String],
+    serviceFee: {
+        type: Number,
+        default: 1000,
+        required: true,
+        min: 1,
+    },
     paymentMethods: {
         type: [String],
         default: Object.keys(PAYMENT_METHODS),

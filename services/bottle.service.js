@@ -31,6 +31,25 @@ export class BottleService {
         this.fileManager = new FileManager()
     }
 
+    async getBottlePrice(bottleId) {
+        try {
+            const { data, status } = await this.db.getOne({
+                modelName: COLLECTION.BOTTLES,
+                filters: { _id: bottleId },
+                restrictions: { price: 1 },
+            });
+
+            if (status === 'error' || !!!data) {
+                return this.resp.getError(undefined, undefined, data);
+            }
+
+            return data.price;
+        } catch (error) {
+            error.message = `Error getBottlePrice: ${error.message}`;
+            return error;
+        }
+    };
+
     getBottleById({ req, res }) {
         return new Promise(async (resolve, reject) => {
             const { role } = req.authInfo;
@@ -98,7 +117,7 @@ export class BottleService {
 
                     bottleData = updatedData.data;
                 } catch (error) {
-                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, error)));
+                    reject(this.resp.getRes(this.resp.getError(undefined, undefined, error)));
                 }
             }
 
@@ -174,8 +193,8 @@ export class BottleService {
 
                 return resolve(this.resp.setCustomRes({ response: this.resp.getRes(data), message: successCode.updatedBottle.message, field: 'info' }));
             } catch (error) {
-                console.error('Error updating bottle:', error);
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, error)));
+                error.message = `Error updateBottles: ${error.message}`;
+                reject(error);
             }
         });
     }

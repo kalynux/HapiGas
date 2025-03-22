@@ -612,7 +612,12 @@ const errors = {
             status: 400,
             message: 'The server does not support the requested status change. Please try again or contact our support team.',
             code: 'OS408',
-        }
+        },
+        badAction: {
+            status: 403,
+            message: 'This status is not supported or you don\'t have access to it. Please try again or contact our support team.',
+            code: 'OS409',
+        },
     }
 };
 

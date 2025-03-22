@@ -55,34 +55,49 @@ const orderSchema = new mongoose.Schema({
                 required: true,
                 min: 1, // Minimum quantity must be 1
             },
-            service_fee: {
+            unitPrice: {
                 type: Number,
                 required: true,
-                min: 0, // Price must not be negative
-                default: 0,
+                min: 1, // Price must not be negative
             },
-            delivery_fee: {
+            totalPrice: {
                 type: Number,
                 required: true,
-                min: 0, // Price must not be negative
-                default: 0,
-            },
+                min: 1, // Total price must not be negative
+            }
         },
     ],
+    deliveryChargeFee: {
+        type: Number,
+        min: 0,
+        default: 0,
+    },
+    deliveryPercentFee: {
+        type: Number,
+        min: 0,
+        default: 0,
+    },
     totalServiceFee: {
         type: Number,
+        default: 0,
         required: true,
-        min: 0, // Total amount must not be negative
+        min: 0,
     },
     totalDeliveryFee: {
         type: Number,
+        default: 0,
         required: true,
-        min: 0, // Total amount must not be negative
+        min: 0,
+    },
+    totalFee: {
+        type: Number,
+        required: true,
+        min: 1,
     },
     totalAmount: {
         type: Number,
         required: true,
-        min: 0, // Total amount must not be negative
+        min: 1,
     },
     paymentInfo: {
         paymentMethod: {
