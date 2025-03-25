@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import dbConnection from '../config/dbConfigs/connect.mongo.js';
 import Admins from "../models/admins.model.js";
 import AgenceAdmin from "../models/agenceAdmin.model.js";
@@ -17,7 +18,6 @@ import Tickets from "../models/tickets.model.js";
 import Users from "../models/users.model.js";
 import Utility from '../utils/util.js';
 import errorHandler from './error.manager.js';
-// import mongoose from "mongoose";
 
 const utils = new Utility();
 
@@ -39,7 +39,7 @@ export default class DBManager {
         this.Analysis = Analysis;
         this.OrderLogs = OrderLogs;
         this.Logs = Logs;
-        // this.Mongoose = mongoose;
+        this.mongoose = mongoose;
 
         dbConnection.mongoose();
     }

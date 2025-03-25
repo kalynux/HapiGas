@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import { COLLECTION, PAYMENT_REQUEST_STATUS, PAYMENT_TYPE } from "../constants/db.constant.js";
+import { Common } from "../services/common.service.js";
 
 
 const requestPaymentSchema = new mongoose.Schema({
@@ -37,7 +38,8 @@ const requestPaymentSchema = new mongoose.Schema({
     amount: {
         type: Number,
         required: true,
-        min: 1999, // atleast 2000
+        // min: 999, // atleast 1000
+        min: 100, // atleast 1000
     },
     reason: {
         type: String,
@@ -59,6 +61,16 @@ const requestPaymentSchema = new mongoose.Schema({
         type: [String],
     },
 }, { timestamps: true });
+
+requestPaymentSchema.virtual('requester', {
+    ref: function () {
+        const common = new Common();
+        return common.getCollectionForRole[this.requesterRole];
+    },
+    localField: 'requesterId',
+    foreignField: '_id',
+    justOne: true,
+});
 
 const RequestPayments = mongoose.model(COLLECTION.REQUEST_PAYMENTS, requestPaymentSchema);
 export default RequestPayments;

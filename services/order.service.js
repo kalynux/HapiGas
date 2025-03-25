@@ -65,7 +65,7 @@ export class OrderService {
             const { data, status } = await this.db.getOneWithRefs({
                 modelName: COLLECTION.ORDERS,
                 filters: { _id },
-                restrictions: { ...this.restrictions, ...restrictions },
+                restrictions: { ...(this.utils.isEmpty(restrictions) ? this.restrictions : restrictions) },
                 refs,
             })
 
@@ -172,6 +172,7 @@ export class OrderService {
                 details.totalFee = totalFee;
                 details.totalAmount = totalItemsCost + totalFee;
                 details.orderItems = orderItems;
+                details.paymentInfo.amountLeft = details.totalAmount;
 
                 const { data, status } = await this.db.save({
                     modelName: COLLECTION.ORDERS,
@@ -527,7 +528,6 @@ export class OrderService {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Invalid status change')));
                 }
 
-
                 let dataToUpdate = { status: newStatus, ...(agentId ? { agentId } : {}) }
 
                 // if the status is updated from "PENDING" (blocking further update on the order), recalculate the fees
@@ -589,11 +589,53 @@ export class OrderService {
         });
     }
 
-    getTotalAmountForStore({ res, req }) {
+    getTotalAmountForStore({ req, res }) {
         return new Promise(async (resolve, reject) => {
             const { storeId } = req.authInfo;
             const { startDate, endDate } = req.body.params;
-        })
+
+            try {
+                const dateFilter = {};
+                if (startDate || endDate) {
+                    dateFilter.createdAt = {};
+                    if (startDate) dateFilter.createdAt.$gte = new Date(startDate);
+                    if (endDate) dateFilter.createdAt.$lte = new Date(endDate);
+                }
+
+                const { data, status } = await this.db.getManyAg({
+                    modelName: COLLECTION.ORDERS,
+                    filters: {
+                        ag: [
+                            {
+                                $match: {
+                                    storeId: new this.db.mongoose.Types.ObjectId(storeId),
+                                    status: { $in: [ORDER_STATUS.COMPLETED, ORDER_STATUS.ON_RETURN, ORDER_STATUS.DELIVERED] },
+                                    'paymentInfo.paidStatus': true,
+                                    'paymentInfo.amountLeft': 0,
+                                    ...dateFilter
+                                }
+                            },
+                            {
+                                $group: {
+                                    _id: null,
+                                    totalAmount: { $sum: '$totalServiceFee' },
+                                    count: { $sum: 1 }
+                                }
+                            }
+                        ]
+                    }
+                });
+
+                if (status === 'error') {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+                }
+
+                return resolve(this.resp.getRes(data?.length > 0 ? data[0] : { totalAmount: 0, count: 0 }));
+            } catch (error) {
+                error.message = `Error in getTotalAmountForStore: ${error.message}`;
+                reject(error);
+            }
+        });
     }
 
     getTotalAmountForAgent({ res, req }) {
@@ -602,40 +644,47 @@ export class OrderService {
             const { startDate, endDate } = req.body.params;
 
             try {
+                const dateFilter = {};
+                if (startDate || endDate) {
+                    dateFilter.createdAt = {};
+                    if (startDate) dateFilter.createdAt.$gte = new Date(startDate);
+                    if (endDate) dateFilter.createdAt.$lte = new Date(endDate);
+                }
+
                 const { data, status } = await this.db.getManyAg({
                     modelName: COLLECTION.ORDERS,
                     filters: {
                         ag: [
                             {
                                 $match: {
-                                    agentId, // Filter by store ID
-                                    'paymentInfo.paidStatus': true, // Only consider fully paid orders
-                                    'paymentInfo.amountLeft': 0, // Ensure no amount is left to pay
-                                    ...(startDate || endDate ? { createdAt: { ...(startDate ? { $gte: new Date(startDate) } : {}), ...(endDate ? { $lte: new Date(endDate) } : {}) } } : {}),
-                                },
-                            },
-                            {
-                                $unwind: '$orderItems', // Unwind the orderItems array
+                                    agentId: new this.db.mongoose.Types.ObjectId(agentId),
+                                    status: { $in: [ORDER_STATUS.COMPLETED, ORDER_STATUS.DELIVERED] },
+                                    'paymentInfo.paidStatus': true,
+                                    'paymentInfo.amountLeft': 0,
+                                    ...dateFilter
+                                }
                             },
                             {
                                 $group: {
-                                    _id: null, // Group all orders
-                                    totalAmount: { $sum: '$orderItems.delivery_fee' }, // Sum the service_fee
-                                },
-                            },
+                                    _id: null,
+                                    totalAmount: { $sum: '$totalDeliveryFee' },
+                                    count: { $sum: 1 }
+                                }
+                            }
                         ]
-                    },
+                    }
                 });
 
-                if (status === 'error' || !data) {
+                // Handle errors from database operation
+                if (status === 'error') {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
                 }
 
-                // If no orders are found, return 0
-                return resolve(this.resp.getRes(data.length > 0 ? data[0] : { totalAmount: 0 }));
+                // Return the result or default values if no data found
+                return resolve(this.resp.getRes(data?.length > 0 ? data[0] : { totalAmount: 0, count: 0 }));
             } catch (error) {
-                console.log(`Error getting total amount for store: ${error.message}`);
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, error.message)));
+                error.message = `Error in getTotalAmountForAgent: ${error.message}`;
+                reject(error);
             }
         })
     }
@@ -660,10 +709,11 @@ export class OrderService {
 
     getAllOrders({ req, res }) {
         return new Promise(async (resolve, reject) => {
-            const { conditions, ag } = req.body.params;
+            const { conditions, ag, ...rest } = req.body.params;
+
             const { data, status } = await this.db[`${ag ? 'getManyAg' : 'getMany'}`]({
                 modelName: COLLECTION.ORDERS,
-                filters: { conditions, ag },
+                filters: { conditions, ag, ...rest },
                 restrictions: this.restrictions,
             });
 

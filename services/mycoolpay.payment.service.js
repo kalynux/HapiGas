@@ -50,19 +50,20 @@ export class MyCoolPayService {
                 "ussd": "*126#"
             }
 
-            resolve({ transData: test_data, responseData: test_responseData });
-            return
+            // resolve({ transData: test_data, responseData: test_responseData });
+            // return
 
             try {
                 // Initiate payment using got
                 const responseData = await got.post(`${this.paymentConfig.BASE_URL}/api/${this.paymentConfig.PUBLIC_KEY}/payin`, {
                     headers: this.headers,
-                    json: test_data, // Use testData for now
+                    json: data, // Use testData for now
+                    throwHttpErrors: false
                 }).json();
 
                 console.log("Payment initiated:", responseData);
 
-                resolve({ transData: test_data, responseData });
+                resolve({ transData: data, responseData });
             } catch (error) {
                 console.error("Payment initiation failed:", error.message);
                 throw error;
@@ -87,8 +88,13 @@ export class MyCoolPayService {
             "transaction_message": "Votre transaction a été effectuée avec succès !",
             "customer_phone_number": "696464397"
         }
+
+        // return testResponse
+
         try {
-            const response = await got.get(`${this.paymentConfig.BASE_URL}/api/${this.paymentConfig.PUBLIC_KEY}/checkStatus/${transaction_ref}`).json();
+            const response = await got.get(`${this.paymentConfig.BASE_URL}/api/${this.paymentConfig.PUBLIC_KEY}/checkStatus/${transaction_ref}`, {
+                throwHttpErrors: false
+            }).json();
 
             if (response && response.transaction_ref) {
                 return response;
@@ -103,10 +109,6 @@ export class MyCoolPayService {
     processMyCoolPayCashOut({ userInfo, paymentInfo }) {
         return new Promise(async (resolve, reject) => {
             const transRef = this.utils.generateRandomString({ type: 'alphaNumeric', length: 16 });
-
-
-            const publicKey = 'your_public_key'; // Replace with your actual public key
-            const privateKey = 'your_private_key'; // Replace with your actual private key
 
             const url = `${this.paymentConfig.BASE_URL}/api/${this.paymentConfig.PUBLIC_KEY}/payout`;
 
@@ -136,20 +138,22 @@ export class MyCoolPayService {
             const test_responseData = {
                 "status": "success",
                 "message": "Successful transaction !",
-                "transaction_ref": "17178321-c6d229f2-5c12-43a7-85d3-2c687425e2fe"
+                "transaction_ref": "17178321-c6d229f2-5c12-43a7-85d3-2c687425e2fs"
             }
 
-            resolve({ transData: test_payload, responseData: test_responseData });
-            return
+            // resolve({ transData: test_payload, responseData: test_responseData });
+            // return
 
             try {
                 const responseData = await got.post(url, {
                     headers: this.xheaders,
-                    json: test_payload,
+                    json: payload,
+                    // json: test_payload,
+                    throwHttpErrors: false
                 });
 
-                console.log('Payout successful:', response.body);
-                resolve({ transData: test_payload, responseData });
+                console.log('Payout successful:', responseData);
+                resolve({ transData: payload, responseData });
             } catch (error) {
                 console.error('Payout failed:', error.response ? error.response.body : error.message);
                 throw error

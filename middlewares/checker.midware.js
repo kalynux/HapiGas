@@ -303,6 +303,40 @@ export function checkChangeOrderStatusInfo(req, res, next) {
     }
 };
 
+export function checkRequestInfo(req, res, next) {
+    const { success, data, error } = validation.zIsValidRequestInput(req.body.params);
+
+    if (success && !!data) {
+        req['cleanRequestInfo'] = data;
+        next();
+    } else {
+        res.send(
+            resp.setCustomRes({
+                response: resp.getError('request', 'badRequest'),
+                message: error.issues,
+                field: 'errors',
+            })
+        );
+    }
+}
+
+export function checkChangeRequestStatusInfo(req, res, next) {
+    const { success, data, error } = validation.zIsValidChangeRequestStatusInput(req.body.params);
+
+    if (success && !!data) {
+        req['cleanChangeRequestStatusInfo'] = data;
+        next();
+    } else {
+        res.send(
+            resp.setCustomRes({
+                response: resp.getError('request', 'badRequest'),
+                message: error.issues,
+                field: 'errors',
+            })
+        );
+    }
+}
+
 // export function checkPaymentInfo(req, res, next) {
 //     const { success, data, error } = validation.zIsValidPaymentInput(req.body);
 

@@ -1,157 +1,104 @@
 
 ----------------------------------------------------------------------
-2025-03-20T21:39:46.126Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-20T21:39:46.126Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
+2025-03-24T13:15:13.462Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
 Context: undefined 
 
 ----------------------------------------------------------------------
 
 ----------------------------------------------------------------------
-2025-03-20T21:40:00.310Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
+2025-03-24T13:17:09.733Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
 Context: undefined 
 
 ----------------------------------------------------------------------
-2025-03-20T21:39:46.126Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
+2025-03-24T13:22:06.007Z - 
+Message: No user found
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T13:22:09.040Z - 
+Message: No user found
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T13:23:45.902Z - 
+Message: Error: No user found
+From: Error: No user found
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/request.service.js:85:51
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T13:24:20.313Z - 
+Message: Order ID is required to make a refund request.
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T13:24:20.314Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
 Context: undefined 
 
 ----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-20T21:40:00.310Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-20T21:40:43.889Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-20T21:39:46.126Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-20T21:40:00.310Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-20T21:40:43.889Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
+2025-03-24T13:24:20.314Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
 Context: undefined 
 
 ----------------------------------------------------------------------
 
 ----------------------------------------------------------------------
-2025-03-20T21:43:22.572Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
+2025-03-24T14:18:55.536Z - 
+Message: Order ID is required to make a refund request. 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
 Context: undefined 
 
 ----------------------------------------------------------------------
-2025-03-20T21:44:05.804Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-20T21:44:05.804Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
+2025-03-24T14:18:55.536Z - 
+Message: Order ID is required to make a refund request.
+From: NO SOUREC WAS SET
 ----------------------------------------------------------------------
 
 ----------------------------------------------------------------------
-2025-03-20T21:44:08.191Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-20T21:44:44.576Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-20T21:44:44.576Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
+2025-03-24T13:24:20.314Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
 Context: undefined 
 
 ----------------------------------------------------------------------
 
 ----------------------------------------------------------------------
-2025-03-20T21:46:08.313Z - 
+2025-03-24T14:18:55.536Z - 
+Message: Order ID is required to make a refund request. 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T14:19:16.041Z - 
 Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
 Code Status: 400 
 Back-Office Code: REQ400 
 Context: undefined 
 
 ----------------------------------------------------------------------
-2025-03-20T21:47:26.577Z - 
-Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
-Code Status: 400 
-Back-Office Code: REQ400 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-20T21:48:58.713Z - 
-Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
-Code Status: 400 
-Back-Office Code: REQ400 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-20T21:52:09.250Z - 
-Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
-Code Status: 400 
-Back-Office Code: REQ400 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-20T21:52:20.616Z - 
-Message: ValidationError: paymentInfo.paymentMethod: Path `paymentInfo.paymentMethod` is required.
-From: ValidationError: Orders validation failed: paymentInfo.paymentMethod: Path `paymentInfo.paymentMethod` is required.
+2025-03-24T14:23:22.394Z - 
+Message: ValidationError: amount: Path `amount` (100) is less than minimum allowed value (999).
+From: ValidationError: RequestPayments validation failed: amount: Path `amount` (100) is less than minimum allowed value (999).
     at Document.invalidate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\document.js:3285:32)
     at C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\document.js:3046:17
     at C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\schemaType.js:1388:9
@@ -159,1222 +106,622 @@ From: ValidationError: Orders validation failed: paymentInfo.paymentMethod: Path
 ----------------------------------------------------------------------
 
 ----------------------------------------------------------------------
-2025-03-20T21:52:20.617Z - 
-Message: Orders validation failed: paymentInfo.paymentMethod: Path `paymentInfo.paymentMethod` is required.
+2025-03-24T14:23:22.395Z - 
+Message: RequestPayments validation failed: amount: Path `amount` (100) is less than minimum allowed value (999).
 From: NO SOUREC WAS SET
 ----------------------------------------------------------------------
 
 ----------------------------------------------------------------------
-2025-03-20T21:52:09.250Z - 
-Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
-Code Status: 400 
-Back-Office Code: REQ400 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-20T21:52:20.618Z - 
+2025-03-24T14:23:22.396Z - 
 Message: An unknown error occurred. Please try again later, if it persist contact our support team 
 Code Status: 500 
 Back-Office Code: UNKNOWN500 
 Context: undefined 
 
 ----------------------------------------------------------------------
-2025-03-20T22:59:42.157Z - 
-Message: TypeError: Cannot read properties of undefined (reading 'serviceFee')
-From: TypeError: Cannot read properties of undefined (reading 'serviceFee')
-    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/order.service.js:142:68
+2025-03-24T14:26:32.163Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-24T14:29:22.003Z - 
+Message: Request not found
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T14:26:32.163Z - 
+Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
+Code Status: 403 
+Back-Office Code: PERM102 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T14:29:22.003Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-24T14:30:55.450Z - 
+Message: Error: No user found
+From: Error: No user found
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/request.service.js:205:46
     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
 ----------------------------------------------------------------------
 
 ----------------------------------------------------------------------
-2025-03-20T23:01:35.189Z - 
-Message: TypeError: Error in addOrders: Cannot read properties of undefined (reading 'serviceFee')
-From: TypeError: Error in addOrders: Cannot read properties of undefined (reading 'serviceFee')
-    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/order.service.js:145:72
+2025-03-24T14:32:06.676Z - 
+Message: Error: No user found
+From: Error: No user found
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/request.service.js:202:46
     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
 ----------------------------------------------------------------------
 
 ----------------------------------------------------------------------
-2025-03-20T23:05:07.170Z - 
-Message: ValidationError: orderItems.0.totalPrice: Path `totalPrice` is required., orderItems.0.unitPrice: Path `unitPrice` is required., orderItems.1.totalPrice: Path `totalPrice` is required., orderItems.1.unitPrice: Path `unitPrice` is required.
-From: ValidationError: Orders validation failed: orderItems.0.totalPrice: Path `totalPrice` is required., orderItems.0.unitPrice: Path `unitPrice` is required., orderItems.1.totalPrice: Path `totalPrice` is required., orderItems.1.unitPrice: Path `unitPrice` is required.
-    at Document.invalidate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\document.js:3285:32)
-    at Subdocument.invalidate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\types\subdocument.js:229:12)
-    at C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\document.js:3046:17
-    at C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\schemaType.js:1388:9
-    at process.processTicksAndRejections (node:internal/process/task_queues:77:11)
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-20T23:05:07.176Z - 
-Message: Orders validation failed: orderItems.0.totalPrice: Path `totalPrice` is required., orderItems.0.unitPrice: Path `unitPrice` is required., orderItems.1.totalPrice: Path `totalPrice` is required., orderItems.1.unitPrice: Path `unitPrice` is required.
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-20T23:05:07.177Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-20T23:35:39.296Z - 
-Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
-Code Status: 400 
-Back-Office Code: REQ400 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-20T23:35:39.296Z - 
-Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
-Code Status: 400 
-Back-Office Code: REQ400 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-20T23:35:49.478Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-20T23:35:49.539Z - 
-Message: ValidationError: orderItems.0.unitPrice: Cast to Number failed for value "{
-  status: 500,
-  message: 'An unknown error occurred. Please try again later, if it persist contact our support team',
-  code: 'UNKNOWN500'
-}" (type Object) at path "unitPrice", orderItems.0.totalPrice: Cast to Number failed for value "NaN" (type number) at path "totalPrice", totalServiceFee: Cast to Number failed for value "NaN" (type number) at path "totalServiceFee", totalAmount: Cast to Number failed for value "NaN" (type number) at path "totalAmount"
-From: ValidationError: Orders validation failed: orderItems.0.unitPrice: Cast to Number failed for value "{
-  status: 500,
-  message: 'An unknown error occurred. Please try again later, if it persist contact our support team',
-  code: 'UNKNOWN500'
-}" (type Object) at path "unitPrice", orderItems.0.totalPrice: Cast to Number failed for value "NaN" (type number) at path "totalPrice", totalServiceFee: Cast to Number failed for value "NaN" (type number) at path "totalServiceFee", totalAmount: Cast to Number failed for value "NaN" (type number) at path "totalAmount"
-    at Document.invalidate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\document.js:3285:32)
-    at Subdocument.invalidate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\types\subdocument.js:229:12)
-    at EmbeddedDocument.$set (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\document.js:1459:12)
-    at EmbeddedDocument.$set (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\document.js:1113:16)
-    at EmbeddedDocument.Document (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\document.js:166:12)
-    at EmbeddedDocument.Subdocument (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\types\subdocument.js:34:12)
-    at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
-    at new EmbeddedDocument (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\schema\documentArray.js:127:17)
-    at SchemaDocumentArray.cast (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\schema\documentArray.js:502:22)
-    at SchemaType.applySetters (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\schemaType.js:1236:12)
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-20T23:35:39.296Z - 
-Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
-Code Status: 400 
-Back-Office Code: REQ400 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-20T23:35:49.478Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-20T23:35:49.540Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-20T23:35:49.540Z - 
-Message: Orders validation failed: orderItems.0.unitPrice: Cast to Number failed for value "{
-  status: 500,
-  message: 'An unknown error occurred. Please try again later, if it persist contact our support team',
-  code: 'UNKNOWN500'
-}" (type Object) at path "unitPrice", orderItems.0.totalPrice: Cast to Number failed for value "NaN" (type number) at path "totalPrice", totalServiceFee: Cast to Number failed for value "NaN" (type number) at path "totalServiceFee", totalAmount: Cast to Number failed for value "NaN" (type number) at path "totalAmount"
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-20T23:35:39.296Z - 
-Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
-Code Status: 400 
-Back-Office Code: REQ400 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-20T23:35:49.478Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-20T23:35:49.540Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-20T23:38:32.645Z - 
-Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
-Code Status: 403 
-Back-Office Code: PERM102 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-20T23:39:46.365Z - 
-Message: Cannot read properties of undefined (reading 'toString')
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-20T23:39:46.366Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-20T23:43:23.921Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-20T23:43:23.920Z - 
-Message: Cannot read properties of undefined (reading 'message')
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T09:47:44.733Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T09:50:31.946Z - 
-Message: Cannot set properties of undefined (setting 'paidStatus')
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T09:47:44.733Z - 
-Message: Your session has expired. Please log in again to continue. 
-Code Status: 401 
-Back-Office Code: AU406 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T09:50:31.946Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T09:52:32.836Z - 
-Message: Cannot set properties of undefined (setting 'paidStatus')
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T09:52:32.837Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T09:53:02.043Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T09:53:02.043Z - 
-Message: Cannot set properties of undefined (setting 'paidStatus')
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T10:34:44.989Z - 
-Message: ValidationError: orderItems.0.totalPrice: Path `totalPrice` is required., orderItems.0.unitPrice: Path `unitPrice` is required., orderItems.1.totalPrice: Path `totalPrice` is required., orderItems.1.unitPrice: Path `unitPrice` is required.
-From: ValidationError: Orders validation failed: orderItems.0.totalPrice: Path `totalPrice` is required., orderItems.0.unitPrice: Path `unitPrice` is required., orderItems.1.totalPrice: Path `totalPrice` is required., orderItems.1.unitPrice: Path `unitPrice` is required.
-    at Document.invalidate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\document.js:3285:32)
-    at Subdocument.invalidate (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\types\subdocument.js:229:12)
-    at C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\document.js:3046:17
-    at C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongoose\lib\schemaType.js:1388:9
-    at process.processTicksAndRejections (node:internal/process/task_queues:77:11)
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T10:34:44.990Z - 
-Message: Orders validation failed: orderItems.0.totalPrice: Path `totalPrice` is required., orderItems.0.unitPrice: Path `unitPrice` is required., orderItems.1.totalPrice: Path `totalPrice` is required., orderItems.1.unitPrice: Path `unitPrice` is required.
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T10:34:44.991Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T10:42:45.758Z - 
-Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
-Code Status: 400 
-Back-Office Code: REQ400 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T11:02:31.252Z - 
-Message: Error: Error in addOrders: User ID is required for this operation
-From: Error: Error in addOrders: User ID is required for this operation
-    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/order.service.js:160:66
-    at new Promise (<anonymous>)
-    at OrderService.addOrders (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/order.service.js:155:16)
-    at addOrdersEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/order.controller.js:17:11)
-    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
-    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
-    at checkOrderInfo (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/checker.midware.js:277:9)
-    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
-    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
-    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/permission.midware.js:14:24)
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:03:01.514Z - 
-Message: Error: Error in addOrders: User ID is required for this operation
-From: Error: Error in addOrders: User ID is required for this operation
-    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/order.service.js:160:66
-    at new Promise (<anonymous>)
-    at OrderService.addOrders (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/order.service.js:155:16)
-    at addOrdersEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/order.controller.js:17:11)
-    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
-    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
-    at checkOrderInfo (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/checker.midware.js:277:9)
-    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
-    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
-    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/permission.midware.js:14:24)
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:10:30.226Z - 
-Message: MaxRetriesPerRequestError: Reached the max retries per request limit (which is 20). Refer to "maxRetriesPerRequest" option for details.
-From: MaxRetriesPerRequestError: Reached the max retries per request limit (which is 20). Refer to "maxRetriesPerRequest" option for details.
-    at Socket.<anonymous> (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\ioredis\built\redis\event_handler.js:182:37)
-    at Object.onceWrapper (node:events:633:26)
-    at Socket.emit (node:events:518:28)
-    at TCP.<anonymous> (node:net:337:12)
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:11:13.515Z - 
-Message: MaxRetriesPerRequestError: Reached the max retries per request limit (which is 20). Refer to "maxRetriesPerRequest" option for details.
-From: MaxRetriesPerRequestError: Reached the max retries per request limit (which is 20). Refer to "maxRetriesPerRequest" option for details.
-    at Socket.<anonymous> (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\ioredis\built\redis\event_handler.js:182:37)
-    at Object.onceWrapper (node:events:633:26)
-    at Socket.emit (node:events:518:28)
-    at TCP.<anonymous> (node:net:337:12)
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:11:14.921Z - 
-Message: MaxRetriesPerRequestError: Reached the max retries per request limit (which is 20). Refer to "maxRetriesPerRequest" option for details.
-From: MaxRetriesPerRequestError: Reached the max retries per request limit (which is 20). Refer to "maxRetriesPerRequest" option for details.
-    at Socket.<anonymous> (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\ioredis\built\redis\event_handler.js:182:37)
-    at Object.onceWrapper (node:events:633:26)
-    at Socket.emit (node:events:518:28)
-    at TCP.<anonymous> (node:net:337:12)
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:41:36.076Z - 
-Message: The server does not support the requested status change. Please try again or contact our support team. 
-Code Status: 400 
-Back-Office Code: OS408 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T11:41:36.076Z - 
-Message: The server does not support the requested status change. Please try again or contact our support team. 
-Code Status: 400 
-Back-Office Code: OS408 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:42:40.747Z - 
-Message: The server does not support the requested status change. Please try again or contact our support team. 
-Code Status: 400 
-Back-Office Code: OS408 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T11:41:36.076Z - 
-Message: The server does not support the requested status change. Please try again or contact our support team. 
-Code Status: 400 
-Back-Office Code: OS408 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:42:40.747Z - 
-Message: The server does not support the requested status change. Please try again or contact our support team. 
-Code Status: 400 
-Back-Office Code: OS408 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:42:42.686Z - 
-Message: The server does not support the requested status change. Please try again or contact our support team. 
-Code Status: 400 
-Back-Office Code: OS408 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T11:46:52.434Z - 
-Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
-Code Status: 403 
-Back-Office Code: PERM102 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T11:47:15.885Z - 
-Message: Invalid Status Provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:46:52.434Z - 
-Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
-Code Status: 403 
-Back-Office Code: PERM102 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:47:15.885Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T11:49:25.565Z - 
-Message: Invalid or too early status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:49:25.565Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T11:49:50.009Z - 
-Message: Invalid or too early status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:49:25.565Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:49:50.009Z - 
-Message: Invalid or too early status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T11:49:51.941Z - 
-Message: Invalid or too early status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:49:25.565Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:49:50.009Z - 
-Message: Invalid or too early status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:49:51.941Z - 
-Message: Invalid or too early status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T11:49:25.565Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:49:50.009Z - 
-Message: Invalid or too early status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:49:51.941Z - 
-Message: Invalid or too early status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T11:50:13.628Z - 
-Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
-Code Status: 403 
-Back-Office Code: PERM102 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T12:11:33.029Z - 
-Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
-Code Status: 403 
-Back-Office Code: PERM102 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T12:11:33.029Z - 
-Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
-Code Status: 403 
-Back-Office Code: PERM102 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T12:11:56.186Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T12:11:56.186Z - 
-Message: Invalid or too early status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T12:18:48.329Z - 
-Message: Invalid or too early status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T12:18:48.329Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T12:58:16.766Z - 
-Message: Invalid or too early status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T12:58:16.767Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T12:59:35.299Z - 
-Message: Invalid or too early status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T12:59:35.300Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T13:03:32.783Z - 
-Message: Cannot read properties of undefined (reading 'message')
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T13:03:32.783Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T13:08:45.253Z - 
-Message: Invalid or too early status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T13:08:45.254Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T13:08:45.254Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T13:08:50.604Z - 
-Message: Invalid or too early status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T13:08:50.604Z - 
-Message: Invalid or too early status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T13:35:41.630Z - 
-Message: The Fees has been updated, Please update the order again
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T13:35:41.630Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T13:40:01.036Z - 
-Message: MaxRetriesPerRequestError: Reached the max retries per request limit (which is 20). Refer to "maxRetriesPerRequest" option for details.
-From: MaxRetriesPerRequestError: Reached the max retries per request limit (which is 20). Refer to "maxRetriesPerRequest" option for details.
-    at Socket.<anonymous> (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\ioredis\built\redis\event_handler.js:182:37)
-    at Object.onceWrapper (node:events:633:26)
-    at Socket.emit (node:events:518:28)
-    at TCP.<anonymous> (node:net:337:12)
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T14:36:37.148Z - 
-Message: Invalid or too early status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T14:36:37.149Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T14:37:35.424Z - 
-Message: Order is already in the requested status
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T14:37:35.424Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-21T15:13:41.935Z - 
-Message: Invalid or too early status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T14:37:35.424Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T15:13:41.935Z - 
-Message: Order is already in the requested status 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T10:53:08.033Z - 
-Message: Invalid or too early status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T14:37:35.424Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-21T15:13:41.935Z - 
-Message: Order is already in the requested status 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T10:53:08.034Z - 
-Message: Invalid or too early status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T11:03:24.000Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T11:03:23.999Z - 
-Message: The agent provided is already assigned to this order
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T11:12:06.268Z - 
-Message: Invalid or too early status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T11:12:06.268Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T11:12:06.268Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T11:12:35.582Z - 
-Message: Invalid or too early status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T11:12:35.582Z - 
-Message: Invalid or too early status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T11:16:13.948Z - 
-Message: Order is already in the requested status
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T11:16:13.948Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T11:39:21.135Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T11:39:21.134Z - 
-Message: Cannot read properties of undefined (reading 'resetAgent_67dd47976d508dc1d3fc7d22')
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T11:41:47.327Z - 
-Message: Cannot read properties of undefined (reading 'resetAgent')
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T11:41:47.327Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T11:45:19.546Z - 
-Message: Cannot read properties of undefined (reading 'resetAgent')
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T11:45:19.547Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T11:46:34.636Z - 
-Message: TypeError: Error updating order: Cannot read properties of undefined (reading 'resetAgent')
-From: TypeError: Error updating order: Cannot read properties of undefined (reading 'resetAgent')
-    at CronManager.doJob (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/cron.manager.js:78:33)
-    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/order.service.js:279:53
+2025-03-24T14:32:12.113Z - 
+Message: Error: No user found
+From: Error: No user found
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/request.service.js:202:46
     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
 ----------------------------------------------------------------------
 
 ----------------------------------------------------------------------
-2025-03-22T12:50:36.643Z - 
-Message: ReplyError: Error updating order: ERR Error running script (call to f_27ea40f2e4444b8c0f37ad29529e79e372dbbc82): @user_script:84: @user_script: 84: -MISCONF Redis is configured to save RDB snapshots, but is currently not able to persist on disk. Commands that may modify the data set are disabled. Please check Redis logs for details about the error.   
-From: ReplyError: Error updating order: ERR Error running script (call to f_27ea40f2e4444b8c0f37ad29529e79e372dbbc82): @user_script:84: @user_script: 84: -MISCONF Redis is configured to save RDB snapshots, but is currently not able to persist on disk. Commands that may modify the data set are disabled. Please check Redis logs for details about the error.   
-    at parseError (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\redis-parser\lib\parser.js:179:12)
-    at parseType (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\redis-parser\lib\parser.js:302:14)
+2025-03-24T14:32:37.515Z - 
+Message: Only ADMIN can update REFUND requests
+From: NO SOUREC WAS SET
 ----------------------------------------------------------------------
 
 ----------------------------------------------------------------------
-2025-03-22T13:48:45.291Z - 
-Message: ReplyError: Error updating order: ERR Error running script (call to f_27ea40f2e4444b8c0f37ad29529e79e372dbbc82): @user_script:84: @user_script: 84: -MISCONF Redis is configured to save RDB snapshots, but is currently not able to persist on disk. Commands that may modify the data set are disabled. Please check Redis logs for details about the error.   
-From: ReplyError: Error updating order: ERR Error running script (call to f_27ea40f2e4444b8c0f37ad29529e79e372dbbc82): @user_script:84: @user_script: 84: -MISCONF Redis is configured to save RDB snapshots, but is currently not able to persist on disk. Commands that may modify the data set are disabled. Please check Redis logs for details about the error.   
-    at parseError (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\redis-parser\lib\parser.js:179:12)
-    at parseType (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\redis-parser\lib\parser.js:302:14)
-----------------------------------------------------------------------
+2025-03-24T14:32:37.515Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
 
 ----------------------------------------------------------------------
-2025-03-22T16:34:28.391Z - 
-Message: Error: Could not remove job 1
-From: Error: Could not remove job 1
-    at C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\bull\lib\job.js:472:15
+2025-03-24T14:33:31.667Z - 
+Message: ReferenceError: Error in changeRequestStatus: bcrypt is not defined
+From: ReferenceError: Error in changeRequestStatus: bcrypt is not defined
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/request.service.js:224:41
     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
 ----------------------------------------------------------------------
 
 ----------------------------------------------------------------------
-2025-03-22T16:54:07.115Z - 
-Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
-Code Status: 403 
-Back-Office Code: PERM102 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T16:58:15.164Z - 
-Message: This status is not supported or you don't have access to it. Please try again or contact our support team. 
-Code Status: 403 
-Back-Office Code: OS409 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T16:58:15.164Z - 
-Message: This status is not supported or you don't have access to it. Please try again or contact our support team. 
-Code Status: 403 
-Back-Office Code: OS409 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:00:41.929Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T17:00:41.928Z - 
-Message: No valid updates allowed for this order
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T16:58:15.164Z - 
-Message: This status is not supported or you don't have access to it. Please try again or contact our support team. 
-Code Status: 403 
-Back-Office Code: OS409 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:00:41.929Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:01:12.818Z - 
-Message: No valid updates allowed for this order 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T17:01:12.818Z - 
-Message: Invalid or too early status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:02:05.698Z - 
-Message: Invalid or too early or too late status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:02:05.698Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T17:02:54.195Z - 
-Message: Invalid or too early or too late status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:02:05.698Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:02:54.196Z - 
-Message: Invalid or too early or too late status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T17:03:02.036Z - 
-Message: Invalid or too early or too late status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:02:05.698Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:02:54.196Z - 
-Message: Invalid or too early or too late status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:03:02.036Z - 
-Message: Invalid or too early or too late status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T17:11:45.327Z - 
-Message: No valid updates allowed for this order
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:02:05.698Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:02:54.196Z - 
-Message: Invalid or too early or too late status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:03:02.036Z - 
-Message: Invalid or too early or too late status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:11:45.327Z - 
-Message: Invalid or too early or too late status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T17:13:00.922Z - 
-Message: ReplyError: Error updating order: ERR Error running script (call to f_27ea40f2e4444b8c0f37ad29529e79e372dbbc82): @user_script:84: @user_script: 84: -MISCONF Redis is configured to save RDB snapshots, but is currently not able to persist on disk. Commands that may modify the data set are disabled. Please check Redis logs for details about the error.   
-From: ReplyError: Error updating order: ERR Error running script (call to f_27ea40f2e4444b8c0f37ad29529e79e372dbbc82): @user_script:84: @user_script: 84: -MISCONF Redis is configured to save RDB snapshots, but is currently not able to persist on disk. Commands that may modify the data set are disabled. Please check Redis logs for details about the error.   
-    at parseError (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\redis-parser\lib\parser.js:179:12)
-    at parseType (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\redis-parser\lib\parser.js:302:14)
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:14:49.262Z - 
-Message: Invalid or too early or too late status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:02:05.698Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:02:54.196Z - 
-Message: Invalid or too early or too late status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:03:02.036Z - 
-Message: Invalid or too early or too late status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:11:45.327Z - 
-Message: Invalid or too early or too late status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:14:49.262Z - 
-Message: No valid updates allowed for this order 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T17:20:31.653Z - 
-Message: Invalid or too early or too late status provided
-From: NO SOUREC WAS SET
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:02:05.698Z - 
-Message: An unknown error occurred. Please try again later, if it persist contact our support team 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:02:54.196Z - 
-Message: Invalid or too early or too late status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:03:02.036Z - 
-Message: Invalid or too early or too late status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:11:45.327Z - 
-Message: Invalid or too early or too late status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:14:49.262Z - 
-Message: No valid updates allowed for this order 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-
-----------------------------------------------------------------------
-2025-03-22T17:20:31.653Z - 
-Message: Invalid or too early or too late status provided 
-Code Status: 500 
-Back-Office Code: UNKNOWN500 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T17:37:18.169Z - 
-Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
-Code Status: 403 
-Back-Office Code: PERM102 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T17:44:00.891Z - 
-Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
-Code Status: 403 
-Back-Office Code: PERM102 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T17:49:48.101Z - 
-Message: This resource is not available or you don't have access to it. Please try again or contact our support team. 
-Code Status: 403 
-Back-Office Code: PERM102 
-Context: undefined 
-
-----------------------------------------------------------------------
-2025-03-22T17:50:15.242Z - 
-Message: TypeError: Cannot destructure property 'startDate' of 'req.body.params' as it is undefined.
-From: TypeError: Cannot destructure property 'startDate' of 'req.body.params' as it is undefined.
-    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/order.service.js:595:21
+2025-03-24T17:12:44.901Z - 
+Message: Error: Error in changeRequestStatus: data and hash arguments required
+From: Error: Error in changeRequestStatus: data and hash arguments required
+    at Object.compare (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\bcrypt\bcrypt.js:208:17)
+    at C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\bcrypt\promises.js:29:12
     at new Promise (<anonymous>)
-    at OrderService.getTotalAmountForStore (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/order.service.js:593:16)
-    at getTotalAmountForStoreEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/order.controller.js:113:11)
-    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
-    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
-    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/permission.midware.js:14:24)
-    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
-    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
-    at authStrictToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:23:5)
+    at module.exports.promise (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\bcrypt\promises.js:20:12)
+    at Object.compare (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\bcrypt\bcrypt.js:204:25)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/request.service.js:219:54
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
 ----------------------------------------------------------------------
 
 ----------------------------------------------------------------------
-2025-03-22T17:52:14.268Z - 
-Message: TypeError: Cannot destructure property 'startDate' of 'req.body.params' as it is undefined.
-From: TypeError: Cannot destructure property 'startDate' of 'req.body.params' as it is undefined.
-    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/order.service.js:595:21
-    at new Promise (<anonymous>)
-    at OrderService.getTotalAmountForStore (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/order.service.js:593:16)
-    at getTotalAmountForStoreEnd (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/controllers/order.controller.js:113:11)
-    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
-    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
-    at checkPermissions (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/permission.midware.js:14:24)
-    at Layer.handle [as handle_request] (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\layer.js:95:5)
-    at next (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\express\lib\router\route.js:144:13)
-    at authStrictToken (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/middlewares/auth.midware.js:23:5)
+2025-03-24T17:25:51.149Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
 ----------------------------------------------------------------------
+2025-03-24T17:25:51.149Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T17:26:16.929Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-24T17:25:51.149Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T17:26:16.929Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T17:30:34.559Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-24T17:30:54.740Z - 
+Message: Request status is already set to PENDING
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T17:25:51.149Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T17:26:16.929Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T17:30:34.559Z - 
+Message: The request could not be understood by the server due to malformed syntax. Please check your request and try again. 
+Code Status: 400 
+Back-Office Code: REQ400 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T17:30:54.740Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-24T17:40:18.409Z - 
+Message: Incorrect password
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T17:40:18.409Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-24T18:04:18.185Z - 
+Message: Request status is already set to PENDING status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T18:04:18.185Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-24T19:10:19.838Z - 
+Message: Request status is already set to REJECTED status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T19:10:19.839Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-24T19:10:19.839Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T19:12:23.252Z - 
+Message: Request status is already set to REJECTED status 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-24T19:12:23.252Z - 
+Message: Request status is already set to PENDING status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T19:12:57.579Z - 
+Message: ReferenceError: Error in changeRequestStatus: Error processing payout: Common is not defined
+From: ReferenceError: Error in changeRequestStatus: Error processing payout: Common is not defined
+    at RequestService.processApprovedPayout (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/request.service.js:302:32)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/request.service.js:254:47
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T19:13:45.675Z - 
+Message: Request status is already set to APPROVED status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T19:13:45.676Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-24T19:14:24.742Z - 
+Message: Error: [object Object]
+From: Error: [object Object]
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/request.service.js:257:39
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T19:14:35.988Z - 
+Message: HTTPError: Response code 422 (Unprocessable Entity)
+From: HTTPError: Response code 422 (Unprocessable Entity)
+    at Request.<anonymous> (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/as-promise/index.js:92:42)
+    at Object.onceWrapper (node:events:633:26)
+    at Request.emit (node:events:530:35)
+    at Request._onResponseBase (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:603:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Request._onResponse (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:643:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T19:16:49.356Z - 
+Message: Error: {"status":"error","data":{}}
+From: Error: {"status":"error","data":{}}
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/request.service.js:257:39
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T19:16:52.951Z - 
+Message: HTTPError: Response code 422 (Unprocessable Entity)
+From: HTTPError: Response code 422 (Unprocessable Entity)
+    at Request.<anonymous> (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/as-promise/index.js:92:42)
+    at Object.onceWrapper (node:events:633:26)
+    at Request.emit (node:events:530:35)
+    at Request._onResponseBase (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:603:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Request._onResponse (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:643:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T19:18:45.351Z - 
+Message: Error: {"status":"error","data":{}}
+From: Error: {"status":"error","data":{}}
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/request.service.js:258:39
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T19:18:48.837Z - 
+Message: HTTPError: Response code 422 (Unprocessable Entity)
+From: HTTPError: Response code 422 (Unprocessable Entity)
+    at Request.<anonymous> (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/as-promise/index.js:92:42)
+    at Object.onceWrapper (node:events:633:26)
+    at Request.emit (node:events:530:35)
+    at Request._onResponseBase (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:603:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Request._onResponse (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:643:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T19:29:03.792Z - 
+Message: TypeError: Error in changeRequestStatus: Cannot read properties of undefined (reading 'status')
+From: TypeError: Error in changeRequestStatus: Cannot read properties of undefined (reading 'status')
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/request.service.js:257:38
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T19:30:29.973Z - 
+Message: HTTPError: Response code 422 (Unprocessable Entity)
+From: HTTPError: Response code 422 (Unprocessable Entity)
+    at Request.<anonymous> (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/as-promise/index.js:92:42)
+    at Object.onceWrapper (node:events:633:26)
+    at Request.emit (node:events:530:35)
+    at Request._onResponseBase (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:603:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Request._onResponse (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:643:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T19:45:38.023Z - 
+Message: HTTPError: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: Payout Failed: {"code":"422","status":"Unprocessable Content","message":"The channel is required. (and 2 more errors)","errors":{"channel":["The channel is required."],"beneficiary":["The beneficiary is required."],"beneficiary.name":["The beneficiary.name is required."]}}
+From: HTTPError: Response code 422 (Unprocessable Entity)
+    at Request.<anonymous> (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/as-promise/index.js:92:42)
+    at Object.onceWrapper (node:events:633:26)
+    at Request.emit (node:events:530:35)
+    at Request._onResponseBase (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:603:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Request._onResponse (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:643:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T20:10:03.830Z - 
+Message: HTTPError: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: Payout Failed: {"code":"422","status":"Unprocessable Content","message":"The email has already been taken. (and 1 more error)","errors":{"email":["The email has already been taken."],"phone":["The phone has already been taken."]}}
+From: HTTPError: Response code 422 (Unprocessable Entity)
+    at Request.<anonymous> (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/as-promise/index.js:92:42)
+    at Object.onceWrapper (node:events:633:26)
+    at Request.emit (node:events:530:35)
+    at Request._onResponseBase (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:603:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Request._onResponse (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:643:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T21:00:59.849Z - 
+Message: HTTPError: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: Payout Failed: {"code":"422","status":"Unprocessable Content","message":"The phone has already been taken.","errors":{"phone":["The phone has already been taken."]}}
+From: HTTPError: Response code 422 (Unprocessable Entity)
+    at Request.<anonymous> (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/as-promise/index.js:92:42)
+    at Object.onceWrapper (node:events:633:26)
+    at Request.emit (node:events:530:35)
+    at Request._onResponseBase (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:603:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Request._onResponse (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:643:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T21:17:09.881Z - 
+Message: HTTPError: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: Payout Failed: {"code":"422","status":"Unprocessable Content","message":"The phone has already been taken.","errors":{"phone":["The phone has already been taken."]}}
+From: HTTPError: Response code 422 (Unprocessable Entity)
+    at Request.<anonymous> (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/as-promise/index.js:92:42)
+    at Object.onceWrapper (node:events:633:26)
+    at Request.emit (node:events:530:35)
+    at Request._onResponseBase (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:603:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Request._onResponse (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:643:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T21:18:41.927Z - 
+Message: TypeError: Cannot read properties of undefined (reading 'conditions')
+From: TypeError: Cannot read properties of undefined (reading 'conditions')
+    at DBManager.preparedFilter (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:336:21)
+    at DBManager.updateOne (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/managers/db.manager.js:253:36)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/notchpay.payment.service.js:228:75
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T21:18:41.931Z - 
+Message: Error: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: 
+From: Error: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: 
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/notchpay.payment.service.js:236:36
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T21:22:14.694Z - 
+Message: HTTPError: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: Payout Failed: {"code":"422","status":"Unprocessable Content","message":"The email has already been taken. (and 1 more error)","errors":{"email":["The email has already been taken."],"phone":["The phone has already been taken."]}}
+From: HTTPError: Response code 422 (Unprocessable Entity)
+    at Request.<anonymous> (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/as-promise/index.js:92:42)
+    at Object.onceWrapper (node:events:633:26)
+    at Request.emit (node:events:530:35)
+    at Request._onResponseBase (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:603:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Request._onResponse (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:643:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-24T21:28:42.307Z - 
+Message: HTTPError: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: Payout Failed: {"code":"422","status":"Unprocessable Content","message":"The channel is required. (and 2 more errors)","errors":{"channel":["The channel is required."],"beneficiary":["The beneficiary is required."],"beneficiary.name":["The beneficiary.name is required."]}}
+From: HTTPError: Response code 422 (Unprocessable Entity)
+    at Request.<anonymous> (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/as-promise/index.js:92:42)
+    at Object.onceWrapper (node:events:633:26)
+    at Request.emit (node:events:530:35)
+    at Request._onResponseBase (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:603:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Request._onResponse (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/node_modules/got/dist/source/core/index.js:643:13)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-25T10:51:41.214Z - 
+Message: Error: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: [object Object]
+From: Error: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: [object Object]
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/notchpay.payment.service.js:271:24
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-25T10:58:01.254Z - 
+Message: Error: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: [object Object]
+From: Error: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: [object Object]
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/notchpay.payment.service.js:275:24
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-25T11:00:14.701Z - 
+Message: Error: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: [object Object]
+From: Error: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: [object Object]
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/notchpay.payment.service.js:275:24
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-25T11:01:13.089Z - 
+Message: Error: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: [object Object]
+From: Error: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: [object Object]
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/notchpay.payment.service.js:276:24
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-25T11:01:53.707Z - 
+Message: Error: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: [object Object]
+From: Error: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: [object Object]
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/notchpay.payment.service.js:276:24
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-25T11:05:37.962Z - 
+Message: Error: {"status":"error","data":{"res":"OK","message":"Transfers are unavailable right now","info":"An error occured"}}
+From: Error: {"status":"error","data":{"res":"OK","message":"Transfers are unavailable right now","info":"An error occured"}}
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/request.service.js:258:39
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-25T11:13:21.168Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-25T11:13:21.167Z - 
+Message: Request status is already set to APPROVED status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-25T11:13:54.382Z - 
+Message: TypeError: Error in changeRequestStatus: Error processing payout: Cannot read properties of undefined (reading 'transactionId')
+From: TypeError: Error in changeRequestStatus: Error processing payout: Cannot read properties of undefined (reading 'transactionId')
+    at RequestService.processApprovedPayout (file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/request.service.js:373:68)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/request.service.js:255:36
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-25T11:16:15.739Z - 
+Message: Request status is already set to APPROVED status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-25T11:16:15.739Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-25T11:20:45.847Z - 
+Message: Request status is already set to APPROVED status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-25T11:20:45.847Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-25T11:24:04.804Z - 
+Message: Transfers are unavailable right now
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-25T11:24:04.804Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-25T11:27:20.820Z - 
+Message: ReferenceError: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: isRefund is not defined
+From: ReferenceError: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: isRefund is not defined
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/payment.service.js:409:21
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-25T11:28:50.362Z - 
+Message: Request status is already set to APPROVED status
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-25T11:28:50.362Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-25T11:29:51.605Z - 
+Message: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.paymenttransactions index: transactionId_1 dup key: { transactionId: "17178321-c6d229f2-5c12-43a7-85d3-2c687425e2fe" }
+From: MongoServerError: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.paymenttransactions index: transactionId_1 dup key: { transactionId: "17178321-c6d229f2-5c12-43a7-85d3-2c687425e2fe" }
+    at InsertOneOperation.execute (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async executeOperation (C:\Users\Fante\Desktop\projects\GasBottle\backend\node_modules\mongodb\lib\operations\execute_operation.js:126:16)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-25T11:29:51.606Z - 
+Message: E11000 duplicate key error collection: HAPIGAS_0_kaly_834.paymenttransactions index: transactionId_1 dup key: { transactionId: "17178321-c6d229f2-5c12-43a7-85d3-2c687425e2fe" }
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-25T11:29:51.606Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 
+
+----------------------------------------------------------------------
+2025-03-25T11:32:35.530Z - 
+Message: TypeError: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: Converting circular structure to JSON
+    --> starting at object with constructor 'IncomingMessage'
+    |     property 'req' -> object with constructor 'ClientRequest'
+    --- property 'res' closes the circle
+From: TypeError: Error in changeRequestStatus: Error processing payout: Error in initMobileCashOut: Converting circular structure to JSON
+    --> starting at object with constructor 'IncomingMessage'
+    |     property 'req' -> object with constructor 'ClientRequest'
+    --- property 'res' closes the circle
+    at JSON.stringify (<anonymous>)
+    at file:///C:/Users/Fante/Desktop/projects/GasBottle/backend/services/payment.service.js:391:44
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-25T11:40:27.104Z - 
+Message: Payout is implemented for this gateway: MYCOOLPAY
+From: NO SOUREC WAS SET
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+2025-03-25T11:40:27.105Z - 
+Message: An unknown error occurred. Please try again later, if it persist contact our support team 
+Code Status: 500 
+Back-Office Code: UNKNOWN500 
+Context: undefined 

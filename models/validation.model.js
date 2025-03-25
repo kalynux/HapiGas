@@ -693,7 +693,7 @@ export const newOrderSchema = z
         paymentInfo: z.object({
             paymentMethod: z.string().toUpperCase(),
         }),
-        totalAmount: z.number().int().min(1),
+        // totalAmount: z.number().int().min(1),
         deliveryAddress: z.string(),
     })
     .partial({
@@ -743,6 +743,31 @@ export const changeOrderStatusSchema = z
         agentId: true,
     });
 
+export const requestSchema = z
+    .object({
+        // requesterId: objectIdValidationSchema,
+        // requesterRole: z.string(),
+        requestType: z.string(),
+        amount: z.number(),
+        reason: z.string().min(3).max(250),
+        orderId: objectIdValidationSchema
+    })
+    .partial({
+        orderId: true,
+        // requesterId: true,
+        // requesterRole: true
+    });
+
+export const changeRequestStatusSchema = z
+    .object({
+        requestId: objectIdValidationSchema,
+        newStatus: z.string().toUpperCase(),
+        password: z
+            .string()
+            .min(8, 'Atleast 8 characters')
+            .max(22, 'Maximum is 22 characters')
+            .regex(complexPassRegex, 'Invalid password. Must contain - an uppercase, a lowercase letter, a number and atleast one of the following symbols: !,?,@,#,$,%,^,&,*'),
+    });
 
 export const paymentSchema = z
     .object({

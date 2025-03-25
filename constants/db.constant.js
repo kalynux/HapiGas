@@ -101,11 +101,18 @@ export const PAYMENT_TYPE = {
 export const MIN_PAYABLE_AMOUNT = 3000
 
 export const PAYMENT_METHODS = {
-    MOMO: "MTN Mobile Money",
-    OM: "Orange Money",
-    CASH: "Cash In Hand",
-    MOBILE: "Mobile Money",
+    MOMO: "MOMO",
+    OM: "OM",
+    CASH: "CASH",
+    MOBILE: "MOBILE",
 }
+
+// export const PAYMENT_METHODS = {
+//     MOMO: "MTN Mobile Money",
+//     OM: "Orange Money",
+//     CASH: "Cash In Hand",
+//     MOBILE: "Mobile Money",
+// }
 
 export const PAYMENT_STATUS = {
     PENDING: "PENDING",
@@ -118,12 +125,15 @@ export const PAYMENT_REQUEST_STATUS = {
     PENDING: "PENDING",
     APPROVED: "APPROVED",
     REJECTED: "REJECTED",
+    PROCESSING: "PROCESSING",
+    FAILED: "FAILED",
 }
 
 
 export const PAYMENT_GATEWAY = {
     NOTCHPAY: "NOTCHPAY",
     MYCOOLPAY: "MYCOOLPAY",
+    CASH_IN_HAND: "CASH_IN_HAND",
 }
 
 export const PAYMENT_CONFIG = {

@@ -29,6 +29,8 @@ import {
     storeBottlesSchema,
     storeSingleBottleSchema,
     userIdSchema,
+    requestSchema,
+    changeRequestStatusSchema,
 } from '../models/validation.model.js';
 // import Joi from 'joi';
 
@@ -212,6 +214,14 @@ class Validation {
 
     zIsValidChangeOrderStatusInput(input) {
         return changeOrderStatusSchema.safeParse(input);
+    }
+
+    zIsValidRequestInput(input) {
+        return requestSchema.safeParse(input);
+    }
+
+    zIsValidChangeRequestStatusInput(input) {
+        return changeRequestStatusSchema.safeParse(input);
     }
 
     zIsValidPaymentInput(input) {

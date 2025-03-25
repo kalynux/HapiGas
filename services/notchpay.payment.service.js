@@ -30,9 +30,9 @@ export class NotchPayService {
             const transRef = this.utils.generateRandomString({ type: 'alphaNumeric', length: 16 });
 
             const test_data = {
-                amount: 15,
+                amount: 50,
                 currency: "XAF",
-                description: "NA",
+                description: "N/A",
                 reference: transRef,
                 customer: {
                     phone: "672745831",
@@ -52,6 +52,8 @@ export class NotchPayService {
                     email: paymentInfo.email,
                 }
             };
+
+            console.log({ data })
 
             const test_responseData = {
                 "status": "Accepted",
@@ -81,43 +83,54 @@ export class NotchPayService {
                 "action": "confirm"
             }
 
-            resolve({ transData: test_responseData, responseData: test_chargeResponse });
-            return
+            // resolve({ transData: test_responseData, responseData: test_chargeResponse });
+            // return
 
             try {
                 // Initiate payment using
+                console.log("STARTED REQUEST")
                 const responseData = await got.post(`${this.paymentConfig.BASE_URL}/payments`, {
                     headers: this.headers,
-                    json: test_data, // Use testData for now
+                    // json: test_data, // Use testData for now
+                    json: data,
+                    throwHttpErrors: false
                 }).json();
+
+                console.log("ENDED REQUEST")
+
+                console.log({ responseData })
 
                 const transaction_ref = responseData.transaction.reference || undefined;
 
                 // charge the payment
-                if (responseData.code === 201 && transaction_ref) {
+                if (responseData.code == 201 && transaction_ref) {
+                    console.log("CODE IS OK")
                     const chargeData = {
                         channel: "cm.mobile",
+                        // phone: "656019261"  // Use test phone for now
                         phone: data.customer.phone
                     }
                     const chargeResponse = await got.post(`${this.paymentConfig.BASE_URL}/payments/${transaction_ref}`, {
                         headers: this.headers,
                         json: chargeData,
+                        throwHttpErrors: false
                     }).json();
 
-                    if (chargeResponse.code === 202) {
+                    console.log({ chargeResponse })
+
+                    if (chargeResponse.code == 202) {
                         console.log("Payment initiated:", responseData.message);
                         return resolve({ transData: responseData, responseData: chargeResponse });
                     } else {
                         console.error("Payment failed:", chargeResponse.message);
-                        throw chargeResponse;
+                        reject(chargeResponse);
                     }
                 } else {
-                    console.error("Payment failed:", responseData.message);
-                    throw responseData;
+                    reject(responseData);
                 }
             } catch (error) {
-                console.error("Payment initiation failed:", error.message);
-                throw error;
+                error.message = `Error in processNotchPayment: ${error.message}`
+                reject(error);
             }
         });
     }
@@ -137,7 +150,7 @@ export class NotchPayService {
                 "payment_method": "pm.test_N6z99pEtBRec8MZd",
                 "customer": "cus.test_vT2MG9aNeG8sZopE",
                 "description": "My first payment",
-                "reference": "trx.test_vjUfkip9JIU2ykH32rzWfnm5",
+                "reference": "trx.1OFePHllHoeNSL1qfsWUV1l1",
                 "status": "complete",
                 "source": "customer",
                 "currency": "XAF",
@@ -146,12 +159,15 @@ export class NotchPayService {
             }
         }
 
+        // return testResponse
+
         try {
             const response = await got.get(`${this.paymentConfig.BASE_URL}/payments/${transaction_ref}`, {
                 headers: this.headers,
+                throwHttpErrors: false
             }).json();
 
-            if (response && response.code === 200) {
+            if (response && response.code == 200) {
                 return response;
             }
             return undefined;
@@ -164,12 +180,6 @@ export class NotchPayService {
     processNotchPayCashOut({ userInfo, paymentInfo }) {
         return new Promise(async (resolve, reject) => {
             const transRef = this.utils.generateRandomString({ type: 'alphaNumeric', length: 16 });
-
-
-            const publicKey = 'your_public_key'; // Replace with your actual public key
-            const privateKey = 'your_private_key'; // Replace with your actual private key
-
-            const createRecipientUrl = `${this.paymentConfig.BASE_URL}/recipients`;
 
             const recipient = {
                 channel: "cm.mobile",
@@ -200,29 +210,32 @@ export class NotchPayService {
 
             try {
                 // create recipient if no recipient Id exist
-                let recipientId = userInfo?.recipientId || undefined
+                let recipientId = userInfo?.notchRecipientId || undefined
                 if (!recipientId) {
-                    const recipientData = await got.post(createRecipientUrl, {
+                    const recipientData = await got.post(`${this.paymentConfig.BASE_URL}/recipients`, {
                         headers: this.xheaders,
-                        json: test_recipient,
-                    });
+                        json: recipient,
+                        throwHttpErrors: false
+                    }).json();
 
-                    if (recipientData.code === 201 && recipientData.recipient.id) {
+                    if (recipientData.code == 201 && recipientData.recipient.id) {
                         // update the user with his notch recipient
                         const db = new DBManager();
                         const modelName = this.common.getCollectionForRole[userInfo.role];
                         const { data: userData, status: userStatus } = db.updateOne({
                             modelName,
                             filters: { _id: userInfo._id },
-                            update: { notchRecipientId: recipientData.recipient.id },
+                            updateData: { notchRecipientId: recipientData.recipient.id },
                             restrictions: { _id: 1, notchRecipientId: 1 },
                         })
 
                         if (userStatus === 'error' || !userData) {
-                            throw userData
+                            reject(new Error(userData))
                         }
 
                         recipientId = userData.notchRecipientId;
+                    } else if (recipientData.code == 422) {
+                        resolve({ responseData: recipientData, error: true })
                     }
                 }
 
@@ -238,16 +251,20 @@ export class NotchPayService {
                 const payoutResponse = await got.post(payoutUrl, {
                     headers: this.xheaders,
                     json: payoutData,
-                });
+                    throwHttpErrors: false
+                }).json();
 
-                if (payoutResponse.code === 201) {
+                if (payoutResponse.code == 201) {
                     return resolve({ transData: payoutData, responseData: payoutResponse })
+                } else if (payoutResponse.code == 422) {
+                    return resolve({ transData: payoutData, responseData: payoutResponse, error: true })
                 }
 
-                throw payoutResponse
+
+                reject(new Error(payoutResponse))
             } catch (error) {
-                console.error('Payout failed:', error.response ? error.response.body : error.message);
-                throw error
+                error.message = `Payout Failed: ${error.response ? error.response.body : error.message}`;
+                reject(error)
             }
 
         });
@@ -279,6 +296,7 @@ export class NotchPayService {
         try {
             const response = await got.get(`${this.paymentConfig.BASE_URL}/transfers/${transaction_ref}`, {
                 headers: this.xheaders,
+                throwHttpErrors: false
             }).json();
 
             if (response && response.code === 200) {

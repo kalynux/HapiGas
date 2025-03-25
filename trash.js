@@ -205,41 +205,41 @@
 
 
 
-            try {
-                const { data, status } = await this.db.getManyAg({
-                    modelName: COLLECTION.ORDERS,
-                    filters: {
-                        ag: [
-                            {
-                                $match: {
-                                    storeId, // Filter by store ID
-                                    'paymentInfo.paidStatus': true, // Only consider fully paid orders
-                                    'paymentInfo.amountLeft': 0, // Ensure no amount is left to pay
-                                    ...(startDate || endDate ? { createdAt: { ...(startDate ? { $gte: new Date(startDate) } : {}), ...(endDate ? { $lte: new Date(endDate) } : {}) } } : {}),
-                                },
-                            },
-                            {
-                                $unwind: '$orderItems', // Unwind the orderItems array
-                            },
-                            {
-                                $group: {
-                                    _id: null, // Group all orders
-                                    totalAmount: { $sum: '$orderItems.service_fee' }, // Sum the service_fee
-                                },
-                            },
-                        ]
+try {
+    const { data, status } = await this.db.getManyAg({
+        modelName: COLLECTION.ORDERS,
+        filters: {
+            ag: [
+                {
+                    $match: {
+                        storeId, // Filter by store ID
+                        'paymentInfo.paidStatus': true, // Only consider fully paid orders
+                        'paymentInfo.amountLeft': 0, // Ensure no amount is left to pay
+                        ...(startDate || endDate ? { createdAt: { ...(startDate ? { $gte: new Date(startDate) } : {}), ...(endDate ? { $lte: new Date(endDate) } : {}) } } : {}),
                     },
-                });
+                },
+                {
+                    $unwind: '$orderItems', // Unwind the orderItems array
+                },
+                {
+                    $group: {
+                        _id: null, // Group all orders
+                        totalAmount: { $sum: '$orderItems.service_fee' }, // Sum the service_fee
+                    },
+                },
+            ]
+        },
+    });
 
-                if (status === 'error' || !data) {
-                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
-                }
+    if (status === 'error' || !data) {
+        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
+    }
 
-                console.log({ data })
+    console.log({ data })
 
-                // If no orders are found, return 0
-                return resolve(this.resp.getRes(data.length > 0 ? data[0] : { totalAmount: 0 }));
-            } catch (error) {
-                console.log(`Error getting total amount for store: ${error.message}`);
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, error.message)));
-            }
+    // If no orders are found, return 0
+    return resolve(this.resp.getRes(data.length > 0 ? data[0] : { totalAmount: 0 }));
+} catch (error) {
+    console.log(`Error getting total amount for store: ${error.message}`);
+    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, error.message)));
+}

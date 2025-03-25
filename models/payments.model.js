@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { COLLECTION, PAYMENT_METHODS, PAYMENT_STATUS, PAYMENT_TYPE } from "../constants/db.constant.js";
+import { COLLECTION, PAYMENT_GATEWAY, PAYMENT_METHODS, PAYMENT_STATUS, PAYMENT_TYPE } from "../constants/db.constant.js";
 
 const paymentSchema = new mongoose.Schema({
     payerId: {
@@ -40,6 +40,11 @@ const paymentSchema = new mongoose.Schema({
         type: String,
         enum: Object.keys(PAYMENT_STATUS),
         default: 'PENDING',
+    },
+    gateway: {
+        type: String,
+        enum: Object.keys(PAYMENT_GATEWAY),
+        required: true
     },
     transactionId: {
         type: String,

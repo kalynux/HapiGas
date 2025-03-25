@@ -6,7 +6,7 @@ import { checkPermissions } from "../middlewares/permission.midware.js"
 const router = express.Router()
 
 router.post("/payment/mobile", authStrictToken, checkPermissions, initMobilePaymentEnd)
-router.post("/payment/check", authStrictToken, checkPermissions, checkPaymentStatusEnd)
+router.post("/payment/checkstatus", authStrictToken, checkPermissions, checkPaymentStatusEnd)
 router.post("/payment/cash", authStrictToken, checkPermissions, initCashPaymentEnd)
 
 export { router as paymentRoute }
