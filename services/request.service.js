@@ -78,7 +78,7 @@ export class RequestService extends PaymentService {
                     const { data: userInfo, status: userStatus } = await this.db.getOne({
                         modelName,
                         filters: isStore ? { _id: storeId } : { _id: userId },
-                        restrictions: { totalCashin: 1 }
+                        restrictions: { totalCashin: 1, totalCashOut: 1 }
                     })
 
                     console.log({ userInfo, userStatus })
@@ -87,8 +87,8 @@ export class RequestService extends PaymentService {
                         return reject(!userInfo ? new Error("No user found") : new Error(userInfo));
                     }
 
-                    if (req.cleanRequestInfo.amount > userInfo.totalCashin) {
-                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `The amount requester is not valid, max amount is ${userInfo.totalCashin}`)));
+                    if (req.cleanRequestInfo.amount > userInfo.totalCashin && (userInfo.totalCashin - userInfo.totalCashOut) > req.cleanRequestInfo.amount) {
+                        return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, `The amount requester is not valid, max amount is ${userInfo.totalCashin - userInfo.totalCashOut}`)));
                     }
                 } else {
                     req.cleanRequestInfo.amount = 0

@@ -39,7 +39,7 @@ export function checkUserInfo(req, res, next) {
     const isAgent = req.body?.backAction && req.body?.backAction.toLowerCase().includes('agent')
     const preDefRole = isAssistant ? ROLE.ASSISTANT : isAgent ? ROLE.DELIVERY_AGENT : req.body.params?.role;
     req.body.params = { ...req.body.params, ...(req.body.params?.role ? { role: preDefRole } : req.body.params?.role) }
-    
+
     const { success, data, error } = validation.zIsValidRegistrationInput(
         req.body.params,
         preDefRole
@@ -64,11 +64,28 @@ export function checkUserInfo(req, res, next) {
 export function checkUserUpdateInfo(req, res, next) {
     const { success, data, error } = validation.zIsValidUserUpdateInput(
         req.body.params,
-        req.body.params?.role
+        req.authInfo.role
     );
 
     if (success && !!data) {
-        req['cleanUserInfo'] = data;
+        req['cleanUserUpdateInfo'] = data;
+        next();
+    } else {
+        res.send(
+            resp.setCustomRes({
+                response: resp.getError('request', 'badRequest'),
+                message: error?.issues,
+                field: 'errors',
+            })
+        );
+    };
+};
+
+export function checkResetPassInfo(req, res, next) {
+    const { success, data, error } = validation.zIsValidResetPassInput(req.body.params);
+
+    if (success && !!data) {
+        req['cleanResetPassData'] = data;
         next();
     } else {
         res.send(
@@ -179,6 +196,7 @@ export function checkStoreInfo(req, res, next) {
     req.body.paymentMethods = req.body.paymentMethods ? JSON.parse(req.body.paymentMethods) : isNewStore ? [] : undefined;
     req.body.openingHours = req.body.openingHours ? JSON.parse(req.body.openingHours) : isNewStore ? [] : undefined;
     req.body.servicesOffered = req.body.servicesOffered ? JSON.parse(req.body.servicesOffered) : isNewStore ? [] : undefined;
+    req.body.contactNumber = req.body.contactNumber ? JSON.parse(req.body.contactNumber) : isNewStore ? [] : undefined;
     req.body.serviceFee = req.body.serviceFee ? Number(req.body.serviceFee) : isNewStore ? [] : undefined;
     // req.body.imagesToReplace = req.body.imagesToReplace ? JSON.parse(req.body.imagesToReplace) : isNewStore ? [] : undefined;
     req.body.replaceBanner = req.body.replaceBanner ? utils.stringToBoolean(req.body.replaceBanner) : false;
@@ -358,7 +376,7 @@ export function checkChangeRequestStatusInfo(req, res, next) {
 export function checkTicketInfo(req, res, next) {
     const isNewTicket = req.body.backAction == "addTicket";
 
-    const { success, data, error } = validation[isNewTicket ? 'zIsValidNewTicketInput' : 'zIsValidUpdateTicketInput'](req.body);
+    const { success, data, error } = validation[isNewTicket ? 'zIsValidNewTicketInput' : 'zIsValidUpdateTicketInput'](req.body.params);
 
     if (success && !!data) {
         req['cleanTicketData'] = data;

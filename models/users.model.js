@@ -60,6 +60,10 @@ const userSchema = new mongoose.Schema(
             type: String,
             required: false,
         },
+        isVerify: {
+            type: Boolean,
+            default: false,
+        },
         // bottles: {
         //     type: [mongoose.Schema.Types.ObjectId],
         //     ref: COLLECTION.BOTTLES

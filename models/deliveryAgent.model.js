@@ -73,6 +73,10 @@ const deliveryAgentSchema = new mongoose.Schema(
             type: String,
             required: true,
         },
+        isVerify: {
+            type: Boolean,
+            default: false,
+        },
         delivery_fee: {
             standard: {
                 type: Number,

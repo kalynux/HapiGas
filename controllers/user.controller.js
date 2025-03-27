@@ -18,14 +18,14 @@ export async function updateMyProfileEnd(req, res, next) {
     });
 }
 
-// export async function getAllStoresEnd(req, res, next) {
-//     const user = new UserService(req, res);
-//     return user.getAllStores({ req, res }).then((response) => {
-//         res.send(response);
-//     }).catch((err) => {
-//         next(err);
-//     });
-// }
+export async function resetPasswordEnd(req, res, next) {
+    const user = new UserService(req, res);
+    return user.resetPassword({ req, res }).then((response) => {
+        res.send(response);
+    }).catch((err) => {
+        next(err);
+    });
+}
 
 // export async function getStoreInfoEnd(req, res, next) {
 //     const user = new UserService(req, res);

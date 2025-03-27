@@ -183,7 +183,18 @@ export class OrderService {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
                 }
 
-                return resolve(this.resp.getRes(data));
+                const respData = data.toObject()
+                delete respData.userOrderCode;
+                delete respData.storeOrderCode;
+                delete respData.deliveryChargeFee;
+                delete respData.deliveryPercentFee;
+                delete respData.totalServiceFee;
+                delete respData.totalDeliveryFee;
+                delete respData.agentAssignedAt;
+                delete respData.agentCheckId;
+
+
+                return resolve(this.resp.getRes(respData));
             } catch (error) {
                 error.message = `Error in addOrders: ${error.message}`;
                 reject(error);
@@ -313,10 +324,19 @@ export class OrderService {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, data)));
                 }
 
+                const respData = data.toObject()
+                delete respData.userOrderCode;
+                delete respData.storeOrderCode;
+                delete respData.deliveryChargeFee;
+                delete respData.deliveryPercentFee;
+                delete respData.totalServiceFee;
+                delete respData.totalDeliveryFee;
+                delete respData.agentCheckId;
+
                 // Log the status change
                 await this.logStatusChange({ orderId, userRole, userId, currentStatus, storeId, updateDone: allowedUpdates });
 
-                return resolve(this.resp.setCustomRes({ response: this.resp.getRes(data), message: successCode.updatedOrder.message, field: 'info' }));
+                return resolve(this.resp.setCustomRes({ response: this.resp.getRes(respData), message: successCode.updatedOrder.message, field: 'info' }));
 
             } catch (error) {
                 error.message = `Error updating order: ${error.message}`;
@@ -423,7 +443,7 @@ export class OrderService {
             const { data, status } = await this.db.getMany({
                 modelName: COLLECTION.ORDERS,
                 filters: { agentId: userId, conditions: { status: { exclude: this.storeOldOrderStatus } } },
-                restrictions: { ...this.restrictions, storeOrderCode: 0, userOrderCode: 0 },
+                restrictions: { ...this.restrictions, storeOrderCode: 0, userOrderCode: 0, totalServiceFee: 0 },
             });
 
             if (status === 'error' || !!!data) {
@@ -568,23 +588,57 @@ export class OrderService {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, updatedOrder)));
                 }
 
-                if (newStatus === ORDER_STATUS.COMPLETED) {
-                    // Update the cashoutable amount for the store and agent
-                    const theUsers = {
-                        store: { amount: updatedOrder.totalServiceFee, role: ROLE.ADMIN, _id: updatedOrder.storeId },
-                        agent: { amount: updatedOrder.totalDeliveryFee, role: ROLE.DELIVERY_AGENT, _id: updatedOrder.agentId }
+                if (updatedOrder.status === ORDER_STATUS.COMPLETED) {
+                    // Update agent and store cash-in amounts
+                    const updateCashIn = async (modelName, id, amount) => {
+                        await this.db.updateOne({
+                            modelName,
+                            filters: { _id: id },
+                            updateData: {
+                                $inc: { totalCashin: amount }
+                            },
+                            restrictions: { _id: 1 }
+                        });
+                    };
+
+                    try {
+                        // Update agent's cash-in
+                        await updateCashIn(
+                            COLLECTION.DELIVERY_AGENT,
+                            updatedOrder.agentId,
+                            updatedOrder.totalDeliveryFee
+                        );
+
+                        // Update store's cash-in
+                        await updateCashIn(
+                            COLLECTION.AGENCE_STORES,
+                            updatedOrder.storeId,
+                            updatedOrder.totalServiceFee
+                        );
+                    } catch (error) {
+                        error.message = `Failed to update cash-in amounts of AGENT and STORE: ${error.message}`
+                        reject(error)
                     }
-                    await this.users.updateStoreAgentCashoutAmount(theUsers)
                 }
+
+                
+                const respData = updatedOrder.toObject()
+                delete respData.userOrderCode;
+                delete respData.storeOrderCode;
+                delete respData.deliveryChargeFee;
+                delete respData.deliveryPercentFee;
+                delete respData.totalServiceFee;
+                delete respData.totalDeliveryFee;
+                delete respData.agentCheckId;
 
                 // Log the status change
                 await this.logStatusChange({ orderId, userRole, userId, currentStatus, newStatus, storeId, userOrderCode, storeOrderCode, agentId });
 
-                return resolve(this.resp.setCustomRes({ response: this.resp.getRes(updatedOrder), message: successCode.updatedOrderStatus.message, field: 'info' }));
+                return resolve(this.resp.setCustomRes({ response: this.resp.getRes(respData), message: successCode.updatedOrderStatus.message, field: 'info' }));
 
             } catch (error) {
-                console.log(`Error changing order status: ${error.message}`);
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, error.message)));
+                error.message = `Error changing order status: ${error.message}`;
+                reject(error)
             }
         });
     }

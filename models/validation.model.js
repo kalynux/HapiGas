@@ -179,7 +179,9 @@ export const userUpdateSchema = z
         whatsapp: true,
         address: true,
         addressDescription: true,
-        password: true
+        password: true,
+        oldPassword: true,
+        newPassword: true
     });
 
 export const agentSchema = z
@@ -378,7 +380,7 @@ export const agenceStoreSchema = z
             longitude: z.number(),
             latitude: z.number(),
         }),
-        contactNumber: phoneValidationSchema,
+        contactNumber: z.array(phoneValidationSchema),
         website: z.string().url("Website must be a valid URL"),
         facebook: z.string().url("Facebook must be a valid URL"),
         openingHours: z.array(
@@ -562,7 +564,7 @@ export const newStoreSchema = z
             longitude: z.number(),
             latitude: z.number(),
         }).optional(), // Optional
-        contactNumber: z.string().optional(), // Optional
+        contactNumber: z.array(phoneValidationSchema).optional(), // Optional
         website: z.string().optional(), // Optional
         facebook: z.string().optional(), // Optional
         openingHours: z.array(
@@ -629,7 +631,7 @@ export const updateStoreSchema = z
             longitude: z.number(),
             latitude: z.number(),
         }),
-        contactNumber: z.string(),
+        contactNumber: z.array(phoneValidationSchema),
         website: z.string(),
         facebook: z.string(),
         openingHours: z.array(
@@ -820,6 +822,12 @@ export const updateTicketSchema = z
         assignedTo: true,
         assignedRole: true,
         updateNotes: true,
+    });
+
+export const resetPassSchema = z
+    .object({
+        primaryPhone: phoneValidationSchema,
+        role: z.string().toUpperCase()
     });
 
 

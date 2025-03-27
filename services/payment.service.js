@@ -364,7 +364,7 @@ export class PaymentService {
             try {
                 if (this.gateway === PAYMENT_GATEWAY.MYCOOLPAY) {
                     return resolve(this.resp.setCustomRes({
-                        response: this.resp.getError(undefined, undefined, `Payout is implemented for this gateway: ${this.gateway}`),
+                        response: this.resp.getError(undefined, undefined, `Payout is not implemented for this gateway: ${this.gateway}`),
                         message: 'An error occured',
                         field: 'info',
                     }));
@@ -637,11 +637,10 @@ export class PaymentService {
         const isStore = userInfo.role === ROLE.ADMIN
         if (isStore && !userInfo.storeId) throw new Error(`Error associating the admin ${userInfo._id} to with store`)
         const modelName = isStore ? COLLECTION.AGENCE_STORES : COLLECTION.DELIVERY_AGENT
-
+        
         const dataToUpdate = {
             $set: {
                 'totalCashout': { $add: ['$totalCashout', newAmount] },
-                'totalCashin': { $subtract: ['$totalCashin', newAmount] },
             }
         }
 

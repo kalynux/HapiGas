@@ -1,30 +1,30 @@
 import mongoose from 'mongoose';
 import { COLLECTION, TICKET_PRIORITY, TICKET_STATUS, TICKET_SUBJECTS } from '../constants/db.constant.js';
+import { Common } from "../services/common.service.js";
 
 
 const ticketSchema = new mongoose.Schema({
     userId: {
-        type: mongoose.Schema.Types.ObjectId, // Reference to the User model
+        type: mongoose.Schema.Types.ObjectId,
         required: true,
         index: true,
     },
     userRole: {
-        type: mongoose.Schema.Types.ObjectId, // Reference to the User model
+        type: String,
         required: true,
-        index: true,
     },
     agencyId: {
-        type: mongoose.Schema.Types.ObjectId, // Reference to the Agency model
+        type: mongoose.Schema.Types.ObjectId,
         required: true,
         index: true,
     },
     assignedTo: {
-        type: mongoose.Schema.Types.ObjectId, // Reference to the Agency model
+        type: mongoose.Schema.Types.ObjectId,
         index: true,
         default: null,
     },
     assignedRole: {
-        type: mongoose.Schema.Types.ObjectId, // Reference to the Agency model
+        type: String,
         index: true,
         default: null,
     },
@@ -36,8 +36,8 @@ const ticketSchema = new mongoose.Schema({
     description: {
         type: String,
         required: true,
-        minlength: 10, // Minimum length for the description
-        maxlength: 1000, // Maximum length for the description
+        minlength: 10,
+        maxlength: 1000,
     },
     updateNotes: {
         type: [String],
@@ -51,15 +51,36 @@ const ticketSchema = new mongoose.Schema({
     priority: {
         type: String,
         enum: Object.keys(TICKET_PRIORITY),
-        default: 'Medium',
+        default: 'MEDIUM',
     },
     ticketCode: {
         type: String,
         required: true,
-        unique: true,
         index: true,
     },
 }, { timestamps: true });
+
+
+ticketSchema.virtual('userInfo', {
+    ref: function () {
+        const common = new Common();
+        return common.getCollectionForRole[this.userRole];
+    },
+    localField: 'userId',
+    foreignField: '_id',
+    justOne: true,
+});
+
+
+ticketSchema.virtual('assignedToInfo', {
+    ref: function () {
+        const common = new Common();
+        return common.getCollectionForRole[this.assignedRole];
+    },
+    localField: 'assignedTo',
+    foreignField: '_id',
+    justOne: true,
+});
 
 const Tickets = mongoose.model(COLLECTION.TICKETS, ticketSchema);
 export default Tickets;

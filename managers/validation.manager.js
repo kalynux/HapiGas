@@ -31,6 +31,7 @@ import {
     userIdSchema,
     requestSchema,
     changeRequestStatusSchema,
+    resetPassSchema,
 } from '../models/validation.model.js';
 // import Joi from 'joi';
 
@@ -162,6 +163,10 @@ class Validation {
         } else {
             return userUpdateSchema.safeParse(input);
         }
+    }
+
+    zIsValidResetPassInput(input) {
+        return resetPassSchema.safeParse(input);
     }
 
     zIsValidUserSocialLogin(input) {

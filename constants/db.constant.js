@@ -194,6 +194,7 @@ export const AGENT_STATUS_IN_STORE = {
 
 export const REDIS_DB = {
     loggingAttempts: 2,
+    textMessages: 3
 };
 
 // const maxWrongAttemptsByIPperDay = 100;

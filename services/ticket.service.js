@@ -19,15 +19,21 @@ export class TicketService {
 
     addTicket({ req, res }) {
         return new Promise(async (resolve, reject) => {
-            const { userId, role } = req.authInfo; // Authenticated user ID
-            const details = req.cleanTicketData; // Ticket details
+            const { userId, role, storeId } = req.authInfo;
+            const details = req.cleanTicketData;
 
             try {
+                if (details.status && ([TICKET_STATUS.RESOLVED, TICKET_STATUS.CLOSED]).includes(details.status)) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Cannot create ticket with status as resolved or closed')));
+                }
+
                 if (role === ROLE.USER || role === ROLE.DELIVERY_AGENT) {
                     details.status = undefined;
                     details.priority = undefined;
                     details.assignedTo = undefined;
                     details.assignedRole = undefined;
+                } else if (role === ROLE.ADMIN || role === ROLE.ASSISTANT) {
+                    details.agencyId = storeId;
                 }
 
                 const ticketCode = (this.utils.generateRandomString({ type: 'alphaNumeric', length: 9 })).toUpperCase();
@@ -50,55 +56,72 @@ export class TicketService {
                     field: 'info',
                 }));
             } catch (error) {
-                console.error('Error in addTicket:', error.message);
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, "Failed to create ticket")));
+                error.message = `Error in addTicket: ${error.message}`;
+                reject(error);
             }
         });
     }
 
     getTicketById({ req, res }) {
         return new Promise(async (resolve, reject) => {
-            const { ticketId } = req.body.params;
+            try {
+                const { ticketId } = req.body.params;
 
-            const { data: tickets, status: fetchStatus } = await this.db.getOne({
-                modelName: COLLECTION.TICKETS,
-                filters: { _id: ticketId },
-            });
+                const { data: tickets, status: fetchStatus } = await this.db.getOneWithRefs({
+                    modelName: COLLECTION.TICKETS,
+                    filters: { _id: ticketId },
+                    refs: [
+                        { path: 'userInfo', select: 'firstName lastName email primaryPhone role' },
+                        { path: 'assignedToInfo', select: 'firstName lastName email primaryPhone role' },
+                    ]
+                });
 
-            if (fetchStatus === 'error') {
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, tickets)));
+                if (fetchStatus === 'error') {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, tickets)));
+                }
+
+                // Return success response with the updated ticket
+                return resolve(this.resp.getRes(tickets));
+            } catch (error) {
+                error.message = `Error in getTicketById: ${error.message}`;
+                reject(error);
             }
 
-            // Return success response with the updated ticket
-            return resolve(this.resp.getRes(tickets));
         });
     }
 
     getTicketByCode({ req, res }) {
         return new Promise(async (resolve, reject) => {
-            const { userId, role, storeId } = req.authInfo; // Authenticated user ID
-            const { ticketCode: code } = req.body.params;
+            try {
+                const { userId, role, storeId } = req.authInfo;
+                const { ticketCode } = req.body.params;
 
-            const ticketCode = storeId.toString() + '_' + code;
+                const { data: tickets, status: fetchStatus } = await this.db.getOneWithRefs({
+                    modelName: COLLECTION.TICKETS,
+                    filters: { conditions: { ticketCode: { contains: ticketCode } }, agencyId: storeId },
+                    refs: [
+                        { path: 'userInfo', select: 'firstName lastName email primaryPhone role' },
+                        { path: 'assignedToInfo', select: 'firstName lastName email primaryPhone role' },
+                    ]
+                });
 
-            const { data: tickets, status: fetchStatus } = await this.db.getOne({
-                modelName: COLLECTION.TICKETS,
-                filters: { ticketCode, agencyId: storeId }
-            });
+                if (fetchStatus === 'error') {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, tickets)));
+                }
 
-            if (fetchStatus === 'error') {
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, tickets)));
+                // Return success response with the updated ticket
+                return resolve(this.resp.getRes(tickets));
+            } catch (error) {
+                error.message = `Error in getTicketByCode: ${error.message}`;
+                reject(error);
             }
-
-            // Return success response with the updated ticket
-            return resolve(this.resp.getRes(tickets));
         });
     }
 
     getMyTickets({ req, res }) {
         return new Promise(async (resolve, reject) => {
             const { userId } = req.authInfo; // Authenticated user ID
-            const { status, priority } = req.body; // Optional filters
+            const { status, priority } = req.body.params; // Optional filters
 
             try {
                 const filters = {
@@ -125,8 +148,8 @@ export class TicketService {
                     field: 'info',
                 }));
             } catch (error) {
-                console.error('Error in getTickets:', error.message);
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, error.message)));
+                error.message = `Error in getMyTickets: ${error.message}`;
+                reject(error);
             }
         });
     }
@@ -166,11 +189,91 @@ export class TicketService {
                     field: 'info',
                 }));
             } catch (error) {
-                console.error('Error in getTickets:', error.message);
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, error.message)));
+                error.message = `Error in getStoreTickets: ${error.message}`;
+                reject(error);
             }
         });
     }
+
+    // updateTicket({ req, res }) {
+    //     return new Promise(async (resolve, reject) => {
+    //         const { userId, role, storeId } = req.authInfo; // Authenticated user ID
+    //         const { ticketId, subject, description, assignedTo, assignedRole, status, priority, updateNotes: notes } = req.cleanTicketData; // Ticket details to update
+
+    //         try {
+    //             // make sure there is a note when role is not user updating ticket
+    //             if (role !== ROLE.USER && !!!notes) {
+    //                 return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Update notes are required')));
+    //             }
+
+
+    //             const { data: existingTicket, status: fetchStatus } = await this.db.getOne({
+    //                 modelName: COLLECTION.TICKETS,
+    //                 filters: { _id: ticketId },
+    //                 restrictions: this.restrictions,
+    //             });
+
+    //             if (fetchStatus === 'error') {
+    //                 return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, existingTicket)));
+    //             }
+
+    //             const { assignedTo: existingAssignedTo, agencyId: existingAgencyId, storeId: existingStoreId, userId: existingUserId, } = existingTicket;
+
+    //             const canUpdate = {
+    //                 [ROLE.ADMIN]: existingAgencyId.toString() === storeId.toString() && existingUserId.toString() === userId.toString() ? { subject, description, assignedTo, assignedRole, status, priority } : existingAgencyId.toString() === storeId.toString() ? { assignedTo, assignedRole, status, priority } : {},
+    //                 [ROLE.SUPER_ADMIN]: existingUserId.toString() === userId.toString() ? { subject, description, assignedTo, assignedRole, status, priority } : {},
+    //                 [ROLE.SUPER_ASSISTANT]: existingAssignedTo.toString() === userId.toString() ? { status } : existingUserId.toString() === userId.toString() && existingTicket.status === TICKET_STATUS.ON_HOLD ? { priority } : existingUserId.toString() === userId.toString() && existingTicket.status === TICKET_STATUS.OPEN ? { subject, description } : {},
+    //                 [ROLE.ASSISTANT]: existingAgencyId.toString() === storeId.toString() && existingAssignedTo.toString() === userId.toString() ? { status } : existingAgencyId.toString() === storeId.toString() && existingUserId.toString() === userId.toString() ? { subject, description, status, priority } : {},
+    //                 [ROLE.DELIVERY_AGENT]: existingAssignedTo.toString() === userId.toString() ? { status } : existingUserId.toString() === userId.toString() && existingTicket.status === TICKET_STATUS.OPEN ? { subject, description } : undefined,
+    //                 [ROLE.USER]: existingUserId.toString() === userId.toString() && existingTicket.status === TICKET_STATUS.OPEN ? { subject, description } : {},
+    //             }
+
+    //             const updateNotes = JSON.stringify({
+    //                 notes,
+    //                 updateData: {
+    //                     subject,
+    //                     description,
+    //                     assignedTo,
+    //                     assignedRole,
+    //                     status,
+    //                     priority,
+    //                 },
+    //                 timestamp: new Date(),
+    //                 updatedBy: userId,
+    //                 role,
+    //             })
+
+    //             console.log(role)
+
+    //             console.log(existingTicket.userId === userId)
+    //             console.log(existingTicket.status === TICKET_STATUS.OPEN)
+
+    //             console.log(canUpdate[role])
+
+    //             // Update the ticket in the database
+    //             const { data: updatedTicket, status: updateStatus } = await this.db.updateOne({
+    //                 modelName: COLLECTION.TICKETS,
+    //                 filters: { _id: ticketId },
+    //                 updateData: { ...canUpdate[role], conditions: { updateNotes: { push: updateNotes } } },
+    //                 restrictions: this.restrictions,
+    //             });
+
+    //             if (updateStatus === 'error') {
+    //                 return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, updatedTicket)));
+    //             }
+
+    //             // Return success response with the updated ticket
+    //             return resolve(this.resp.setCustomRes({
+    //                 response: this.resp.getRes(updatedTicket),
+    //                 message: 'Ticket updated successfully',
+    //                 field: 'info',
+    //             }));
+    //         } catch (error) {
+    //             error.message = `Error in updateTicket: ${error.message}`;
+    //             reject(error);
+    //         }
+    //     });
+    // }
 
     updateTicket({ req, res }) {
         return new Promise(async (resolve, reject) => {
@@ -178,6 +281,11 @@ export class TicketService {
             const { ticketId, subject, description, assignedTo, assignedRole, status, priority, updateNotes: notes } = req.cleanTicketData; // Ticket details to update
 
             try {
+                // make sure there is a note when role is not user updating ticket
+                if (role !== ROLE.USER && !!!notes) {
+                    return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, 'Update notes are required')));
+                }
+
                 const { data: existingTicket, status: fetchStatus } = await this.db.getOne({
                     modelName: COLLECTION.TICKETS,
                     filters: { _id: ticketId },
@@ -188,14 +296,66 @@ export class TicketService {
                     return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, existingTicket)));
                 }
 
+                const {
+                    assignedTo: existingAssignedTo,
+                    agencyId: existingAgencyId,
+                    storeId: existingStoreId,
+                    userId: existingUserId,
+                } = existingTicket || {};
+
                 const canUpdate = {
-                    [ROLE.ADMIN]: existingTicket.agencyId === storeId && existingTicket.userId === userId ? { subject, description, assignedTo, assignedRole, status, priority } : existingTicket.agencyId === storeId ? { assignedTo, assignedRole, status, priority } : {},
-                    [ROLE.SUPER_ADMIN]: existingTicket.userId === userId ? { subject, description, assignedTo, assignedRole, status, priority } : {},
-                    [ROLE.SUPER_ASSISTANT]: existingTicket.assignedTo === userId ? { status } : existingTicket.userId === userId && existingTicket.status === TICKET_STATUS.ON_HOLD ? { priority } : existingTicket.userId === userId && existingTicket.status === TICKET_STATUS.OPEN ? { subject, description } : {},
-                    [ROLE.ASSISTANT]: existingTicket.agencyId === storeId && existingTicket.assignedTo === userId ? { status } : existingTicket.agencyId === storeId && existingTicket.userId === userId ? { subject, description, status, priority } : {},
-                    [ROLE.DELIVERY_AGENT]: existingTicket.assignedTo === userId ? { status } : existingTicket.userId === userId && existingTicket.status === TICKET_STATUS.OPEN ? { subject, description } : undefined,
-                    [ROLE.USER]: existingTicket.userId === userId && existingTicket.status === TICKET_STATUS.OPEN ? { subject, description } : {},
+                    [ROLE.ADMIN]:
+                        existingAgencyId && storeId && existingUserId && userId &&
+                            existingAgencyId.toString() === storeId.toString() &&
+                            existingUserId.toString() === userId.toString()
+                            ? { subject, description, assignedTo, assignedRole, status, priority }
+                            : (existingAgencyId && storeId && existingAgencyId.toString() === storeId.toString())
+                                ? { assignedTo, assignedRole, status, priority }
+                                : {},
+
+                    [ROLE.SUPER_ADMIN]:
+                        existingUserId && userId && existingUserId.toString() === userId.toString()
+                            ? { subject, description, assignedTo, assignedRole, status, priority }
+                            : {},
+
+                    [ROLE.SUPER_ASSISTANT]:
+                        existingAssignedTo && userId && existingAssignedTo.toString() === userId.toString()
+                            ? { status }
+                            : (existingUserId && userId && existingUserId.toString() === userId.toString() && existingTicket.status === TICKET_STATUS.ON_HOLD)
+                                ? { priority }
+                                : (existingUserId && userId && existingUserId.toString() === userId.toString() && existingTicket.status === TICKET_STATUS.OPEN)
+                                    ? { subject, description }
+                                    : {},
+
+                    [ROLE.ASSISTANT]:
+                        existingAgencyId && storeId && existingAssignedTo && userId &&
+                            existingAgencyId.toString() === storeId.toString() &&
+                            existingAssignedTo.toString() === userId.toString()
+                            ? { status }
+                            : (existingAgencyId && storeId && existingUserId && userId &&
+                                existingAgencyId.toString() === storeId.toString() &&
+                                existingUserId.toString() === userId.toString())
+                                ? { subject, description, status, priority }
+                                : {},
+
+                    [ROLE.DELIVERY_AGENT]:
+                        existingAssignedTo && userId && existingAssignedTo.toString() === userId.toString()
+                            ? { status }
+                            : (existingUserId && userId &&
+                                existingUserId.toString() === userId.toString() &&
+                                existingTicket.status === TICKET_STATUS.OPEN)
+                                ? { subject, description }
+                                : undefined,
+
+                    [ROLE.USER]:
+                        existingUserId && userId &&
+                            existingUserId.toString() === userId.toString() &&
+                            existingTicket.status === TICKET_STATUS.OPEN
+                            ? { subject, description }
+                            : {},
                 }
+
+                console.log({ canUpdate: canUpdate[role] })
 
                 const updateNotes = JSON.stringify({
                     notes,
@@ -231,8 +391,8 @@ export class TicketService {
                     field: 'info',
                 }));
             } catch (error) {
-                console.error('Error in updateTicket:', error.message);
-                return resolve(this.resp.getRes(this.resp.getError(undefined, undefined, error.message)));
+                error.message = `Error in updateTicket: ${error.message}`;
+                reject(error);
             }
         });
     }

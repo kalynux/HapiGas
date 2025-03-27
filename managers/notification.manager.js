@@ -13,7 +13,7 @@ class Notification {
     role;
 
     constructor() {
-        this.httpSMSClient = new HttpSms('REMOVED')
+        this.httpSMSClient = new HttpSms()
     }
 
     sendHttpSMS({ phone, sender, message }) {

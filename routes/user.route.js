@@ -1,14 +1,15 @@
 import express from 'express'
 // import { loginEnd, registerEnd } from '../controllers/auth.controller.js'
 import { authStrictToken } from '../middlewares/auth.midware.js'
-import { checkUserUpdateInfo } from '../middlewares/checker.midware.js'
-import { getMyProfileEnd, updateMyProfileEnd } from '../controllers/user.controller.js'
+import { checkResetPassInfo, checkUserUpdateInfo } from '../middlewares/checker.midware.js'
+import { getMyProfileEnd, resetPasswordEnd, updateMyProfileEnd } from '../controllers/user.controller.js'
 import { checkPermissions } from "../middlewares/permission.midware.js"
 
 const router = express.Router()
 
 router.post("/user/profile", authStrictToken, checkPermissions, getMyProfileEnd)
 router.post('/user/update', authStrictToken, checkPermissions, checkUserUpdateInfo, updateMyProfileEnd);
+router.post('/my/reset-password', checkResetPassInfo, resetPasswordEnd);
 
 // router.post('/store/profile/update', authStrictToken, checkPermissions, updateStoreProfileEnd);
 

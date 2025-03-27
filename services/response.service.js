@@ -20,7 +20,6 @@ export class Resp {
     }
 
     setCustomRes({ response, message, field }) {
-        console.log({ response })
         const result = { ...response, [field || 'extMsg']: message };
         return result;
     }

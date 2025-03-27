@@ -22,7 +22,7 @@ const agenceStoreSchema = new mongoose.Schema({
         longitude: Number,
         latitude: Number,
     },
-    contactNumber: String,
+    contactNumber: [String],
     website: String,
     facebook: String,
     openingHours: [

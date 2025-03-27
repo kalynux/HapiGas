@@ -30,12 +30,11 @@ export const resetAgentProcessor = (req, res, next) => {
                     updateData: {
                         $set: {
                             agentId: null,
-                            agentAssignedAt: null,
                             agentCheckId: null
                         }
                     },
                 });
-                // after bidirectional communication with the agent, you can now delete the job
+                // send notification to assistant about order not assigned after setting up biderection communication with websocket
 
                 console.log(`Agent ID reset for order ${orderId} because status was not updated after timeout`);
             }

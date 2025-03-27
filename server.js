@@ -24,8 +24,8 @@ import midErrorHandler from "./middlewares/error.midware.js";
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 8900;
-const version = process.env.version || 'v1'
+const PORT = process.env.APP_PORT || 8900;
+const version = process.env.APP_VERSION || 'v1'
 const allSource = '0.0.0.0';
 const allowedOrigins = [process.env.CLIENT_URL, 'https://localhost'];
 
@@ -92,6 +92,7 @@ app.use((req, res, next) => {
     fs.appendFile('logs/request-log.txt', logMessage, (err) => {
         if (err) {
             console.error('Failed to write to log file:', err);
+            next();
         }
     });
 
